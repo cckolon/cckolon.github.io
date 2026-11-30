@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="418" viewBox="0 0 640 418" font-family="Georgia, 'Times New Roman', serif">
+<defs><marker id="bl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="18" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#1a9fe0"/></marker><marker id="gr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="18" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#18a848"/></marker><marker id="rd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="18" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#e02020"/></marker></defs>
+<path d="M2,366 H637" stroke="#000000" stroke-width="2.5"/>
+<g fill="none" stroke="#000000" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="166" cy="250" r="110"/><circle cx="512" cy="254" r="108"/>
+<path d="M232,58 L305,258 M238,99 H452 M452,104 L305,258 M238,99 L166,250 M438,56 L462,122 L512,254"/>
+<path d="M438,56 L492,68 Q502,72 498,86 Q494,98 462,100" stroke-width="7"/>
+<path d="M186,42 H258 Q250,58 228,58 Q200,56 186,42 z" fill="#000000"/>
+<circle cx="305" cy="258" r="20"/>
+<path d="M305,258 L326,216 M318,212 L334,220 M305,258 L292,300 M284,297 L300,303" stroke-width="3.5"/>
+<path d="M172,236 L300,240 M176,264 L292,276" stroke-width="2"/></g>
+<circle cx="166" cy="250" r="15"/><circle cx="512" cy="254" r="14"/>
+<path d="M176,221 A31,31 0 1 1 138,238" fill="none" stroke="#18a848" stroke-width="4" marker-end="url(#gr)"/>
+<path d="M309,228 A31,31 0 1 1 280,274" fill="none" stroke="#e02020" stroke-width="5" marker-end="url(#rd)"/>
+<path d="M200,236 H262" stroke="#1a9fe0" stroke-width="4" marker-end="url(#bl)"/>
+<path d="M165,366 H72" stroke="#1a9fe0" stroke-width="4.5" marker-end="url(#bl)"/>
+<text x="198" y="224" font-size="23" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="16.1" dy="5.1">chain</tspan></text><text x="112" y="294" font-size="23" text-anchor="start"><tspan font-style="italic">τ</tspan><tspan font-size="16.1" dy="5.1">rear sprocket</tspan></text><text x="307" y="308" font-size="23" text-anchor="start"><tspan font-style="italic">τ</tspan><tspan font-size="16.1" dy="5.1">chain ring</tspan></text><text x="93" y="388" font-size="23" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="16.1" dy="5.1">rear wheel</tspan></text>
+</svg>

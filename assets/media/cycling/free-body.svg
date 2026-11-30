@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="522" height="291" viewBox="0 0 522 291" font-family="Georgia, 'Times New Roman', serif">
+<defs><marker id="bl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="20" markerHeight="20" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#1a9fe0"/></marker><marker id="br" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="20" markerHeight="20" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#b87850"/></marker><marker id="rd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="20" markerHeight="20" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#e03030"/></marker><marker id="or" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="20" markerHeight="20" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#f5b800"/></marker><marker id="gn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#20e080"/></marker></defs>
+<path d="M45,291 L522,123 V291 z" fill="#000000"/>
+<g fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="175" cy="193" r="46"/><circle cx="378" cy="118" r="46"/>
+<path d="M175,193 L198,96 L268,152 L304,62 L205,104 M304,62 L378,118 M304,62 L296,30 Q270,34 256,38" />
+<path d="M175,193 L272,156" stroke-width="22"/><path d="M165,86 H200" stroke-width="11"/></g>
+<circle cx="175" cy="193" r="9"/><circle cx="378" cy="118" r="9"/>
+<path d="M210,70 L256,108" stroke="#000000" stroke-width="1.2"/>
+<path d="M240,120 L78,181" stroke="#f5b800" stroke-width="4" marker-end="url(#or)"/>
+<path d="M240,120 L460,41" stroke="#1a9fe0" stroke-width="4" marker-end="url(#bl)"/>
+<path d="M268,115 L240,30" stroke="#b87850" stroke-width="4" marker-end="url(#br)"/>
+<path d="M268,115 V238" stroke="#e03030" stroke-width="4" marker-end="url(#rd)"/>
+<path d="M268,111 L246,119" stroke="#20e080" stroke-width="4" marker-end="url(#gn)"/>
+<rect x="287" y="225" width="75" height="32" fill="#ffffff"/>
+<text x="292" y="247" font-size="22" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="15.4" dy="4.8">gravity</tspan></text><text x="157" y="31" font-size="22" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="15.4" dy="4.8">reaction</tspan></text><text x="104" y="67" font-size="22" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="15.4" dy="4.8">rolling resistance</tspan></text><text x="58" y="157" font-size="22" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="15.4" dy="4.8">drag</tspan></text>
+<text x="336" y="23" font-size="22" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="15.4" dy="4.8">input</tspan><tspan dy="-4.8">(= </tspan><tspan font-style="italic">F</tspan><tspan font-size="15.4" dy="4.8">rear wheel</tspan><tspan dy="-4.8">)</tspan></text>
+</svg>

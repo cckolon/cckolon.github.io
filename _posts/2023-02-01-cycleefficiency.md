@@ -154,7 +154,7 @@ $$F_{\text{rear wheel}} = \frac{\tau_{\text{rear sprocket}}}{r_{\text{rear wheel
 
 Here's a picture of the bicycle to help keep these terms straight:
 
-![Bicycle](/assets/media/cycling/bike.png)
+![Bicycle](/assets/media/cycling/bike.svg)
 
 For the chain ring and rear sprocket to grip the chain, the teeth must be evenly spaced. This means that the radius is proportional to the number of teeth. This means that the ratio of the chain ring to rear sprocket radius is the same as the ratio between the number of teeth in the chain ring and the number of teeth in the rear sprocket. This is called the [gear ratio](https://prevelo.com/blogs/news/bicycle-gear-ratio-gear-inches-and-gain-ratio).
 
@@ -180,11 +180,11 @@ $$F_{\text{rear wheel}} = \frac{2\tau_{\text{chain ring}}}{\text{Gear Inches}}\t
 
 The force exerted by the rider is only one of the forces acting on the bike. We also have to consider the impact of aerodynamic drag, [rolling resistance](https://en.wikipedia.org/wiki/Rolling_resistance), the force of gravity, and the reaction force from the bike's contact with the surface. See the following free-body diagram.
 
-![Free Body Diagram](/assets/media/cycling/free-body.png)
+![Free Body Diagram](/assets/media/cycling/free-body.svg)
 
 The reaction force will be equal to the force exerted by the bike on the ground, so it will cancel the perpendicular component of the gravitational force exerted by the bike, leaving only the net gravitational force along the surface. This can be calculated using very simple trigonometry.
 
-![Net Gravitational Force](/assets/media/cycling/net-gravity.png)
+![Net Gravitational Force](/assets/media/cycling/net-gravity.svg)
 
 $$F_{\text{net gravity}} = F_{\text{gravity}}\sin\left(\theta_{\text{ground}}\right) = (m_{\text{bike}}+m_{\text{human}})g\sin\left(\theta_{\text{ground}}\right)$$
 

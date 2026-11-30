@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="380" viewBox="0 0 380 380" font-family="'Courier New', Courier, monospace">
+<path d="M50,50 V348 H348 z M50,199 H199 V348 z" fill="none" stroke="#000000" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="50" cy="50" r="7.5" fill="#00ff00"/><circle cx="50" cy="348" r="7.5" fill="#ff0000"/><circle cx="348" cy="348" r="7.5" fill="#0000ff"/><circle cx="50" cy="199" r="7.5" fill="#ffff00"/><circle cx="199" cy="199" r="7.5" fill="#ff00ff"/><circle cx="199" cy="348" r="7.5" fill="#00ffff"/>
+<g font-size="16"><text x="29" y="55" fill="#00c000">1</text><text x="28" y="354" fill="#ff0000">0</text><text x="359" y="354" fill="#0000ff">2</text>
+<text x="10" y="205" fill="#a0a000">n+1</text><text x="210" y="203" fill="#ff00ff">n+2</text><text x="183" y="371" fill="#00c8c8">n+3</text></g>
+<g font-size="15" font-weight="bold"><text x="56" y="187">{1,n+2,n+1}</text><text x="57" y="339">{0,n+1,n+3}</text><text x="206" y="339">{2,n+3,n+2}</text>
+<text transform="translate(78 214) rotate(45)">{n+1,n+2,n+3}</text></g>
+</svg>

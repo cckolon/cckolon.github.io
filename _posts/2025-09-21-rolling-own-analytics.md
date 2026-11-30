@@ -44,7 +44,7 @@ Since this site is static, I host it for free on [GitHub Pages](https://pages.gi
 
 I have one shared Postgres instance on DigitalOcean with databases for the apps that require them, and another shared Redis cache. I do it like this to save money. Hosted databases are expensive!!
 
-![A simplified diagram of my devops system](/assets/media/rolling-analytics/website-layout.png)
+![A simplified diagram of my devops system](/assets/media/rolling-analytics/website-layout.svg)
 
 If I were hardcore, I'd host all my sites on my own hardware at my house, but cloud hosting is more convenient for a lot of reasons. From a safety perspective, I don't want to open my home to outside traffic[^selfhosting]. From a user experience perspective, I want the uptime and speed advantages of a cloud-hosted server (and caching from Cloudflare).
 

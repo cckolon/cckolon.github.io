@@ -3,8 +3,8 @@ layout: post
 title: Moving Fake Objects with Fake Forces
 excerpt_separator: <!--more-->
 image: /assets/media/hillcontrol.png
-image_width: 600
-image_height: 318
+image_width: 1200
+image_height: 636
 description: Using PID control to move a submarine with physics in Unity.
 keywords: PID control, Unity, game development, submarines, physics simulation, control theory, C#
 ---
@@ -79,7 +79,7 @@ A PID controller tries to minimize an *error function*, $e(t)$. The insight behi
 * If the car starts to ascend a hill, its speed will start to decrease. Seeing this, the controller should preemptively open the throttle in order to prevent the speed from dropping too much. This action is driven by the derivative response: the rate of change of error. It is also called *anticipatory control*.
 * As the car continues up the hill, there may be a steady-state error, since it takes more engine power to maintain the same speed. Over time, the controller should see that the current speed is insufficient, and open throttles farther to compensate. This action is driven by the integral response: the "area under the curve" of the error.
 
-![Cruise Control on a Hill](/assets/media/hillcontrol.png)
+![Cruise Control on a Hill](/assets/media/hillcontrol.svg)
 
 In this case, $e(t)$ is a simple function: the desired speed minus the actual speed. The *control function* $u(t)$ is the position of the throttle. The control function is calculated from the error function by the following equation:
 $$u(t) = K_p e(t) + K_i \int_0^t e(\tau) \mathrm{d}\tau + K_d e'(t)$$

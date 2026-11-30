@@ -26,7 +26,7 @@ Active sonar is similar to radar or lidar; a sound pulse is sent out from transd
 
 Because it gives both distance and direction, active sonar can determine the exact position of a target. Despite this, it has a few drawbacks. The most important is that it is *detectable*. A submarine's chief advantage is stealth, and it's difficult to be stealthy while pinging all the time. Since sound waves attenuate on the way to *and* from the target, a submarine using active sonar can be heard at twice the range of the farthest thing it can detect.
 
-![maximum detection range of active sonar](/assets/media/tma/max_range.png)
+![maximum detection range of active sonar](/assets/media/tma/max_range.svg)
 
 Original image.
 {.img-caption}
@@ -89,7 +89,7 @@ The key insight of TMA is what I call the two-range theorem.
 
 > If the target travels in a straight line at a constant speed, we can determine its entire path by determining two distances: the initial and final range (R1 and R2).
 
-![2 ranges](/assets/media/tma/2_ranges.png)
+![2 ranges](/assets/media/tma/2_ranges.svg)
 
 Original image.
 {.img-caption}
@@ -310,7 +310,7 @@ A RNN is a type of neural network in which output from some nodes is reintroduce
 
 My basic idea was to use a RNN to translate bearing time steps to range time steps. As the simulation continued, the model would hopefully pick up context about its situation through the recurrent link, and produce better and better predictions.
 
-![A simple TMA RNN](/assets/media/tma/simple_rnn.png)
+![A simple TMA RNN](/assets/media/tma/simple_rnn.svg)
 
 A simple model of a TMA RNN. The network is unfolded on the right to show how data flows between time steps. *U*, *V*, and *W* are combinations of weights and biases which are applied to process input, process output, and retain context respectively, while *h* is the system's *hidden state*, a vector which stores information up to the current time step. Original image.
 {.img-caption}
@@ -332,7 +332,7 @@ I used two LSTM cells, the first with 32 output units and the second with 16. I 
 
 Here is a diagram of the network design I actually used. I'll explain the dropout layers when I talk about overfitting.
 
-![The actual architecture](/assets/media/tma/complex_rnn.png)
+![The actual architecture](/assets/media/tma/complex_rnn.svg)
 
 Original image.
 {.img-caption}

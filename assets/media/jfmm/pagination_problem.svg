@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="477" viewBox="0 0 1490 668" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="26" markerHeight="26" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g fill="none" stroke="#1e1e1e" stroke-width="2.5">
+<rect x="353" y="58" width="233" height="36" rx="6"/>
+<rect x="353" y="108" width="233" height="36" rx="6"/>
+<rect x="353" y="156" width="233" height="36" rx="6"/>
+<rect x="353" y="206" width="233" height="36" rx="6"/>
+<rect x="353" y="256" width="233" height="36" rx="6"/>
+<rect x="353" y="306" width="233" height="36" rx="6"/>
+<rect x="353" y="355" width="233" height="36" rx="6"/>
+<rect x="353" y="404" width="233" height="36" rx="6"/>
+<rect x="353" y="458" width="233" height="36" rx="6"/>
+<rect x="353" y="508" width="233" height="36" rx="6"/>
+<rect x="353" y="556" width="233" height="36" rx="6"/>
+<rect x="353" y="606" width="233" height="36" rx="6"/>
+<rect x="813" y="57" width="233" height="36" rx="6"/>
+<rect x="813" y="107" width="233" height="36" rx="6"/>
+<rect x="813" y="155" width="233" height="36" rx="6"/>
+<rect x="813" y="205" width="233" height="36" rx="6"/>
+<rect x="813" y="255" width="233" height="36" rx="6"/>
+<rect x="813" y="305" width="233" height="36" rx="6"/>
+<rect x="813" y="354" width="233" height="36" rx="6"/>
+<rect x="813" y="403" width="233" height="36" rx="6"/>
+</g>
+<g font-size="24" fill="#1e1e1e">
+<text x="360" y="85">#1</text>
+<text x="360" y="135">#2</text>
+<text x="360" y="183">#3</text>
+<text x="360" y="233">#4</text>
+<text x="360" y="283">#5</text>
+<text x="360" y="333">#6</text>
+<text x="360" y="382">#7</text>
+<text x="360" y="431">#8</text>
+<text x="360" y="485">#9</text>
+<text x="360" y="535">#10</text>
+<text x="360" y="583">#11</text>
+<text x="360" y="633">#12</text>
+<text x="820" y="84">#5</text>
+<text x="820" y="134">#1</text>
+<text x="820" y="182">#3</text>
+<text x="820" y="232">#6</text>
+<text x="820" y="282">#7</text>
+<text x="820" y="332">#2</text>
+<text x="820" y="381">#4</text>
+<text x="820" y="430">#8</text>
+<text x="349" y="47">Vector similarity order</text><text x="930" y="39" text-anchor="middle">Reranked</text><text x="1156" y="157">Page 1</text></g>
+<path d="M598,76 L799,126" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#ko)"/>
+<path d="M598,126 L799,324" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#ko)"/>
+<path d="M598,174 L799,174" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#ko)"/>
+<path d="M598,224 L799,373" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#ko)"/>
+<path d="M598,274 L799,76" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#ko)"/>
+<path d="M598,324 L799,224" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#ko)"/>
+<path d="M598,373 L799,274" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#ko)"/>
+<path d="M598,422 L799,422" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#ko)"/>
+<path d="M333,249 H596 M339,451 H600" stroke="#d0352b" stroke-width="2.5" stroke-dasharray="3 7"/>
+<path d="M1075,66 q24,0 24,24 v35.0 q0,24 26,24 q-26,0 -26,24 v35.0 q0,24 -24,24" fill="none" stroke="#1e1e1e" stroke-width="10" stroke-linecap="round"/>
+<path d="M1075,264 q24,0 24,24 v35.0 q0,24 26,24 q-26,0 -26,24 v35.0 q0,24 -24,24" fill="none" stroke="#d0352b" stroke-width="10" stroke-linecap="round"/>
+<g font-size="24" fill="#d0352b"><text x="22" y="238">If we start the page 2 cutoff</text><text x="22" y="269">here, we will repeat #5</text><text x="16" y="440">If we start the page 2 cutoff</text><text x="16" y="471">here, we will skip #7</text><text x="1152" y="327">If we select these as page 2,</text><text x="1152" y="358">what if #9 is more relevant</text><text x="1152" y="389">than #8?</text></g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="346" viewBox="0 0 416 346" font-family="Georgia, 'Times New Roman', serif">
+<g fill="#000000">
+<text x="2" y="138" font-size="22">Alice</text>
+<text x="2" y="196" font-size="22">Bob</text>
+<text x="2" y="254" font-size="22">Charlie</text>
+<text transform="translate(156.25 88) rotate(-90)" font-size="22">Day 1</text>
+<text transform="translate(214.75 88) rotate(-90)" font-size="22">Day 2</text>
+<text transform="translate(273.25 88) rotate(-90)" font-size="22">Day 3</text>
+<text transform="translate(331.75 88) rotate(-90)" font-size="22">Day 4</text>
+<text x="123.0" y="119" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">a1</tspan></text>
+<text x="181.5" y="119" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">a2</tspan></text>
+<text x="240.0" y="119" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">a3</tspan></text>
+<text x="298.5" y="119" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">a4</tspan></text>
+<text x="123.0" y="177" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">b1</tspan></text>
+<text x="181.5" y="177" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">b2</tspan></text>
+<text x="240.0" y="177" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">b3</tspan></text>
+<text x="298.5" y="177" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">b4</tspan></text>
+<text x="123.0" y="235" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">c1</tspan></text>
+<text x="181.5" y="235" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">c2</tspan></text>
+<text x="240.0" y="235" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">c3</tspan></text>
+<text x="298.5" y="235" font-size="21" text-anchor="start"><tspan font-style="italic">x</tspan><tspan font-size="14.3" dy="5.2">c4</tspan></text>
+</g>
+<text x="172.5" y="151" font-size="25" text-anchor="end" fill="#e00000">0</text>
+<text x="231" y="151" font-size="25" text-anchor="end" fill="#e00000">1</text>
+<text x="289.5" y="151" font-size="25" text-anchor="end" fill="#e00000">0</text>
+<text x="348" y="151" font-size="25" text-anchor="end" fill="#0000e0">0</text>
+<text x="172.5" y="209" font-size="25" text-anchor="end" fill="#e00000">1</text>
+<text x="231" y="209" font-size="25" text-anchor="end" fill="#0000e0">0</text>
+<text x="289.5" y="209" font-size="25" text-anchor="end" fill="#e00000">1</text>
+<text x="348" y="209" font-size="25" text-anchor="end" fill="#e00000">0</text>
+<text x="172.5" y="267" font-size="25" text-anchor="end" fill="#e00000">0</text>
+<text x="231" y="267" font-size="25" text-anchor="end" fill="#e00000">0</text>
+<text x="289.5" y="267" font-size="25" text-anchor="end" fill="#e00000">0</text>
+<text x="348" y="267" font-size="25" text-anchor="end" fill="#e00000">1</text>
+<g fill="none" stroke="#000000" stroke-width="2.5">
+<rect x="120" y="102" width="234" height="174"/>
+<path d="M178.5 102v174M237 102v174M295.5 102v174M120 160h234M120 218h234"/></g>
+<text x="50" y="82" font-size="52" font-weight="bold" font-family="Verdana, Geneva, sans-serif" text-anchor="middle">2</text>
+<text transform="translate(392 88) rotate(-90)" font-size="22">Badness</text>
+<text x="2" y="306" font-size="22">Badness</text><text x="2" y="336" font-size="22">Weight</text>
+<g fill="#008c00" font-size="22" text-anchor="middle">
+<text x="388" y="139">4</text>
+<text x="388" y="197">9</text>
+<text x="388" y="255">7</text>
+<text x="165.25" y="323">4</text>
+<text x="223.75" y="323">4</text>
+<text x="282.25" y="323">5</text>
+<text x="340.75" y="323">7</text>
+</g>
+</svg>

@@ -3,8 +3,8 @@ layout: post
 title: Testing Torpedos Part 1
 excerpt_separator: <!--more-->
 image: /assets/media/cbdr.png
-image_width: 661
-image_height: 303
+image_width: 1296
+image_height: 620
 description: Using multiple targeting theories to design torpedos in a video game.
 keywords: torpedo guidance, proportional navigation, game development, Unity, submarines, targeting algorithms, C#
 ---
@@ -126,7 +126,7 @@ $$\overrightarrow{R}_i=\overrightarrow{R}_T+\overrightarrow{V}_Tt_{go}+\frac12\o
 
 Where $\overrightarrow{a}_T$ is the acceleration of the target. Now, if the submarine were turning in a circle, the constant acceleration towards the center would push the intercept point inward, allowing the torpedo to close the distance. More generally, the torpedo would adjust its intercept point in the direction of the maneuver once the target began maneuvering, rather than waiting for the target's speed to change appreciably.
 
-![Solving the circular acceleration problem](/assets/media/circleacceleration.svg){width="100" height="105"}
+![Solving the circular acceleration problem](/assets/media/circleacceleration.svg){width="200" height="210"}
 
 There is a problem associated with this method; if $t_{go}$ is too large, $\overrightarrow{a}_Tt_{go}^2$ could become huge, causing the acceleration term to dominate the value of $\overrightarrow{R}_i$. This would usually happen if the torpedo was far from the target, since this would lead to a large value of $t_{go}$. To mitigate this problem, I set a *terminal distance* of 1000 yards. If the torpedo was outside of the terminal distance, $t_{go}^2$ was likely to be large and the acceleration was likely to change before the torpedo caught up with the target, so the torpedo would disregard the acceleration term and lead the target normally. Once closing inside the terminal distance, it would begin to use acceleration to refine its solution.
 
@@ -177,7 +177,7 @@ The intercept approach seemed like a good solution to me, but I was curious abou
 
 As a Naval Officer, I found PN very intuitive. A classic danger sign of an imminent collision is known as CBDR ([constant bearing, decreasing range](https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range)). On submarines, we often refer to CBDR as "zero bearing rate", or a "trace standing up". Essentially, if another ship remains down the same bearing to your ship, and your range is decreasing, you are on a collision course. PN takes advantage of this principle by trying to *create* a CBDR situation.
 
-![CBDR](/assets/media/cbdr.svg){width="242" height="115"}
+![CBDR](/assets/media/cbdr.svg){width="484" height="230"}
 
 If the target's bearing is drawing left, the PN torpedo turns left. If the bearing rate is drawing right, the PN torpedo turns right. Mathematically, if we call the bearing to the target $\lambda$, and the torpedo's heading $\gamma$, we use the following guidance law:
 
@@ -187,7 +187,7 @@ Where the dots refer to the time derivatives of each angle, and $N$ is a gain co
 
 In the image below, you can see the principle of the method. The torpedo's bearing to the submarine is initially drawing right, indicating that the submarine will pass in front of the torpedo. To compensate, the torpedo turns right, until the submarine's bearing is constant, creating a CBDR situation and therefore a collision course.
 
-![PN in 2D](/assets/media/2dpn.svg){width="299" height="192"}
+![PN in 2D](/assets/media/2dpn.svg){width="598" height="384"}
 
 My first implementation of PN was a 2-dimensional version. I would calculate the bearing to the target, and the next expected bearing to the target (based on current speed of the torpedo and the target). I would subtract these to find the bearing drift, and add a torque about the y (up) axis proportional to the difference. Finally, in order to keep the torpedo upright and at the correct depth, I would apply a torque proportional to:
 
@@ -235,11 +235,11 @@ $$\overrightarrow{R}_{T/P}(t) = \overrightarrow{R}_{T/P}(0) + \overrightarrow{V}
 
 Where $t$ is some time in the future.
 
-![The trajectory of the submarine over time, relative to the torpedo](/assets/media/misstrajectory.svg){width="198" height="254"}
+![The trajectory of the submarine over time, relative to the torpedo](/assets/media/misstrajectory.svg){width="396" height="508"}
 
 Clearly, in this case, the submarine will pass behind the torpedo. In other words, the torpedo will miss the submarine by passing in front of it. The vector by which the torpedo misses is called the *Zero Effort Miss* (ZEM).
 
-![Zero Effort Miss](/assets/media/zemexample.svg){width="198" height="254"}
+![Zero Effort Miss](/assets/media/zemexample.svg){width="396" height="508"}
 
 In particular, we are interested in the *orthogonal ZEM*. This is the ZEM vector in the plane orthogonal to $\overrightarrow{R}_{T/P}$.
 

@@ -14,7 +14,6 @@
 }
 </style>
 <metadata id="fit" data-model="share = A / (1 + exp(k * (year - t0)))" data-A="76.2245" data-k="0.034134" data-t0="1897.75" data-method="weighted least squares on log(share), main series, each decade weighted equally" data-r2-log="0.9915" data-r2-linear="0.9956"/>
-<rect y="45" width="1000" height="505" fill="#ffffff"/>
 <line x1="80" x2="970" y1="510.0" y2="510.0" stroke="#e6e8eb" stroke-width="1"/>
 <text class="ytick" x="70" y="514.0" font-size="12" fill="#555" text-anchor="end">0%</text>
 <line x1="80" x2="970" y1="435.7" y2="435.7" stroke="#e6e8eb" stroke-width="1"/>

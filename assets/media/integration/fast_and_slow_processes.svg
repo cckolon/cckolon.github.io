@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="631" height="574" viewBox="0 0 631 574" font-family="Helvetica, Arial, sans-serif">
+<g stroke="#333333" stroke-width="2" font-size="16" text-anchor="middle">
+<rect x="11" y="8" width="611" height="96" fill="none"/><path d="M37,8 v96" />
+<text transform="translate(29 56) rotate(-90)" stroke="none">Process</text>
+<rect x="37" y="8" width="46" height="96" fill="#c3f7c8"/><text x="60.0" y="61" stroke="none">Fast</text>
+<rect x="95" y="8" width="46" height="96" fill="#c3f7c8"/><text x="118.0" y="61" stroke="none">Fast</text>
+<rect x="153" y="8" width="35" height="96" fill="#c3f7c8"/><text x="170.5" y="61" stroke="none">Fast</text>
+<rect x="199" y="8" width="35" height="96" fill="#c3f7c8"/><text x="216.5" y="61" stroke="none">Fast</text>
+<rect x="245" y="8" width="47" height="96" fill="#c3f7c8"/><text x="268.5" y="61" stroke="none">Fast</text>
+<rect x="303" y="8" width="59" height="96" fill="#c3f7c8"/><text x="332.5" y="61" stroke="none">Fast</text>
+<rect x="376" y="8" width="47" height="96" fill="#c3f7c8"/><text x="399.5" y="61" stroke="none">Fast</text>
+<rect x="437" y="8" width="53" height="96" fill="#c3f7c8"/><text x="463.5" y="61" stroke="none">Fast</text>
+<rect x="514" y="8" width="108" height="96" fill="#ff7070"/><text x="568.0" y="61" stroke="none">Slow</text>
+<rect x="11" y="104" width="611" height="96" fill="none"/><path d="M37,104 v96" />
+<text transform="translate(29 152) rotate(-90)" stroke="none">Process</text>
+<rect x="37" y="104" width="58" height="96" fill="#c3f7c8"/><text x="66.0" y="157" stroke="none">Fast</text>
+<rect x="110" y="104" width="40" height="96" fill="#c3f7c8"/><text x="130.0" y="157" stroke="none">Fast</text>
+<rect x="161" y="104" width="40" height="96" fill="#c3f7c8"/><text x="181.0" y="157" stroke="none">Fast</text>
+<rect x="211" y="104" width="47" height="96" fill="#c3f7c8"/><text x="234.5" y="157" stroke="none">Fast</text>
+<rect x="269" y="104" width="353" height="96" fill="#ff7070"/><text x="445.5" y="157" stroke="none">Slow</text>
+<rect x="11" y="200" width="611" height="96" fill="none"/><path d="M37,200 v96" />
+<text transform="translate(29 248) rotate(-90)" stroke="none">Process</text>
+<rect x="37" y="200" width="52" height="96" fill="#c3f7c8"/><text x="63.0" y="253" stroke="none">Fast</text>
+<rect x="101" y="200" width="58" height="96" fill="#c3f7c8"/><text x="130.0" y="253" stroke="none">Fast</text>
+<rect x="172" y="200" width="48" height="96" fill="#c3f7c8"/><text x="196.0" y="253" stroke="none">Fast</text>
+<rect x="227" y="200" width="40" height="96" fill="#c3f7c8"/><text x="247.0" y="253" stroke="none">Fast</text>
+<rect x="287" y="200" width="40" height="96" fill="#c3f7c8"/><text x="307.0" y="253" stroke="none">Fast</text>
+<rect x="340" y="200" width="53" height="96" fill="#c3f7c8"/><text x="366.5" y="253" stroke="none">Fast</text>
+<rect x="406" y="200" width="35" height="96" fill="#c3f7c8"/><text x="423.5" y="253" stroke="none">Fast</text>
+<rect x="455" y="200" width="167" height="96" fill="#ff7070"/><text x="538.5" y="253" stroke="none">Slow</text>
+<rect x="11" y="296" width="611" height="96" fill="none"/><path d="M37,296 v96" />
+<text transform="translate(29 344) rotate(-90)" stroke="none">Process</text>
+<rect x="37" y="296" width="33" height="96" fill="#c3f7c8"/><text x="53.5" y="349" stroke="none">Fast</text>
+<rect x="82" y="296" width="41" height="96" fill="#c3f7c8"/><text x="102.5" y="349" stroke="none">Fast</text>
+<rect x="137" y="296" width="485" height="96" fill="#ff7070"/><text x="379.5" y="349" stroke="none">Slow</text>
+<rect x="11" y="392" width="611" height="96" fill="none"/><path d="M37,392 v96" />
+<text transform="translate(29 440) rotate(-90)" stroke="none">Process</text>
+<rect x="37" y="392" width="39" height="96" fill="#c3f7c8"/><text x="56.5" y="445" stroke="none">Fast</text>
+<rect x="89" y="392" width="533" height="96" fill="#ff7070"/><text x="355.5" y="445" stroke="none">Slow</text>
+</g>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L10,5 L0,9 z" fill="#333333"/></marker></defs><path d="M36,505 V565" stroke="#000000" stroke-width="4"/><path d="M36,535 H617" stroke="#333333" stroke-width="2" marker-end="url(#a)"/><text transform="translate(30 535) rotate(-90)" font-size="14" text-anchor="middle">Start</text><text x="310" y="523" font-size="15" text-anchor="middle">Time</text>
+</svg>

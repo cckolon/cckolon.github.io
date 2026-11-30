@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 525" role="img">
 <title>Weight (oz.) vs. Capacity (cu. in.)</title>
 <style>text{font:12px 'Open Sans',verdana,arial,sans-serif;fill:#2a3f5f}.t{font-size:14px}.p circle{stroke:transparent;stroke-width:4}.p text{visibility:hidden;pointer-events:none}.p g g:hover circle{stroke:#2a3f5f;stroke-opacity:.4}.p g g:hover text{visibility:visible}.p tspan{font-weight:bold}</style>
-<rect width="700" height="525" fill="#fff"/>
 <rect x="80" y="60" width="452" height="385" fill="#e5ecf6"/>
 <path d="M231.7,60v385M365.3,60v385M498.8,60v385M80,371.9h452M80,320.8h452M80,269.6h452M80,218.5h452M80,167.4h452M80,116.2h452M80,65.1h452" stroke="#fff"/>
 <path d="M98.2,60v385M80,423h452" stroke="#fff" stroke-width="2"/>

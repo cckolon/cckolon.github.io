@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="190" viewBox="0 0 480 190" font-family="Georgia, 'Times New Roman', serif">
+<defs><marker id="arrow-black" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,1.5 L10,5 L0,8.5 L2.5,5 z" fill="#000000"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,1.5 L10,5 L0,8.5 L2.5,5 z" fill="#e00000"/></marker><marker id="arrow-brown" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,1.5 L10,5 L0,8.5 L2.5,5 z" fill="#7a3b00"/></marker></defs>
+<path d="M4 50H474" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow-black)"/>
+<text x="210" y="38" font-size="21" text-anchor="middle">Schedule 3</text>
+<circle cx="30" cy="50" r="11.5" fill="#008c00"/><text x="30" y="26" font-size="21" text-anchor="middle" fill="#008c00">3</text>
+<circle cx="384" cy="50" r="11.5" fill="#008c00"/><text x="384" y="26" font-size="21" text-anchor="middle" fill="#008c00">9</text>
+<circle cx="443" cy="50" r="11.5" fill="#008c00"/><text x="443" y="26" font-size="21" text-anchor="middle" fill="#008c00">10</text>
+<path d="M4 167H474" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow-black)"/>
+<text x="353" y="156" font-size="21" text-anchor="middle">Schedule 4</text>
+<circle cx="148" cy="167" r="11.5" fill="#008c00"/><text x="148" y="143" font-size="21" text-anchor="middle" fill="#008c00">5</text>
+<circle cx="266" cy="167" r="11.5" fill="#008c00"/><text x="266" y="143" font-size="21" text-anchor="middle" fill="#008c00">7</text>
+<circle cx="443" cy="167" r="11.5" fill="#008c00"/><text x="443" y="143" font-size="21" text-anchor="middle" fill="#008c00">10</text>
+<path d="M455 6V186" stroke="#e00000" stroke-width="2" stroke-dasharray="9 7" fill="none"/>
+<text x="387" y="105" font-size="21" text-anchor="middle" fill="#e00000">worst_deal</text>
+</svg>
