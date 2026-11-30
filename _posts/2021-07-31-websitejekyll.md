@@ -17,7 +17,7 @@ I know, I know, why didn't I just use [Wordpress](https://wordpress.com/) or som
 
 I realized that this wouldn't work when I created my second article on this blog. How was I supposed to organize my posts? Would I have to update the blog main page every time I wanted to publish a new article? My main blog page looked ugly (see below), and maintaining it manually seemed like a nightmare that would only get worse as I publish more. Finally, I got over the peak of inertia and decided I would have to implement some new software.
 
-![My main blog page. Gross!](/assets/media/yuck.webp){: .center-image width="668" height="430"}
+![My main blog page. Gross!](/assets/media/yuck.webp){.center-image}
 
 I have used Wordpress in the past (although it was a while ago), but I was still hesitant to use it, or something similar. A whole new software and formatting setup would make it difficult to migrate my content over. Using semi-free commercial software is annoying, because you never know when a feature you need will be hidden behind a paywall. Plus, I didn't want to screw around with [finding a theme I liked](https://wordpress.com/themes). I want to control those things manually, so that if something irks me about my site, I can fix it (at least in theory).
 
@@ -43,50 +43,41 @@ Really, for most implementations, this wouldn't be a mistake. If I were maintain
 
 Jekyll requires Ruby version 2.5 or greater. Since Ruby is now on version 3.0, I didn't think that would be an issue. My remote server runs Ubuntu 16.04, so I was expecting a very easy install. I ran the following:
 
-{% highlight shell %}
-
+```shell
 $ sudo apt-get install ruby-full
-
-{% endhighlight %}
+```
 
 I got all the normal messages, and then to check that the install worked, I ran:
 
-{% highlight shell %}
-
+```shell
 $ ruby -v
 
 ruby 2.3.0p0 (2015-12-25 revision 53290) [x86-64-linux]
-
-{% endhighlight %}
+```
 
 Whoops. It turns out that apt had installed a version of Ruby that was too old (2.3). I didn't really know why it did that. When I installed Ruby on a local VM running Ubuntu 20.04, version 2.7 installed. I had already run `sudo apt-get update`. It could have been because the Ubuntu version was fairly old, or maybe its repositories were out of date. I looked around online, but couldn't find a smoking gun.
 
 So, screw it. I uninstalled Ruby.
 
-{% highlight shell %}
-
+```shell
 $ sudo apt-get remove ruby
 
 $ sudo apt-get autoremove
-
-{% endhighlight %}
+```
 
 And I reinstalled it with [snap](https://www.ruby-lang.org/en/news/2018/11/08/snap/).
 
-{% highlight shell %}
-
+```shell
 $ sudo snap install ruby --classic
 
 $ ruby -v
 
 ruby 3.0.0p0 (2020-12-25 revision 95aff21468) [x86_64-linux]
-
-{% endhighlight %}
+```
 
 Perfect! Equipped with the new version of Ruby, I installed [the rest of the dependencies](https://jekyllrb.com/docs/installation/) and followed the [quickstart guide](https://jekyllrb.com/docs/) to install Jekyll.
 
-{% highlight shell %}
-
+```shell
 $ gem install jekyll bundler
 
 ...
@@ -98,8 +89,7 @@ ERROR:  Error installing jekyll:
 You have to install development tools first.
 
 ...
-
-{% endhighlight %}
+```
 
 Again, I wasn't able to duplicate this issue on my local VM running Ubuntu, even with the snap install of Ruby. My remote machine had all the prereqs (gcc, make, gem). I think that the problem was that some of the functionality in ruby-full was not included in the snap install of Ruby. Specifically, I needed the development tools included in ruby-full or ruby-dev. These packages aren't available on snap, as far as I can tell.
 
@@ -111,8 +101,7 @@ Around this time, I read the rest of the tutorial and realized that this would a
 
 Before I started taking advantage of Jekyll's features, I just wanted to make my old site work again. I made a new directory for the site, called `jekyll`. Following the tutorial, I structured the folder like this.
 
-{% highlight shell %}
-
+```shell
 * _data/
 * _includes/
 * _layouts/
@@ -126,13 +115,11 @@ Before I started taking advantage of Jekyll's features, I just wanted to make my
 * index.md
 * navy.html
 * research.html
-
-{% endhighlight %}
+```
 
 I made index a markdown file so that I could play with the markdown implementation. The rest of the files I just copied over. For index, I rewrote the main page in markdown. I attached a front matter snippet with YAML which included some information about the page (its title and layout).
 
-{% highlight yaml %}
-
+```yaml
 ---
 
 layout: default
@@ -140,15 +127,11 @@ layout: default
 title: Carl Kolon
 
 ---
-
-{% endhighlight %}
+```
 
 Jekyll uses a templating language called [Liquid](https://shopify.github.io/liquid/) to write pages. In Liquid, `layout` is a special variable which allows you to choose how a page is typeset. Since I referenced the default layout, I now needed to create a `default.html` template in `_layouts`. The template is really just the header of my old main page, with placeholder variables (in double curly brackets) which are filled in with the variables I assign above (don't worry about the `{% raw %}{% include navigation.html %}{% endraw %}` snippet, I'll get to it).
 
-{% highlight html%}
-
-{% raw %}
-
+```html
 <!doctype html>
 
 <html>
@@ -174,10 +157,7 @@ Jekyll uses a templating language called [Liquid](https://shopify.github.io/liqu
  </body>
 
 </html>
-
-{% endraw %}
-
-{% endhighlight %}
+```
 
 The `content` variable will essentially paste my markdown file, converted into HTML. This means that now I can write new pages with markdown easily, without editing any HTML code.
 
@@ -185,15 +165,13 @@ With the other HTML files, I just deleted the headers and footers and left only 
 
 I copied the contents of my CSS stylesheet into`_sass/main.scss`, and I made a new master sheet called `assets/css/styles.css` (this is useful once we get to syntax highlighting). For now, I just had my master sheet import my main stylesheet.
 
-{% highlight css %}
-
+```css
 ---
 
 ---
 
 @import "main";
-
-{% endhighlight %}
+```
 
 The blank front matter forces Jekyll to still process the file.
 
@@ -207,8 +185,7 @@ Now, I wanted to take advantage of some of Jekyll's features to make the site *b
 
 I wanted to dynamically generate a navigation bar, in case I want to add another webpage in the future. There's [a tutorial for doing exactly this](https://jekyllrb.com/docs/step-by-step/05-includes/) on the Jekyll site. Liquid uses tags (enclosed in percent signs) to perform logical operations on templates, which is perfect for this application. In the `_data` folder, I put a YAML file called `navigation.yml`. The file is just a list of page names and URLs for the four main pages of the site.
 
-{% highlight yaml %}
-
+```yaml
 - name: Home
 
   link: /
@@ -224,55 +201,40 @@ I wanted to dynamically generate a navigation bar, in case I want to add another
 - name: Blog
 
   link: /blog.html
-
-{% endhighlight %}
+```
 
 Then, in `includes`, I put `navigation.html`, which uses a for loop in Liquid to generate the navigation bar, and colors it based on which page is selected.
 
-{% highlight html %}
-
-{% raw %}
-
+```html
 <nav>
    - 
     {% for item in site.data.navigation %}
       <a href="{{ item.link }}" {% if page.url == item.link %}class="current"{% endif %}>{{ item.name }}</a> - 
     {% endfor %}
 </nav>
-
-{% endraw %}
-
-{% endhighlight %}
+```
 
 A for loop! In HTML! Incredible. I made a CSS class called `current` in `_scss/main.scss` which colors the current link green, and now {% raw %}`{% include navigation.html %}`{% endraw %} gives the following result:
 
-{% include navigation.html %}
+{% include "navigation.html" %}
 
 ## Syntax Highlighting
 
 If you haven't noticed, the syntax on this site is now highlighted, depending on language. Jekyll has native support for syntax highlighting through [Rouge](http://rouge.jneen.net/). All you have to do is download a stylesheet. [Here's a good list](https://jwarby.github.io/jekyll-pygments-themes/languages/ruby.html). I downloaded `pastie.css` and put it in `assets/css`. Then I added the following line to `assets/css/styles.css`:
 
-{% highlight css %}
-
+```css
 @import "pastie.css";
-
-{% endhighlight %}
+```
 
 To highlight code, I use the opening and closing tags:
 
-{% highlight html %}
-
-{% raw %}
-
+```html
 {% highlight lang %}
 
 some code here
 
 {% endhighlight %}
-
-{% endraw %}
-
-{% endhighlight %}
+```
 
 Replacing `lang` with the language the code is programmed in. Rouge has support for 205 languages, including all the major ones.
 
@@ -280,27 +242,22 @@ Replacing `lang` with the language the code is programmed in. Rouge has support 
 
 It was my desire to blog that forced me to do all this work in the first place. Jekyll is designed for blogging. You can write markdown or HTML files and save them (with a formatted title) in the `_posts` folder. For example, this post is called `_posts/2021-07-31-websitejekyll.md`. They are formatted the same way as normal Jekyll pages. Along with the normal `layout` and `title` variables in the front matter, I used a predefined tag called an excerpt separator. This lets me choose where the preview of my post ends. Jekyll can do this automatically, but I prefer to control it. I do this by adding the following code to the front matter:
 
-{% highlight yaml %}
-
+```yaml
 excerpt_separator: <!--more-->
-
-{% endhighlight %}
+```
 
 Then, somewhere in the page, I can drop `<!--more-->` and the preview will end there.
 
 To access all the blog posts, I made the main blog page, `blog.html`. This page is really a liquid script to display all the posts, with a YAML and an HTML section. 
 
-{% highlight yaml %}
-{% raw %}
+```yaml
 ---
 layout: default
 
 title: Blog
 ---
-{% endraw %}
-{% endhighlight %}
-{% highlight html %}
-{% raw %}
+```
+```html
 <h1>Latest Posts</h1>
 {% for post in site.posts %}
  <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
@@ -308,8 +265,7 @@ title: Blog
   <p>{{ post.excerpt }}</p>
  <br>
 {% endfor %}
-{% endraw %}
-{% endhighlight %}
+```
 
 Then I just write the posts in markdown and they automatically populate!
 

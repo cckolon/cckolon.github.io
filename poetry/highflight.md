@@ -2,7 +2,7 @@
 layout: poem
 title: High Flight
 author: John Gillespie Magee
-path: highflight
+poem: highflight
 keywords: John Gillespie Magee, High Flight, aviation poetry, WWII, sonnet, Stable Diffusion, AI illustration
 excerpt_separator: <!--more-->]
 lines:

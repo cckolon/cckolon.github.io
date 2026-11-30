@@ -32,20 +32,20 @@ That year, I also presented at the [University of Maryland's Graduate Mathematic
 ![SASMC 2018](/assets/media/sasmc.webp)
 
 SASMC 2018. I'm in the middle row on the right.
-{: .img-caption}
+{.img-caption}
 
 ## Trident Scholarship
 
 ![Trident Poster Session](/assets/media/postersession.webp)
 
 My poster at the Trident poster session.
-{: .img-caption}
+{.img-caption}
 
-In 2017, I received the [Trident Scholarship](https://www.usna.edu/TridentProgram/index.php) from the Naval Academy. The Trident Scholarship allowed me to devote 24 credit-hours (total) towards research. My advisor, Prof Kostya Medynets, and I chose to look at mathematical swarm models. In particular, we were interested in the parabolic potential model, a model for swarms based on spring-like attraction. In a system of \\(N\\) agents, each of which has position vector \\(r_i\\), the parabolic potential model has the following equation of motion:
+In 2017, I received the [Trident Scholarship](https://www.usna.edu/TridentProgram/index.php) from the Naval Academy. The Trident Scholarship allowed me to devote 24 credit-hours (total) towards research. My advisor, Prof Kostya Medynets, and I chose to look at mathematical swarm models. In particular, we were interested in the parabolic potential model, a model for swarms based on spring-like attraction. In a system of $N$ agents, each of which has position vector $r_i$, the parabolic potential model has the following equation of motion:
 
 $$\ddot{r}_i=(1-\lvert\dot{r}_i\rvert^2)\dot{r}_i-(r_i-R)$$
 
-where \\(R\\) is the center of mass of the system, given by
+where $R$ is the center of mass of the system, given by
 
 $$R=\sum_{i=1}^Nr_i$$
 
@@ -54,14 +54,14 @@ Expected limit behavior is pictured below:
 ![Typical limit behavior of the parabolic potential model](/assets/media/circularlimit.webp)
 
 Typical limit behavior of the parabolic potential model.
-{: .img-caption}
+{.img-caption}
 
 Over the course of a year, we proved several new results about the stability of this system. We were fortunate to observe some behavior that has never been seen before.
 
 ![Previously unobserved limit behavior in the parabolic potential model.](/assets/media/weirdlimit.webp)
 
 Previously unobserved limit behavior in the parabolic potential model.
-{: .img-caption}
+{.img-caption}
 
 Prof Medynets has his own website, [which you can see here](https://sites.google.com/usna.edu/medynets/).
 

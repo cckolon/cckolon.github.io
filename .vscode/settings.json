@@ -1,10 +1,6 @@
 {
   "files.associations": {
-    "*.html": "liquid",
+    "*.html": "jinja-html",
     "*.md": "markdown"
-  },
-  "[liquid]": {
-    "editor.formatOnSave": true,
-    "editor.defaultFormatter": "Shopify.theme-check-vscode"
   }
 }

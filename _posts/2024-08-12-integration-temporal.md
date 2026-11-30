@@ -40,26 +40,26 @@ One option is to make random strings and only save the ones that are meaningful.
 
 Typically, a CAS represents mathematical functions internally as _binary-unary trees_, also known as _Motzkin trees_: a network of nodes, each of which has 0, 1, or 2 children.
 
-![Binary-Unary Trees](/assets/media/integration/trees.webp){: width="707" height="430"}
+![Binary-Unary Trees](/assets/media/integration/trees.webp)
 
 Examples of binary-unary trees[^sedgewick2013].
-{: .img-caption}
+{.img-caption}
 
 [^sedgewick2013]: [Sedgewick and Flajolet. An Introduction to the Analysis of Algorithms. (2013). Course Notes Chapter 5.](https://aofa.cs.princeton.edu/online/slides/AAqa5.pdf)
 
 To translate functions to binary-unary trees, split the functions by their operators. Here's an example:
 
-![Decomposing a binary-unary tree](/assets/media/integration/binary_unary_decomp.webp){: width="314" height="516"}
+![Decomposing a binary-unary tree](/assets/media/integration/binary_unary_decomp.webp)
 
 You can see from this example that there are three types of nodes:
 
-- _Leaves_ are nodes with no children, and correspond to constants and variables (like $$3$$ or $$x$$).
-- _Unary Nodes_ have one child, and correspond to unary operators (like $$\sin$$ or $$\arctan$$).
-- _Binary Nodes_ have two children, and correspond to binary operators (like $$\times$$ or $$+$$).
+- _Leaves_ are nodes with no children, and correspond to constants and variables (like $3$ or $x$).
+- _Unary Nodes_ have one child, and correspond to unary operators (like $\sin$ or $\arctan$).
+- _Binary Nodes_ have two children, and correspond to binary operators (like $\times$ or $+$).
 
 Together, binary and unary nodes are also known as _Internal Nodes_. In other words, an internal node is a node that's _not_ a leaf.
 
-![Labeling binary nodes, unary nodes, and leaves](/assets/media/integration/binary_unary_label.webp){: width="347" height="276"}
+![Labeling binary nodes, unary nodes, and leaves](/assets/media/integration/binary_unary_label.webp)
 
 This is [how a parser works](https://itnext.io/writing-a-mathematical-expression-parser-35b0b78f869e) in a CAS or graphing calculator.
 
@@ -75,32 +75,32 @@ The algorithm works by generating unassigned or "empty" nodes, and then "filling
 
 Start with an empty node.
 
-![One Node](/assets/media/integration/tree1.webp){: width="84" height="84"}
+![One Node](/assets/media/integration/tree1.webp)
 
 Since there's only one node, it can't be a leaf, so it will either be binary or unary. Suppose it's binary.
 
-![A binary node and two empty children](/assets/media/integration/tree2.webp){: width="220" height="168"}
+![A binary node and two empty children](/assets/media/integration/tree2.webp)
 
 Now that there are two empty nodes, decide the location of the next internal node. In this case, either the left node is an internal node, or it's a leaf and the right node is internal. Note that to generate all possible trees with equal probability, this shouldn't be a 50/50 choice! There exist more possible trees where the left node is internal than trees where it's a leaf! I'll get back to how calculating the sampling probability shortly.
 
-![Compare the two tree groups](/assets/media/integration/tree_comparison.webp){: width="4582" height="2155"}
+![Compare the two tree groups](/assets/media/integration/tree_comparison.webp)
 
 All possible binary-unary trees with three internal nodes.
-{: .img-caption}
+{.img-caption}
 
 Suppose the left node is internal, and further suppose that it's binary. Now there are three empty nodes.
 
-![A binary node with two children. The left is binary and the right is empty](/assets/media/integration/tree3.webp){: width="288" height="252"}
+![A binary node with two children. The left is binary and the right is empty](/assets/media/integration/tree3.webp)
 
 One more internal node remains to assign. Suppose it's unary and in position 3, making the other positions leaves.
 
-![A binary node with two children. The left is binary. Its right child is unary. The rest of the nodes are leaves](/assets/media/integration/tree4.webp){: width="288" height="336"}
+![A binary node with two children. The left is binary. Its right child is unary. The rest of the nodes are leaves](/assets/media/integration/tree4.webp)
 
 Now populate the tree with operators, variables, and numbers.
 
-![The same tree with operators, variables, and constants assigned](/assets/media/integration/tree5.webp){: width="288" height="336"}
+![The same tree with operators, variables, and constants assigned](/assets/media/integration/tree5.webp)
 
-This tree represents $$2\times(x+\sin x)$$.
+This tree represents $2\times(x+\sin x)$.
 
 ### Sampling with equal probability
 
@@ -108,57 +108,57 @@ When making the random decisions required to generate trees, all options can't h
 
 > Naive algorithms (such as... techniques using fixed probabilities for nodes to be leaves, unary, or binary) tend to favor deep trees over broad trees, or left-leaning over right-leaning trees.
 
-Each step, the random decisions reduce to a single choice. Given $$n$$ remaining internal nodes and $$e$$ empty nodes, assign the first $$k$$ nodes as leaves, and assign the next node as either a unary or binary node. The paper summarizes the probability of each option as:
+Each step, the random decisions reduce to a single choice. Given $n$ remaining internal nodes and $e$ empty nodes, assign the first $k$ nodes as leaves, and assign the next node as either a unary or binary node. The paper summarizes the probability of each option as:
 
-> $$P(L(e, n)=(k,a))$$ is the probability that the next internal node is in position $$k$$ and has arity[^arity] $$a$$.
+> $P(L(e, n)=(k,a))$ is the probability that the next internal node is in position $k$ and has arity[^arity] $a$.
 
 [^arity]: Here "arity" is the same thing as node degree; a unary node has arity 1, and a binary node has arity 2. [More on this concept](https://en.wikipedia.org/wiki/Arity).
 
-To calculate this probability, count all the possible trees before and after the choice. Assigning an internal node leaves $$n-1$$ remaining. If the node is unary, $$k$$ empty nodes become leaves, the unary node consumes another, but it creates a new one as its child, so the remaining empty nodes are $$e-k$$.
+To calculate this probability, count all the possible trees before and after the choice. Assigning an internal node leaves $n-1$ remaining. If the node is unary, $k$ empty nodes become leaves, the unary node consumes another, but it creates a new one as its child, so the remaining empty nodes are $e-k$.
 
-$$P(L(e,n)=(k, \text{unary}))=\frac{\text{number of trees with $n-1$ internal nodes generated from $e-k$ nodes}}{\text{number of trees with $n$ internal nodes generated from $e$ empty nodes}}$$
+$$P(L(e,n)=(k, \text{unary}))=\frac{\text{number of trees with }n-1\text{ internal nodes generated from }e-k\text{ nodes}}{\text{number of trees with }n\text{ internal nodes generated from }e\text{ empty nodes}}$$
 
-A binary node is the same, but it has two children, leaving $$e-k+1$$ empty nodes.
+A binary node is the same, but it has two children, leaving $e-k+1$ empty nodes.
 
-$$P(L(e,n)=(k, \text{binary}))=\frac{\text{number of trees with $n-1$ internal nodes generated from $e-k+1$ nodes}}{\text{number of trees with $n$ internal nodes generated from $e$ empty nodes}}$$
+$$P(L(e,n)=(k, \text{binary}))=\frac{\text{number of trees with }n-1\text{ internal nodes generated from }e-k+1\text{ nodes}}{\text{number of trees with }n\text{ internal nodes generated from }e\text{ empty nodes}}$$
 
 To save space, use the notation:
 
-$$D(e, n)=\text{number of trees with $n$ internal nodes generated from $e$ empty nodes}$$
+$$D(e, n)=\text{number of trees with }n\text{ internal nodes generated from }e\text{ empty nodes}$$
 
 Calculating this number recursively is possible with the following three insights:
 
-1. If there are no more internal nodes to assign, only one tree is possible (the one you already have), so $$D(e,0)=1$$ for all $$e\geq0$$.
+1. If there are no more internal nodes to assign, only one tree is possible (the one you already have), so $D(e,0)=1$ for all $e\geq0$.
 
-2. If there are no empty nodes, generating trees with any remaining internal nodes is impossible, so $$D(0,n)=0$$ for all $$n>0$$.
+2. If there are no empty nodes, generating trees with any remaining internal nodes is impossible, so $D(0,n)=0$ for all $n>0$.
 
-3. For $$e>0$$ and $$n>0$$, there are three possibilities for the first node:
+3. For $e>0$ and $n>0$, there are three possibilities for the first node:
 
-    a. It's a leaf, leaving $$e-1$$ empty nodes and $$n$$ internal nodes.
+    a. It's a leaf, leaving $e-1$ empty nodes and $n$ internal nodes.
 
-    b. It's a unary node, leaving $$e$$ empty nodes (one consumed and one produced) and $$n-1$$ internal nodes.
+    b. It's a unary node, leaving $e$ empty nodes (one consumed and one produced) and $n-1$ internal nodes.
 
-    c. It's a binary node, leaving $$e+1$$ empty nodes (one consumed and two produced) and $$n-1$$ internal nodes.
+    c. It's a binary node, leaving $e+1$ empty nodes (one consumed and two produced) and $n-1$ internal nodes.
 
 Restating insight 3:
 
 $$D(e,n)=D(e-1,n)+D(e,n-1)+D(e+1,n-1)$$
 
-Together, these form a recursive expression for $$D(e,n)$$. You can even calculate these values in Excel, if you want! Here's a table of the first 10 values:
+Together, these form a recursive expression for $D(e,n)$. You can even calculate these values in Excel, if you want! Here's a table of the first 10 values:
 
-![A table of the first 10 values of D(e,n)](/assets/media/integration/excel_table.webp){: width="841" height="264"}
+![A table of the first 10 values of D(e,n)](/assets/media/integration/excel_table.webp)
 
-A table of the first 10 values of $$D(e,n)$$.
-{: .img-caption}
+A table of the first 10 values of $D(e,n)$.
+{.img-caption}
 
-![How the addition works.](/assets/media/integration/addition_spreadsheet.webp){: width="205" height="129"}
+![How the addition works.](/assets/media/integration/addition_spreadsheet.webp)
 
 How the addition works.
-{: .img-caption}
+{.img-caption}
 
 To prevent this calculation taking up too much time, I [memoized](https://whatthefuck.is/memoization) the function by caching its results (this combo, recursion and memoization, is also known as [Dynamic Programming](https://stackoverflow.blog/2022/01/31/the-complete-beginners-guide-to-dynamic-programming/)).
 
-Now, with a way to calculate $$D(e,n)$$, define:
+Now, with a way to calculate $D(e,n)$, define:
 
 $$P(L(e,n)=(k,\text{unary})) = \frac{D(e-k, n-1)}{D(e,n)}$$
 
@@ -222,10 +222,10 @@ def integrate_functions_parallel(functions: list[str]) -> list[str]:
 
 This solves the parallelism issue, but I still wanted timeouts. If a function takes a long time to integrate, it can clog up the whole process! Without timeouts, I worried that each process would waste most of its time on slow integrals which would never compute.
 
-![In this example, slow integrals dominate over fast ones, even though there are many more fast ones.](/assets/media/integration/fast_and_slow_processes.webp){: width="631" height="574"}
+![In this example, slow integrals dominate over fast ones, even though there are many more fast ones.](/assets/media/integration/fast_and_slow_processes.webp)
 
 In this example, slow integrals dominate over fast ones, even though there are many more fast ones.
-{: .img-caption}
+{.img-caption}
 
 I chose to make processes time out with the [wrapt timeout decorator](https://pypi.org/project/wrapt-timeout-decorator/). The timeout would raise an exception if any process took longer than a specified time. If this happened, I would catch the exception and count the integration as failed.
 
@@ -299,10 +299,10 @@ It works by running a server (the [Temporal Service](https://docs.temporal.io/ev
 
 [^temporal-disclaimer]: I'm not affiliated with Temporal, and I don't care if you use it. I do have a pretty sweet pair of Temporal socks, though.
 
-![Temporal development network topology, from the Temporal docs](/assets/media/integration/basic-platform-topology-development.svg){: width="1301" height="699"}
+![Temporal development network topology, from the Temporal docs](/assets/media/integration/basic-platform-topology-development.svg){width="1301" height="699"}
 
 Temporal development network topology, from the [Temporal docs](https://docs.temporal.io/).
-{: .img-caption}
+{.img-caption}
 
 To make my code run on temporal workers, I needed to separate it into [workflows and activities](https://docs.temporal.io/evaluate/development-production-features/core-application) that would run on the workers. An _activity_ is a function which is failure-prone: in my case, integration and function generation. A _workflow_ is a function which sequences and orchestrates activities. Workflows shouldn't be prone to internal failures themselves, but they should be able to handle failing activities. Making the changes to my integration code was pretty easy; all I needed to do was add the [`activity.defn`](https://docs.temporal.io/develop/python/core-application#develop-activities) decorator.
 
@@ -381,28 +381,28 @@ async def main():
 
 I ran the database and Temporal Service on my Raspberry Pi, which I've named Shasta after the [famous mountain](https://www.usgs.gov/volcanoes/mount-shasta). I ran workers on Shasta, my desktop computer, my laptop, and my wife's MacBook.
 
-![4 workers registered in the Temporal UI](/assets/media/integration/temporal_ui.webp){: width="496" height="445"}
+![4 workers registered in the Temporal UI](/assets/media/integration/temporal_ui.webp)
 
 All four workers registered in the Temporal UI.
-{: .img-caption}
+{.img-caption}
 
 I switched from SQLite to [Postgres in docker](https://www.docker.com/blog/how-to-use-the-postgres-docker-official-image/) so that all workers could access the database. To enable access over my network, I had to change some [`ufw`](https://wiki.ubuntu.com/UncomplicatedFirewall) (firewall) settings. While I was doing that I closed port 22, disabling SSH. To re-enable it, I needed to actually plug a keyboard and mouse into the Raspberry Pi, something I'd avoided so far. Oh well.
 
 While only one worker would run on each computer, each worker would run a process on each CPU. This meant I could run 44 concurrent processes!
 
-![The cluster in action](/assets/media/integration/cluster.webp){: width="600" height="450"}
+![The cluster in action](/assets/media/integration/cluster.webp)
 
 The cluster in action[^censor-foot]!
-{: .img-caption}
+{.img-caption}
 
 [^censor-foot]: I censored Jackie's foot in the background, if you're wondering about the mosaic.
 
 Eventually I decided to suspend the worker on Shasta. Running all 4 cores at 100% was too much for the [passive cooling case](https://flirc.tv/collections/case/products/raspberry-pi-5-case) I bought. Maybe someday I'll invest in a [fan](https://www.raspberrypi.com/products/raspberry-pi-5-case/).
 
-![A hot raspberry pi](/assets/media/integration/rpi_temp.webp){: width="326" height="315"}
+![A hot raspberry pi](/assets/media/integration/rpi_temp.webp)
 
 A little toasty.
-{: .img-caption}
+{.img-caption}
 
 This setup generated functions at about three times the speed, enough to generate a pretty big dataset.
 
@@ -412,7 +412,7 @@ I didn't do anything groundbreaking here, but I'll summarize:
 
 - I fine-tuned [MathBERT](https://huggingface.co/tbs17/MathBERT) using [this guide](https://huggingface.co/docs/transformers/en/tasks/sequence_classification).
 - I did the training on my desktop, running [PyTorch](https://pytorch.org/) with [CUDA](https://developer.nvidia.com/cuda-toolkit) on a [4080](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/).
-- I trained the model for 3 epochs with a learning rate of $$10^{-5}$$, but stopped early on the first signs of [overfitting](https://www.ibm.com/topics/overfitting).
+- I trained the model for 3 epochs with a learning rate of $10^{-5}$, but stopped early on the first signs of [overfitting](https://www.ibm.com/topics/overfitting).
 - Accuracy on the validation set was about 95%.
 - [My code is here](https://github.com/cckolon/intclass/blob/main/ml_modules/training.py), feel free to check it out!
 

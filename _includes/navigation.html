@@ -1,8 +1,8 @@
-{% assign page_url = page.url | remove: 'index.html' | remove: '/' %}
+{% set page_url = page.url | replace("/", "") %}
 <nav class="wide-nav">
   -
   {% for item in site.data.navigation %}
-    {% assign item_link = item.link | remove: '/' %}
+    {% set item_link = item.link | replace("/", "") %}
     {% if page_url == item_link %}
       <span class="current">
         {{- item.name -}}
@@ -20,9 +20,9 @@
 
 <nav class="narrow-nav">
   -
-  {% assign mid = site.data.navigation.size | divided_by: 2 %}
+  {% set mid = (site.data.navigation | length) // 2 %}
   {% for item in site.data.navigation %}
-    {% assign item_link = item.link | remove: '/' %}
+    {% set item_link = item.link | replace("/", "") %}
     {% if page_url == item_link %}
       <span class="current">
         {{- item.name -}}
@@ -35,7 +35,7 @@
       </a>
     {% endif %}
     -
-    {% if forloop.index == mid %}
+    {% if loop.index == mid %}
       <br> -
     {% endif %}
   {% endfor %}

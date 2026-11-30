@@ -16,13 +16,13 @@ Defense tech has suddenly become cool from the perspective of investors and star
 
 The current state of things is very bad.
 
-When I worked on the crew of PCU New Jersey, a submarine under construction in Newport News Shipyard, I saw the current state of government contracting. As sailors, we were supposed to be the "demanding customer," responsible for representing the taxpayer and holding the shipyard accountable. In reality, we were anything but. In between buying $5000 wrenches and $80 rolls of duct tape, we watched the ship's estimated completion date slip three years, mostly due to poor planning and screwups. Despite their best efforts, the Navy has been utterly unable to make progress in shipbuilding, and the goal rate of two submarines a year seems more and more like a fantasy ([the best we can do right now is 1.2, even though we pay for two](https://www.cbo.gov/publication/61155)).
+When I worked on the crew of PCU New Jersey, a submarine under construction in Newport News Shipyard, I saw the current state of government contracting. As sailors, we were supposed to be the "demanding customer," responsible for representing the taxpayer and holding the shipyard accountable. In reality, we were anything but. In between buying \$5000 wrenches and \$80 rolls of duct tape, we watched the ship's estimated completion date slip three years, mostly due to poor planning and screwups. Despite their best efforts, the Navy has been utterly unable to make progress in shipbuilding, and the goal rate of two submarines a year seems more and more like a fantasy ([the best we can do right now is 1.2, even though we pay for two](https://www.cbo.gov/publication/61155)).
 
-![Commissioning USS New Jersey](/assets/media/ai-government/njy-commissioning.webp){: width="1386" height="996"}
+![Commissioning USS New Jersey](/assets/media/ai-government/njy-commissioning.webp)
 Me and some of my former colleagues at USS New Jersey's commissioning, three years late. By the time the ship was commissioned, I was a civilian!
-{: .img-caption}
+{.img-caption}
 
-Shipbuilding is not the only area in which US defense contractors are falling short. While I was on active duty, most Navy commands used a tool called NAVFIT98 to fill out performance reviews for sailors. NAVFIT98 was developed in 1998, hence the name. In 2019, the Navy awarded a [$63 million contract](https://www.war.gov/News/Contracts/Contract/Article/1856970/contracts-for-may-23-2019/) to Deloitte[^deloitte] for IT services in support of HR modernization. Specifically, these services include [Performance Evaluation Technologies](https://www.highergov.com/contract/N0017819D7502-N0018924F3042/), enumerated in a follow-on contract. The new performance evaluation tool which was supposed to replace NAVFIT98 was called [eNavFit](https://www.navy.mil/Press-Office/News-Stories/display-news/Article/2725667/enavfit-active-duty-pilot-program-to-kick-off/).
+Shipbuilding is not the only area in which US defense contractors are falling short. While I was on active duty, most Navy commands used a tool called NAVFIT98 to fill out performance reviews for sailors. NAVFIT98 was developed in 1998, hence the name. In 2019, the Navy awarded a [\$63 million contract](https://www.war.gov/News/Contracts/Contract/Article/1856970/contracts-for-may-23-2019/) to Deloitte[^deloitte] for IT services in support of HR modernization. Specifically, these services include [Performance Evaluation Technologies](https://www.highergov.com/contract/N0017819D7502-N0018924F3042/), enumerated in a follow-on contract. The new performance evaluation tool which was supposed to replace NAVFIT98 was called [eNavFit](https://www.navy.mil/Press-Office/News-Stories/display-news/Article/2725667/enavfit-active-duty-pilot-program-to-kick-off/).
 
 [^deloitte]: It's unclear how much involvement Deloitte had in the development of eNavFit, since the eNavFit brand name is not spelled out in the contract. The Performance Evaluation Technologies language makes it seem like Deloitte was the prime contractor, but possibly Navy personnel or Advisory and Assistance Services (A&AS) contractors were involved. Deloitte's PET contract was cut short in 2025, which coincides with the premature end of the eNavFit program.
 
@@ -69,10 +69,10 @@ The most important thing to understand about winning PORs is that your users and
 
 [^peo-ssa]: Technically, the PEO is not always the person who awards contract funding to a vendor. That is the Source Selection Authority (SSA). In practice these are often the same person, and they are almost always inside the same organization. Even if the SSA is someone else, the PEO writes the requirements that determine which vendors are competitive.
 
-![Chain fork](/assets/media/ai-government/chain_fork.webp){: width="1300" height="868"}
+![Chain fork](/assets/media/ai-government/chain_fork.webp)
 
 The sort of thing PEOs might buy if they were in charge of procuring silverware[^the-uncomfortable].
-{: .img-caption}
+{.img-caption}
 
 [^the-uncomfortable]: From "[The Uncomfortable](https://www.theuncomfortable.com/)" by Katerina Kamprani.
 
@@ -82,7 +82,7 @@ In reality, the sales cycle starts before the requirements are written. Companie
 
 [^enabled-intelligence]: There are some significant exceptions here, like when new startup Enabled Intelligence [beat Scale AI](https://finance.yahoo.com/news/startup-60-employees-autism-spectrum-193135425.html) to win the SEQUOIA data labeling contract from NGA. Situations like this are heartwarming, but they are not the norm.
 
-![Alec Baldwin in front of a blackboard with "Always Be Shaping" written on it](/assets/media/ai-government/glengarry.webp){: width="1792" height="1104"}
+![Alec Baldwin in front of a blackboard with "Always Be Shaping" written on it](/assets/media/ai-government/glengarry.webp)
 
 It's important to understand the motives of PEOs. If a PEO takes a chance on your startup and it ends up failing to deliver, the PEO may be fired or otherwise sanctioned. If the PEO chooses a prime who has done decent work in the past, and the prime fails to deliver, the PEO may also face consequences, but at least the decision looks sound in retrospect. Most importantly, the PEO gains little if your startup is wildly successful. All of these factors incentivize PEOs to be risk-averse. As the saying goes, no one ever got fired for buying IBM. Winnerball. To sell effectively to the PEO, you have to make a case that they will be _unable to get your capability at all_ if they go to a competitor.
 
@@ -94,7 +94,7 @@ If you bet on AI in 2026, you are betting on future capabilities. OpenAI, Anthro
 
 With this in mind, AI companies selling to the government must emphasize different sides of their story to investors and customers. To investors, they should of course emphasize that future AI capabilities will be very good, but to land contracts with the government, they must have a cohesive product vision that works with what is currently available. Many product managers (or "mission strategists" or whatever) do not understand this, and try to create outlandish and futuristic products. I have seen many teams try to build something that seems just barely possible with the state of current AI tech, and these teams often fail because this task is very hard! You already need a sales miracle to succeed in government, don't bet on a technical miracle as well. 
 
-Microsoft just signed a [$9.7 billion contract](https://www.reuters.com/business/pentagon-awards-microsoft-97-billion-deal-bid-cut-costs-end-license-sprawl-2026-05-27/) for Word, Excel, and PowerPoint. Your product does not need to be futuristic. It just needs to work.
+Microsoft just signed a [\$9.7 billion contract](https://www.reuters.com/business/pentagon-awards-microsoft-97-billion-deal-bid-cut-costs-end-license-sprawl-2026-05-27/) for Word, Excel, and PowerPoint. Your product does not need to be futuristic. It just needs to work.
 
 ## What does it cost?
 
@@ -116,7 +116,7 @@ So you can't neglect product management. But what if you can't find a person who
 
 If your product managers don't know what's necessary, they will often default to building things they _think_ the government wants. The public image of the military is shaped by action films and video games, so products from inexperienced product managers tend to follow suit: excessively tactical, niche, and sexy. The engineers will be more than willing to build these things, and you can invest a lot of time and money in them before discovering that the user doesn't want them.
 
-![A venn diagram of what the government wants and what civilians think the government wants](/assets/media/ai-government/venn.jpg){: width="1712" height="1152"}
+![A venn diagram of what the government wants and what civilians think the government wants](/assets/media/ai-government/venn.jpg)
 
 An appropriately user-obsessed company will fix this by soliciting feedback from users during a trial period: a very good idea! Unfortunately it is easy to ask the user a half-assed question like "do you like the product?" or "do you need this?" to which they will always answer "yes." It costs them nothing to tell you your product is great, because they do not have purchasing authority; that's the PEO's job! If you want to generate meaningful feedback this way, you have to ask harder questions: "Can you call us out publicly for doing a good job?" "Can you send a letter to your boss asking for this capability?" "Can you submit a UFR?" "No? Well, what would it take?" This sounds an awful lot like sales, but product management needs to be involved here or else they will never learn what the customer actually needs.
 
@@ -149,10 +149,10 @@ Most companies separate compliance work from normal engineering work. There is u
 
 Most government SaaS teams do some form of "low-side development, high-side deployment," meaning that there is some development instance of the software on a commercial network with fewer controls, and a secure, production environment inside the government's walled garden. This, by itself, is a good strategy and makes development much faster, but it can be dangerous too. It is easy to make the development instance look good, so the engineering team will naturally want to demo the product there. This invariably leads to demos of features that aren't actually ready for production. It is common to hear something like "we just have to work out a few kinks before this is ready for users." Like I said above, often those kinks are about 70% of the work.
 
-![It works on my machine](/assets/media/ai-government/works-on-my-pc.webp){: width="500" height="700"}
+![It works on my machine](/assets/media/ai-government/works-on-my-pc.webp)
 
 Send this to your engineers when something works in dev and not prod.
-{: .img-caption}
+{.img-caption}
 
 If you're doing classified work, the whole engineering team should be cleared, otherwise the non-cleared people will gradually grow apart from the actual requirements of your software. This is hard to do but it's [getting better](https://steveblank.substack.com/p/security-clearances-at-the-speed). You should try to hire already-cleared people rather than hire people and then try to get them a clearance, which is a long, unpredictable process. Only hiring cleared engineers shrinks your candidate pool and makes things harder for your recruiters, but it's better than the alternative "in-group, out-group" dynamic that develops when only half the team is cleared.
 

@@ -1,55 +1,37 @@
 {% if paginator.total_pages > 1 %}
-  {% comment %}
-    Compute base path: on page 2+, page.url is /blog/page/N/..., split off the /page/ suffix.
-    On page 1, page.url is /blog/index.html, strip index.html then normalize.
-  {% endcomment %}
-  {% assign url_parts = page.url | split: '/page/' %}
-  {% if url_parts.size > 1 %}
-    {% assign base_path = url_parts[0] | append: '/' %}
-  {% else %}
-    {% assign base_path = url_parts[0]
-      | split: 'index.html'
-      | first
-      | remove: '.html'
-      | append: '/'
-      | replace: '//', '/'
-    %}
-  {% endif %}
-
-  {% assign cur = paginator.page %}
-  {% assign total = paginator.total_pages %}
-  {% assign range_start = cur | minus: 1 %}
-  {% assign range_end = cur | plus: 1 %}
-  {% if range_start < 1 %}{% assign range_start = 1 %}{% endif %}
-  {% if range_end > total %}{% assign range_end = total %}{% endif %}
+  {% set cur = paginator.page %}
+  {% set total = paginator.total_pages %}
+  {% set range_start = [cur - 1, 1] | max %}
+  {% set range_end = [cur + 1, total] | min %}
+  {% set first = paginator.pages | first %}
+  {% set last = paginator.pages | last %}
 
   <nav class="pagination">
-    <link rel="prefetch" href="{{ base_path }}">
+    <link rel="prefetch" href="{{ first.url }}">
     {% if range_start > 1 %}
-      <a href="{{ base_path }}" class="pagination-page">1</a>
+      <a href="{{ first.url }}" class="pagination-page">1</a>
       {% if range_start > 2 %}
         <span class="pagination-ellipsis">&hellip;</span>
       {% endif %}
     {% endif %}
 
-    {% for i in (range_start..range_end) %}
-      {% if i == cur %}
-        <span class="pagination-page pagination-current">{{ i }}</span>
-      {% elsif i == 1 %}
-        <a href="{{ base_path }}" class="pagination-page">{{ i }}</a>
-      {% else %}
-        <link rel="prefetch" href="{{ base_path }}page/{{ i }}/">
-        <a href="{{ base_path }}page/{{ i }}/" class="pagination-page">{{ i }}</a>
+    {% for p in paginator.pages %}
+      {% if p.number >= range_start and p.number <= range_end %}
+        {% if p.is_current %}
+          <span class="pagination-page pagination-current">{{ p.number }}</span>
+        {% else %}
+          {% if p.number > 1 %}<link rel="prefetch" href="{{ p.url }}">{% endif %}
+          <a href="{{ p.url }}" class="pagination-page">{{ p.number }}</a>
+        {% endif %}
       {% endif %}
     {% endfor %}
 
     {% if range_end < total %}
-      {% assign total_minus_1 = total | minus: 1 %}
-      {% if range_end < total_minus_1 %}
+      {% if range_end < total - 1 %}
         <span class="pagination-ellipsis">&hellip;</span>
       {% endif %}
-      <link rel="prefetch" href="{{ base_path }}page/{{ total }}/">
-      <a href="{{ base_path }}page/{{ total }}/" class="pagination-page">{{ total }}</a>
+      <link rel="prefetch" href="{{ last.url }}">
+      <a href="{{ last.url }}" class="pagination-page">{{ total }}</a>
     {% endif %}
   </nav>
 {% endif %}

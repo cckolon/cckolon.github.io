@@ -27,7 +27,7 @@ When I first started putting things on the web, I thought that this would be a p
 
 It's hard to make sense of these by themselves, but there are plenty of log analyzers online that will help. [GoAccess](https://goaccess.io/) is one of the most popular. It has great built-in dashboards like the one below, and it can also make html pages that you can serve on your site. Plus, it's free and open source!
 
-![GoAccess dashboard](/assets/media/rolling-analytics/goaccess-dashboard.webp){: width="730" height="435"}
+![GoAccess dashboard](/assets/media/rolling-analytics/goaccess-dashboard.webp)
 
 An approach like this works great for old-school sites running on a dedicated server, but it didn't work out-of-the-box for me, because I deploy my applications in a more "modern" (complex) way.
 
@@ -40,11 +40,11 @@ I've been putting stuff on the web since about 2020 or 2021. I have 4 websites.
 - [bearingsonly.net](https://bearingsonly.net/), a submarine combat game built with React/NodeJS,
 - [jfmm.net](https://jfmm.net/), a semantic search engine built with HTMX/Django.
 
-Since this site is static, I host it for free on [GitHub Pages](https://pages.github.com/). The other sites all require server-side computation, so I host them as containers on [DigitalOcean's app platform](https://vannevarlabs.atlassian.net/wiki/spaces/SE/pages/1901461507/Adding+Instagram+Areas+for+Serra). At $5 per month, this is cheaper than some approaches I've used in the past (like renting a droplet or EC2 instance). Also, I don't have to configure HTTPS and deployment actions myself. Another nice benefit is that DigitalOcean puts my sites behind a Cloudflare reverse proxy, which protects me from some types of bots and attackers.
+Since this site is static, I host it for free on [GitHub Pages](https://pages.github.com/). The other sites all require server-side computation, so I host them as containers on [DigitalOcean's app platform](https://vannevarlabs.atlassian.net/wiki/spaces/SE/pages/1901461507/Adding+Instagram+Areas+for+Serra). At \$5 per month, this is cheaper than some approaches I've used in the past (like renting a droplet or EC2 instance). Also, I don't have to configure HTTPS and deployment actions myself. Another nice benefit is that DigitalOcean puts my sites behind a Cloudflare reverse proxy, which protects me from some types of bots and attackers.
 
 I have one shared Postgres instance on DigitalOcean with databases for the apps that require them, and another shared Redis cache. I do it like this to save money. Hosted databases are expensive!!
 
-![A simplified diagram of my devops system](/assets/media/rolling-analytics/website-layout.webp){: width="1600" height="600"}
+![A simplified diagram of my devops system](/assets/media/rolling-analytics/website-layout.webp)
 
 If I were hardcore, I'd host all my sites on my own hardware at my house, but cloud hosting is more convenient for a lot of reasons. From a safety perspective, I don't want to open my home to outside traffic[^selfhosting]. From a user experience perspective, I want the uptime and speed advantages of a cloud-hosted server (and caching from Cloudflare).
 
@@ -62,7 +62,7 @@ Finally, there is a lot of bot traffic. [More than half of worldwide internet tr
 
 [Google Analytics](https://developers.google.com/analytics) is what most people use for this. It's two lines of frontend code that you can copy-paste into your site's HTML. Then you can connect to a dashboard which shows you some information about your users.
 
-![my Google Analytics dashboard](/assets/media/rolling-analytics/google-analytics.webp){: width="2556" height="840"}
+![my Google Analytics dashboard](/assets/media/rolling-analytics/google-analytics.webp)
 
 Google Analytics is great in some respects, and it exposes some clear benefits of frontend analytics, compared to server logs. For example, Google Analytics can tell you the following information:
 
@@ -291,7 +291,7 @@ You might ask why I need to truncate so much data from IPV6 addresses, and so li
 
 Because IPV4 addresses are scarce, each internet service provider (ISP) receives only small blocks. For example, a small regional ISP may only get a `/22` CIDR block, which contains only 1024 addresses. It's likely that the ISP will assign most of these addresses to actual users. This means that truncating only the last byte produces a decent amount of ambiguity. Even better, many ISPs use network address translation (NAT) to share one address between customers, increasing the ambiguity further. This makes it unlikely that I could ever identify a user uniquely based on their `/24` subnet.
 
-Unlike IPV4 addresses, IPV6 addresses are numerous, and the possible address space numbers just under $$2^{128}$$ of them (about 340 billion billion billion). Because there is no scarcity, IPV6 addresses contain a lot more redundancy. The entire second half of an IPV6 address---the [host identifier](https://intronetworks.cs.luc.edu/1/html/ipv6.html#host-identifier)---acts as a key that identifies the device specifically. Sometimes, these host identifiers are even generated from the device's MAC address and shared between networks ([though this is now discouraged for privacy reasons](https://www.rfc-editor.org/rfc/rfc7217)). Clearly I had to strip the entire host identifier from the address.
+Unlike IPV4 addresses, IPV6 addresses are numerous, and the possible address space numbers just under $2^{128}$ of them (about 340 billion billion billion). Because there is no scarcity, IPV6 addresses contain a lot more redundancy. The entire second half of an IPV6 address---the [host identifier](https://intronetworks.cs.luc.edu/1/html/ipv6.html#host-identifier)---acts as a key that identifies the device specifically. Sometimes, these host identifiers are even generated from the device's MAC address and shared between networks ([though this is now discouraged for privacy reasons](https://www.rfc-editor.org/rfc/rfc7217)). Clearly I had to strip the entire host identifier from the address.
 
 Even without the host identifier, the first half of an IPV6 would still exactly identify the device's network. Because of this I decided to remove another 16 of the least significant bits, storing only the first 48 bits and truncating the remaining 80. Just like in IPV4, I was removing the least significant quarter from the network-identifying part of the address. This is [the same policy that Google follows](https://support.google.com/analytics/answer/2763052) so I felt pretty safe.
 
@@ -315,15 +315,15 @@ def anonymize_ip(ip_str: str) -> str:
 
 To visualize the data, I set up a [Metabase](https://www.metabase.com/) server on my cloud instance. The server loads data from Postgres according to database queries that you can set up in their visual query builder. For example, you can get the following map with the following query:
 
-![session pinmap](/assets/media/rolling-analytics/session-pinmap.webp){: width="2128" height="932"}
+![session pinmap](/assets/media/rolling-analytics/session-pinmap.webp)
 
-![session pinmap query](/assets/media/rolling-analytics/session-pinmap-query.webp){: width="3000" height="1570"}
+![session pinmap query](/assets/media/rolling-analytics/session-pinmap-query.webp)
 
 Or you can track user view time like this:
 
-![engagement time](/assets/media/rolling-analytics/engagement-time.webp){: width="2920" height="1484"}
+![engagement time](/assets/media/rolling-analytics/engagement-time.webp)
 
-![engagement time query](/assets/media/rolling-analytics/engagement-time-query.webp){: width="2950" height="1524"}
+![engagement time query](/assets/media/rolling-analytics/engagement-time-query.webp)
 
 Again, to save money, I am running Metabase in the same container as the FastAPI server and my link shortener Nginx reverse proxy. Luckily this is as simple as installing openJDK and downloading the Metabase application in my dockerfile.
 

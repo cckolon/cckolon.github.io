@@ -28,7 +28,7 @@ I've [written about semantic search before](/2024/01/31/jrnlsearch/). The idea i
 
 To search through the chunks, the system embeds the user's query, and then searches for the nearest neighbors among the embedded documents (usually with a [vector database](https://en.wikipedia.org/wiki/Vector_database) optimized for such queries). A nice property of semantic search is that most of the computation (embedding the chunks) can happen ahead of time, and the system only needs to generate the single query embedding at query time.
 
-![Embedding chunk and query vectors](/assets/media/jfmm/embedding.webp){: width="2164" height="1036"}
+![Embedding chunk and query vectors](/assets/media/jfmm/embedding.webp)
 
 The first iteration of JFMM.net was a pure vector similarity search engine. I extracted the text from the JFMM and chunked it with [Unstructured](https://github.com/Unstructured-IO/unstructured) (the open source version of [Unstructured.io](https://unstructured.io/)'s product). Then I embedded the data with [nomic-embed-text-v1.5](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5). I set up a cloud hosted Postgres database and installed the [PGVector](https://github.com/pgvector/pgvector) vector search extension, then uploaded all the data.
 
@@ -36,7 +36,7 @@ I built the site itself with [FastAPI](https://fastapi.tiangolo.com/), and used 
 
 This worked well! There were a couple problems though.
 
-- Hosted Postgres instances are expensive! The cheapest option from DigitalOcean was $20/month, a chunk of change for a side project.
+- Hosted Postgres instances are expensive! The cheapest option from DigitalOcean was \$20/month, a chunk of change for a side project.
 - Sentence Transformers wasn't optimized for the environment I was running it in (a CPU on a cloud server). It used a lot of RAM, forcing me to upsize my server, and it was hard to find ways to make performance faster or cheaper.
 - The search results often didn't seem to be exactly what I wanted - they would have related meanings, but the results wouldn't always be _answers_ to the questions I was asking. Often, the right answer was in the results, but it wasn't #1.
 
@@ -57,7 +57,7 @@ LIMIT 50;
 
 Where the placeholder `?` represents a query embedding.
 
-Under the hood, `sqlite-vec` is less sophisticated than PGVector. PGVector supports several different vector indices like [HNSW](https://arxiv.org/pdf/1603.09320) or [IVFFlat](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-inverted-file-flat-vector-indexes.html), but `sqlite-vec` currently [only supports brute force search](https://github.com/asg017/sqlite-vec/issues/172), where the database checks the distance between the query vector and each row vector on each query. This uses fast, native C libraries, but could still become a problem if I were scaling to millions of vectors since the query time would scale with [$$O(\text{number of rows})$$](https://en.wikipedia.org/wiki/Time_complexity#Linear_time). In my case, though, I only planned on storing a constant number of chunks (about 20 thousand) and my tests of query latency were comparable between both databases.
+Under the hood, `sqlite-vec` is less sophisticated than PGVector. PGVector supports several different vector indices like [HNSW](https://arxiv.org/pdf/1603.09320) or [IVFFlat](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-inverted-file-flat-vector-indexes.html), but `sqlite-vec` currently [only supports brute force search](https://github.com/asg017/sqlite-vec/issues/172), where the database checks the distance between the query vector and each row vector on each query. This uses fast, native C libraries, but could still become a problem if I were scaling to millions of vectors since the query time would scale with [$O(\text{number of rows})$](https://en.wikipedia.org/wiki/Time_complexity#Linear_time). In my case, though, I only planned on storing a constant number of chunks (about 20 thousand) and my tests of query latency were comparable between both databases.
 
 With this approach, I could embed the entire manual once on my high-powered local machine, generate the SQLite file, and send it to a persistent volume in my container. This is much faster than trying to generate all the embeddings on a cloud server.
 
@@ -71,7 +71,7 @@ Luckily, there is a good solution for this. Most ML models store weights as full
 
 Choosing the right quantization is a fascinating subject. Nomic includes, a table in their [Hugging Face repository](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF) which compares the mean squared error (MSE) of embedding vectors for different quantizations compared to the 32-bit version. I made a graph of the table here: you can see that the log MSE scales inversely with the size of the model.
 
-![Quantization MSE compared with model size](/assets/media/jfmm/quant_mse_vs_size.webp){: width="1979" height="1180"}
+![Quantization MSE compared with model size](/assets/media/jfmm/quant_mse_vs_size.webp)
 
 I chose an 8 bit quantization, which lowers the RAM requirements by 75% while still maintaining good precision.
 
@@ -95,9 +95,9 @@ Since `llama.cpp` runs independently of Python, I didn't need to download any ot
 
 To address irrelevant results, I decided to add a [reranker](https://www.mongodb.com/resources/basics/artificial-intelligence/reranking-models): a model which evaluates each search result against the query and scores it by relevance. This moves the most relevant results to the top, and helps filter out false positive results that are actually irrelevant.
 
-For reranking to be effective, we retrieve a larger-than-needed number of results from the vector database, and then evaluate each one against the query to generate a relevance score. We sort by the relevance score, and discard all but the top $$N$$.
+For reranking to be effective, we retrieve a larger-than-needed number of results from the vector database, and then evaluate each one against the query to generate a relevance score. We sort by the relevance score, and discard all but the top $N$.
 
-![Vector search with reranking](/assets/media/jfmm/reranking.webp){: width="2634" height="830"}
+![Vector search with reranking](/assets/media/jfmm/reranking.webp)
 
 To avoid reintroducing the Python ML libraries that I had just eliminated, I used `llama.cpp` for the reranker as well. While [support for reranking is newer in `llama.cpp`](https://github.com/ggml-org/llama.cpp/issues/8555), there are still models that work, with decently small quantizations. I chose [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3) and used the 8-bit quantization.
 
@@ -141,7 +141,7 @@ Then we rerank and select the top 4. How should we select the next page?
 - If we offset by 8, we eliminate 4 good candidates and ensure that the user will never see them.
 - You might think that we could just select the 4 results not shown after reranking, but what if one of these is an irrelevant false positive and the 9th result from vector search would have outperformed it?
 
-![the problem with pagination](/assets/media/jfmm/pagination_problem.webp){: width="2128" height="954"}
+![the problem with pagination](/assets/media/jfmm/pagination_problem.webp)
 
 ### Eliminating repeated results
 
@@ -252,6 +252,6 @@ Here are the biggest effects that I noticed from these changes.
 
 **Better dev experience**. After switching to `sqlite-vec`, I only had to worry about a single container and a SQLite file, rather than screw around with a connection to a hosted database. Also, eliminating Python ML libraries made the images much smaller, so build and deploy times are faster now.
 
-**Cheaper infrastructure**. Eliminating hosted databases saves a lot of money, and using quantized models means that my containers require less RAM and I can run them on cheaper servers. Altogether this project now costs me less than $2 per month, down from $25 or so (it's so cheap because I'm hosting several projects on the same server).
+**Cheaper infrastructure**. Eliminating hosted databases saves a lot of money, and using quantized models means that my containers require less RAM and I can run them on cheaper servers. Altogether this project now costs me less than \$2 per month, down from \$25 or so (it's so cheap because I'm hosting several projects on the same server).
 
 **Slower queries**. Sadly, the latency added by reranking is noticeable when running in the cloud. Reranking is much faster on my MacBook because `llama.cpp` runs efficiently on Apple GPUs. Renting a similarly powered GPU in the cloud is prohibitively expensive thanks to AI companies like my employer, so for now the users will have to deal with a little extra load time. The best I can do here is cache searches and profile to make sure there are no other bottlenecks.

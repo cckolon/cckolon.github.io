@@ -31,7 +31,7 @@ I want to challenge this consensus by comparing two identical apps, one written 
 
 The app I wrote is a simple chatbot using the OpenAI API. You can read the code and run it locally [here](https://github.com/cckolon/ht-chat) or access it on the web ([HTMX](https://htmx-chat.cck.sh)) ([React](https://react-chat.cck.sh)). Here's a demo.
 
-![A chatbot running in the browser with HTMX](/assets/media/htmx-chat/chat_demo.webp){: width="819" height="601"}
+![A chatbot running in the browser with HTMX](/assets/media/htmx-chat/chat_demo.webp)
 
 I wrote one version of the app in React. I wrote a second version in HTMX with the [Server Sent Event (SSE) extension](https://htmx.org/extensions/sse/). Both have [FastAPI](https://fastapi.tiangolo.com/) (Python) backends.
 
@@ -177,7 +177,7 @@ Another reason for the bloat in the React app is the need to handle several inte
 
 Sometimes React devs neglect these, which frustrates users because the app becomes sluggish or freezes without obvious feedback about what's happening. When you're serving HTML, on the other hand, the browser largely takes care of this feedback for you.
 
-![Chrome loading tab signifier](/assets/media/htmx-chat/chrome-loading.webp){: width="289" height="88"}
+![Chrome loading tab signifier](/assets/media/htmx-chat/chrome-loading.webp)
 
 Note that both of the apps are miniscule compared to any production application, but this is an indication that React frontends require more code (and complexity) in general.
 
@@ -236,19 +236,19 @@ That script is basically unreadable so I'm not going to paste it here, but it co
 
 The client side code takes this data and [renders](https://react.dev/learn/render-and-commit) the main page, including it in the final markup that is displayed to the user.
 
-![A picture of the browser devtools showing all three round trips](/assets/media/htmx-chat/three_round_trips.webp){: width="1252" height="684"}
+![A picture of the browser devtools showing all three round trips](/assets/media/htmx-chat/three_round_trips.webp)
 
 A picture of the browser devtools showing all three round trips. I'm simulating a fast 4G connection here to show the effect of higher latency.
-{: .img-caption}
+{.img-caption}
 
 
 This is necessary because we are rendering all the data on the client. But here, that's not actually a requirement! We can get everything we need from just one browser request if we do the rendering on the server instead.
 
 When we use HTMX, the server sends the page as HTML, with the necessary data already included. While a second round trip is necessary to download the HTMX library, it does not block page rendering, so the page is fully rendered after the first round trip finishes. In fact, strictly speaking, the main page doesn't require HTMX at all.
 
-![A picture of the browser devtools showing just one round trip](/assets/media/htmx-chat/one_round_trip.webp){: width="1254" height="696"}
+![A picture of the browser devtools showing just one round trip](/assets/media/htmx-chat/one_round_trip.webp)
 Note that the time axis is much shorter with the same simulated latency and throughput!
-{: .img-caption}
+{.img-caption}
 
 This means that, on our simulated 4G connection, the initial interaction with the HTMX app is about 5 times faster. You can even see this yourself if you visit both pages! Try opening both in incognito and see which one feels faster ([HTMX](https://htmx-chat.cck.sh)) ([React](https://react-chat.cck.sh)). Bonus points if your internet is slow.
 

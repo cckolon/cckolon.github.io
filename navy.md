@@ -28,7 +28,7 @@ After returning to Norfolk in November 2020, I served aboard [PCU New Jersey](<h
 
 Towards the end of 2021, I was selected as the Submarine Squadron 8 Junior Officer of the Year: the top officer among about 80 of my peers. Because of this, Jackie and I were able to take a trip to DC to meet Admirals and policymakers on behalf of the Submarine community. It was a great time!
 
-{% include fim.html url="/assets/media/navy/cno.webp" cap="Meeting the Chief of Naval Operations at the Pentagon." %}
+{{ partial("fim.html", url="/assets/media/navy/cno.webp", cap="Meeting the Chief of Naval Operations at the Pentagon.") }}
 
 Until 2022, I served as a division officer, leading 3 separate divisions of 9 to 11 nuclear-trained Sailors. In January 2022, I became the Assistant Engineer, second-in-charge of the nuclear reactor, 62 Sailors, and about a billion dollars of equipment. I managed these assets myself for about 3 months while the Engineer was gone. In February 2022, I took over New Jersey's quality assurance program, managing maintenance and documentation of seawater-tight systems (for example, the [SUBSAFE](https://en.wikipedia.org/wiki/SUBSAFE) program).
 

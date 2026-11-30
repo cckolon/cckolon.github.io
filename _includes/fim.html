@@ -1,8 +1,8 @@
 <div class="center">
   <figure class="fim">
     <p>
-      <img src="{{ include.url }}" alt="{% assign alt_text = include.alt | default: include.cap %}">
+      <img src="{{ url }}" alt="{{ alt | default(cap) | escape }}">
     </p>
-    <figcaption>{{ include.cap | markdownify}}</figcaption>
+    <figcaption>{{ cap | markdown }}</figcaption>
   </figure>
 </div>

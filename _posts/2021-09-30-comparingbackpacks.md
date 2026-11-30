@@ -15,7 +15,7 @@ Once I went through the relatively easy phases of lightening my bag (bring small
 
 So I went window shopping on the REI site. One of the site's many cool features is the detailed table of technical specs for each pack. Here's a picture of a typical backpack info table (this one for the [Trail 40 Pack](https://www.rei.com/product/168485/rei-co-op-trail-40-pack-mens)).
 
-![Tech Specs](/assets/media/techspecs.webp){: width="582" height="829"}
+![Tech Specs](/assets/media/techspecs.webp)
 
 So comparing weight on REI is pretty easy. Even better, REI gives an accurate volume measurement of each pack, in cubic inches! Really cool.
 
@@ -27,28 +27,28 @@ So, of course, I wrote a script to do it. First, I looked at [this tutorial](htt
 
 So I had to get a tool to run the Javascript (acting like a normal browser), and then search through the generated content for the data I was looking for. Thankfully, there's a [tutorial for how to do this](https://realpython.com/modern-web-automation-with-python-and-selenium/) as well. The tool I used is called [Selenium](https://github.com/SeleniumHQ/selenium/tree/trunk/py). Selenium controls a real-life web browser (I used chrome) through a program called a [WebDriver](https://sites.google.com/chromium.org/driver/). After installing Selenium and ChromeDriver, I imported all the required packages in python, and initialized the browser.
 
-{% highlight python %}
+```python
 from selenium.webdriver import Chrome
 import re
 import csv
 
 browser = Chrome('C:\Program Files\ChromeDriver\chromedriver.exe')
-{% endhighlight %}
+```
 
 I also made a data-carrying class for each backpack:
 
-{% highlight python %}
+```python
 class Backpack:
 	def __init__(self,name,url,volume,weight):
 		self.name = name
 		self.url = url
 		self.volume = volume
 		self.weight = weight
-{% endhighlight %}
+```
 
 The first step of finding the backpack data was compiling a list of backpacks. In order to do this, I initialized an empty set of backpack URLs. I used a set (instead of a list) because of its [much more efficient duplicate-detection](https://en.wikipedia.org/wiki/Hash_table), and because order didn't matter to me. Then I made a loop to load each of 15 backpack pages on the REI site. After digging through the page source, I found a few tell-tale signs of a backpack link (`search-results` ID, `li/a` xpath). I used Selenium's [element finding functions](https://selenium-python.readthedocs.io/locating-elements.html) to get the URL of each link. Then, I checked for duplicates and added it to the set.
 
-{% highlight python %}
+```python
 backpackurls = set([])
 
 for i in range(15):
@@ -59,11 +59,11 @@ for i in range(15):
 		url = link.get_attribute("href")
 		if url not in backpackurls:
 			backpackurls.add(url)
-{% endhighlight %}
+```
 
 Next, I iterated across each URL and found the weight and volume specs in the table. I used regular expressions to convert the volume to a number (of cubic inches) and the weight to a number (of ounces). If I couldn't find these specs, I dropped the backpack from the list. Lots of backpack-like things were included which I wanted to exclude (like shoulder straps, hydration tubes, etc.), and this did a pretty good job. If I found all the specs successfully, I created a new instance of the `Backpack` class and added it to the `backpacks` list.
 
-{% highlight python %}
+```python
 for url in backpackurls:
 	browser.get(url)
 	try:
@@ -111,28 +111,28 @@ for url in backpackurls:
 		backpacks.append(Backpack(name,url,volumeint,weightfloat))
 	else:
 		print("Could not find specs")
-{% endhighlight %}
+```
 
 This part really made me feel cool. Look at the automation!
 
-![Scrapin'](/assets/media/scrapin.gif){: width="600" height="338"}
+![Scrapin'](/assets/media/scrapin.gif)
 
 To put a little damper on my enthusiasm, I realized after a day or so that REI had blocked me...
 
-![Denied](/assets/media/reidenied.webp){: width="498" height="317"}
+![Denied](/assets/media/reidenied.webp)
 
 ## Displaying the Data
 
 Finally, once I finished searching each URL, I saved the results to a CSV file.
 
-{% highlight python %}
+```python
 with open("backpacks.csv","wt",newline='') as fp:
 	writer = csv.writer(fp, delimiter=",")
 	backpacklist = []
 	for i in backpacks:
 		backpacklist.append([i.url,i.name,i.volume,i.weight])
 	writer.writerows(backpacklist)
-{% endhighlight %}
+```
 
 Once I dug through the CSV a bit, I found that not everything was a backpack. In fact, there were 5 main types of products.
 
@@ -146,22 +146,22 @@ I played with a couple options to automatically classify these, but in the end I
 
 Once I had the data in a CSV, I labeled it and imported it into python using [pandas](https://pandas.pydata.org/docs/index.html), a data analysis library similar to [R](https://www.r-project.org/).
 
-{% highlight python %}
+```python
 import pandas as pd
 backpacks = pd.read_csv("backpacks.csv")
-{% endhighlight %}
+```
 
 I could use pandas to make a simple scatter plot pretty similar to the one I could make in Excel, but this wasn't a great solution. I wanted to make my scatter plot interactive: to hover over a dot and see which pack it represented, so that I could find it easily. After all, isn't the whole point of this exercise to find the backpack I want? 
 
 So rather than using pandas to display the data, I used [plotly](https://plotly.com/), which did exactly what I wanted. [Here's a great tutorial about how to make interactive scatter plots](https://plotly.com/python/line-and-scatter/).
 
-{% highlight python %}
+```python
 import plotly.io as pio
 pio.renderers.default='browser'
 import plotly.express as px
 fig = px.scatter(backpacks,x="Capacity (cu. in.)",y="Weight (oz.)",color="Type",hover_name="Name")
 fig.write_html("backpackplot.html")
-{% endhighlight %}
+```
 
 The HTML file which plotly generated is huge and disgusting. Instead of copying and pasting it directly, I [embedded it in this webpage](https://plotly.com/python/embedding-plotly-graphs-in-HTML/). Here's what it looks like.
 
@@ -173,7 +173,7 @@ From this chart, we can see that stuff sacks and child carriers are in a fairly 
 
 The chart above gives us a pretty good image of what a more "efficient" backpack is. The lower (lighter) and farther to the right (bigger) a backpack is, the better. It would be cool, though, if we could come up with a numerical rating of the "efficiency" of a backpack. The most intuitive way is to divide the volume of the backpack by its weight. Borrowing from physics, I call this its *specific volume*. A higher specific volume means a more efficient pack. Here's a chart.
 
-<iframe id="igraph" class="center" src="/assets/media/specificvolume.html" height="570" width="100%"></iframe>{: .center}
+<iframe id="igraph" class="center" src="/assets/media/specificvolume.html" height="570" width="100%"></iframe>
 
 Rating each backpack by its specific volume makes a lot of sense, and you can see how easy it becomes to pick out the truly great backpacks. Up at the top, we have packs with very high volume to weight ratio. Here are four outstanding ones. 
 
@@ -184,13 +184,13 @@ Rating each backpack by its specific volume makes a lot of sense, and you can se
 
 There's still a problem with this method, though. The scatter plot still has an upward slope. In other words, bigger packs tend to have better specific volume. This means that the metric of specific volume is biased towards larger packs.
 
-Why is this? It's easier to see if we imagine the backpack as a simpler shape, like a fabric-covered cube. If we double the side length of the cube, the volume will increase by a factor of 8 (\\(2^3\\)). But how much should we expect the weight to increase?
+Why is this? It's easier to see if we imagine the backpack as a simpler shape, like a fabric-covered cube. If we double the side length of the cube, the volume will increase by a factor of 8 ($2^3$). But how much should we expect the weight to increase?
 
-If the weight of the cube is proportional to the amount of fabric on its surface, it is proportional to the surface area, which means that it will only increase by a factor of 4 (\\(2^2\\)). The specific volume of the cube will then increase by 8/4: a factor of two! In this case, the weight of the cube is proportional to the 2/3 power of the capacity.
+If the weight of the cube is proportional to the amount of fabric on its surface, it is proportional to the surface area, which means that it will only increase by a factor of 4 ($2^2$). The specific volume of the cube will then increase by 8/4: a factor of two! In this case, the weight of the cube is proportional to the 2/3 power of the capacity.
 
 $$\text{weight}\propto\left(\text{capacity}\right)^{2/3}$$
 
-On the other hand, we will need thicker fabric (or more gizmos) for larger bags. In this case, we might expect the thickness of the fabric to double as well. This will cause the weight to increase by a factor of 8 (\\(2^2\times 2\\)), so the specific volume of the cube will remain constant, and the weight of the cube is proportional to the capacity.
+On the other hand, we will need thicker fabric (or more gizmos) for larger bags. In this case, we might expect the thickness of the fabric to double as well. This will cause the weight to increase by a factor of 8 ($2^2\times 2$), so the specific volume of the cube will remain constant, and the weight of the cube is proportional to the capacity.
 
 $$\text{weight}\propto\text{capacity}$$
 
@@ -202,13 +202,13 @@ $$\frac23 \leq n \leq 1$$
 
 ## Hausdorff
 
-I was inspired to think about backpack dimensionality by the concept of [Hausdorff dimension](https://youtu.be/gB9n2gHsHN4?t=352). Hausdorff dimension is usually studied [in the context of fractals](https://en.wikipedia.org/wiki/List_of_fractals_by_Hausdorff_dimension). One of the key insights in fractal geometry is that an object's measure (informally, mass) does not always scale with an integer power of its side length. For us, this means that \\(n\\) can be any value!
+I was inspired to think about backpack dimensionality by the concept of [Hausdorff dimension](https://youtu.be/gB9n2gHsHN4?t=352). Hausdorff dimension is usually studied [in the context of fractals](https://en.wikipedia.org/wiki/List_of_fractals_by_Hausdorff_dimension). One of the key insights in fractal geometry is that an object's measure (informally, mass) does not always scale with an integer power of its side length. For us, this means that $n$ can be any value!
 
 We can use a simple proportionality equation to transform the weight-capacity relationship into:
 
 $$w=ac^n$$
 
-Where \\(w\\) is the weight, \\(c\\) is the capacity, and \\(a\\) and \\(n\\) are constants. The goal is to determine the best values of \\(a\\) and \\(n\\), given our data.
+Where $w$ is the weight, $c$ is the capacity, and $a$ and $n$ are constants. The goal is to determine the best values of $a$ and $n$, given our data.
 
 I've solved problems like this before with [linear regression](https://en.wikipedia.org/wiki/Linear_regression), but the data is not yet linear. To make it linear, we can use some handy properties of logarithms. 
 
@@ -217,11 +217,11 @@ $$\begin{align*}
 &= \log(a) + n\log(c)
 \end{align*}$$
 
-Note: It doesn't really matter, but here, \\(\log\\) represents the [natural logarithm](https://en.wikipedia.org/wiki/Natural_logarithm). This is a notation hill that I will die on.
+Note: It doesn't really matter, but here, $\log$ represents the [natural logarithm](https://en.wikipedia.org/wiki/Natural_logarithm). This is a notation hill that I will die on.
 
-Now the equation is linear, so all we have to do is run a linear regression on \\(\log(w)\\) vs \\(\log (c)\\). This will give us \\(n\\) (the slope) and \\(\log(a)\\) (the y-intercept). [This is easy to do with pandas and sklearn](https://towardsdatascience.com/linear-regression-in-6-lines-of-python-5e1d0cd05b8d).
+Now the equation is linear, so all we have to do is run a linear regression on $\log(w)$ vs $\log (c)$. This will give us $n$ (the slope) and $\log(a)$ (the y-intercept). [This is easy to do with pandas and sklearn](https://towardsdatascience.com/linear-regression-in-6-lines-of-python-5e1d0cd05b8d).
 
-{% highlight python %}
+```python
 from sklearn.linear_model import LinearRegression
 backpacks["log(c)"]=np.log(backpacks["Capacity (cu. in.)"])
 backpacks["log(w)"]=np.log(backpacks["Weight (oz.)"])
@@ -233,28 +233,28 @@ backpacks["Best Fit"] = linear_regressor.predict(np.vstack(backpacks["log(c)"]))
 fig = px.scatter(backpacks,x="log(c)",y="log(w)",color="Type",hover_name="Name")
 fig.add_trace(go.Scatter(name='Regression Results', x=backpacks["log(c)"], y=backpacks['Best Fit'], mode='lines'))
 fig.write_html("loglog.html")
-{% endhighlight %}
+```
 
 <iframe id="igraph" class="center" src="/assets/media/loglog.html" height="570" width="100%"></iframe>
 
-This regression gives us the following values of \\(n\\) and \\(a\\):
+This regression gives us the following values of $n$ and $a$:
 
-{% highlight python %}
+```python
 > linear_regressor.coef_[0,0]
 0.8137364331289876 # this is n
 
 > np.exp(linear_regressor.intercept_)[0]
 0.07817853902023034 # this is a
-{% endhighlight %}
+```
 
-This makes sense! \\(n\\) is pretty much right between our two predictions, and \\(a\\) is small. We can substitute these values back into the \\(w=ac^n\\) equation, and plot the results - our expected volume/weight curve - on the first graph.
+This makes sense! $n$ is pretty much right between our two predictions, and $a$ is small. We can substitute these values back into the $w=ac^n$ equation, and plot the results - our expected volume/weight curve - on the first graph.
 
-{% highlight python %}
+```python
 backpacks["Scale Prediction"] = np.exp(linear_regressor.predict(np.vstack(backpacks["log(c)"])))
 fig = px.scatter(backpacks,x="Capacity (cu. in.)",y="Weight (oz.)",color="Type",hover_name="Name")
 fig.add_trace(go.Scatter(name='Regression Results', x=backpacks["Capacity (cu. in.)"], y=backpacks['Scale Prediction'], mode='lines'))
 fig.write_html("hausdorff.html")
-{% endhighlight %}
+```
 
 <iframe id="igraph" class="center" src="/assets/media/hausdorff.html" height="570" width="100%"></iframe>
 
@@ -266,5 +266,6 @@ $$\text{BRF} = \frac{ac^n}w$$
 
 This graph shows us that the [Flash 18](https://www.rei.com/product/185563/rei-co-op-flash-18-print-pack) is the ultimate champion. After staring at backpacks for so long, though, I decided to stick with my [Kelty](https://www.kelty.com/redwing-50/) for now.
 
-{% highlight python %}
-{% endhighlight %}
+```python
+
+```
