@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 525" role="img">
+<title>BRF vs. Capacity (cu. in.)</title>
+<style>text{font:12px 'Open Sans',verdana,arial,sans-serif;fill:#2a3f5f}.t{font-size:14px}.p circle{stroke:transparent;stroke-width:4}.p text{visibility:hidden;pointer-events:none}.p g g:hover circle{stroke:#2a3f5f;stroke-opacity:.4}.p g g:hover text{visibility:visible}.p tspan{font-weight:bold}.h{fill:#8a94a6}svg:has(.p g g:hover) .h{visibility:hidden}</style>
+<rect width="700" height="525" fill="#fff"/>
+<rect x="80" y="60" width="471" height="385" fill="#e5ecf6"/>
+<path d="M168.4,60v385M238.1,60v385M307.7,60v385M377.3,60v385M447,60v385M516.6,60v385M80,415.2h471M80,335.8h471M80,256.4h471M80,177.1h471M80,97.7h471" stroke="#fff"/>
+<path d="M98.8,60v385" stroke="#fff" stroke-width="2"/>
+<g text-anchor="middle"><text x="98.8" y="458">0</text><text x="168.4" y="458">1000</text><text x="238.1" y="458">2000</text><text x="307.7" y="458">3000</text><text x="377.3" y="458">4000</text><text x="447" y="458">5000</text><text x="516.6" y="458">6000</text><text class="t" x="315.5" y="486">Capacity (cu. in.)</text><text class="t" transform="translate(37,252.5)rotate(-90)">BRF</text></g>
+<g text-anchor="end"><text x="79" y="419.4">0.5</text><text x="79" y="340">1</text><text x="79" y="260.6">1.5</text><text x="79" y="181.3">2</text><text x="79" y="101.9">2.5</text></g>
+<text class="h" x="80" y="48">Hover over a point to see which pack it is.</text>
+<g class="p"><g fill="#636efa"><circle cx="580.4" cy="92.7" r="3" stroke="none"/>
+<g><circle cx="107.3" cy="322.7" r="3"/><text x="80" y="48"><tspan>REI Co-op Trail 2 Print Waistpack</tspan> · 122 cu. in. · BRF = 1.083</text></g>
+<g><circle cx="107.3" cy="350.7" r="3"/><text x="80" y="48"><tspan>REI Co-op Trail 2 Waistpack</tspan> · 122 cu. in. · BRF = 0.9065</text></g>
+<g><circle cx="107.3" cy="406.2" r="3"/><text x="80" y="48"><tspan>Osprey Daylite Waistpack</tspan> · 122 cu. in. · BRF = 0.5568</text></g>
+<g><circle cx="111.5" cy="338.1" r="3"/><text x="80" y="48"><tspan>Peak Design Field Pouch Camera Waistpack</tspan> · 183 cu. in. · BRF = 0.9857</text></g>
+<g><circle cx="114.8" cy="350.6" r="3"/><text x="80" y="48"><tspan>Mountainsmith Knockabout Waistpack</tspan> · 230 cu. in. · BRF = 0.9069</text></g>
+<g><circle cx="121.1" cy="343.9" r="3"/><text x="80" y="48"><tspan>REI Co-op Trail 5 Waistpack</tspan> · 320 cu. in. · BRF = 0.9492</text></g>
+<g><circle cx="124.3" cy="386.5" r="3"/><text x="80" y="48"><tspan>Osprey Talon 6 Waistpack - Men&#x27;s</tspan> · 366 cu. in. · BRF = 0.6807</text></g>
+<g><circle cx="124.3" cy="389.5" r="3"/><text x="80" y="48"><tspan>Osprey Tempest 6 Waistpack - Women&#x27;s</tspan> · 366 cu. in. · BRF = 0.6618</text></g>
+<g><circle cx="126.7" cy="367.5" r="3"/><text x="80" y="48"><tspan>Mountainsmith Drift Waistpack</tspan> · 400 cu. in. · BRF = 0.8003</text></g>
+<g><circle cx="132.8" cy="358" r="3"/><text x="80" y="48"><tspan>Osprey Heritage Waistpack</tspan> · 488 cu. in. · BRF = 0.8602</text></g>
+<g><circle cx="137.1" cy="410.3" r="3"/><text x="80" y="48"><tspan>Mountainsmith Tour Lumbar Pack</tspan> · 550 cu. in. · BRF = 0.531</text></g>
+<g><circle cx="141.3" cy="303.5" r="3"/><text x="80" y="48"><tspan>Thule Sapling Sling Pack</tspan> · 610 cu. in. · BRF = 1.203</text></g>
+<g><circle cx="154.5" cy="392.5" r="3"/><text x="80" y="48"><tspan>Mountainsmith Day Lumbar Pack</tspan> · 800 cu. in. · BRF = 0.6431</text></g></g>
+<g fill="#EF553B"><circle cx="580.4" cy="111.7" r="3" stroke="none"/>
+<g><circle cx="137" cy="422" r="3"/><text x="80" y="48"><tspan>Osprey Tempest 9 Pack - Women&#x27;s</tspan> · 549 cu. in. · BRF = 0.4571</text></g>
+<g><circle cx="145.5" cy="304" r="3"/><text x="80" y="48"><tspan>Black Diamond Bbee 11 Pack</tspan> · 671 cu. in. · BRF = 1.2</text></g>
+<g><circle cx="145.5" cy="414.6" r="3"/><text x="80" y="48"><tspan>Osprey Talon 11 Pack - Men&#x27;s</tspan> · 671 cu. in. · BRF = 0.5034</text></g>
+<g><circle cx="149.8" cy="273" r="3"/><text x="80" y="48"><tspan>REI Co-op Tarn 12 Pack - Kids&#x27;</tspan> · 732 cu. in. · BRF = 1.396</text></g>
+<g><circle cx="154" cy="327.6" r="3"/><text x="80" y="48"><tspan>Osprey Daylite Pack</tspan> · 793 cu. in. · BRF = 1.052</text></g>
+<g><circle cx="154" cy="327.6" r="3"/><text x="80" y="48"><tspan>Osprey x Rumpl Daylite Pack</tspan> · 793 cu. in. · BRF = 1.052</text></g>
+<g><circle cx="158.3" cy="323.3" r="3"/><text x="80" y="48"><tspan>Patagonia Altvia Pack - 14 L</tspan> · 854 cu. in. · BRF = 1.079</text></g>
+<g><circle cx="162.5" cy="328.5" r="3"/><text x="80" y="48"><tspan>Thule AllTrail X 15L Pack</tspan> · 915 cu. in. · BRF = 1.046</text></g>
+<g><circle cx="166.8" cy="307.9" r="3"/><text x="80" y="48"><tspan>Black Diamond Bullet 16 Pack</tspan> · 976 cu. in. · BRF = 1.176</text></g>
+<g><circle cx="175.3" cy="318.4" r="3"/><text x="80" y="48"><tspan>Timbuk2 Launch Pack</tspan> · 1098 cu. in. · BRF = 1.109</text></g>
+<g><circle cx="175.3" cy="191.4" r="3"/><text x="80" y="48"><tspan>Ultimate Direction FKT Vest Pack</tspan> · 1098 cu. in. · BRF = 1.91</text></g>
+<g><circle cx="175.3" cy="382.5" r="3"/><text x="80" y="48"><tspan>Osprey Tempest Pro 18 Pack - Women&#x27;s</tspan> · 1098 cu. in. · BRF = 0.706</text></g>
+<g><circle cx="175.3" cy="145.6" r="3"/><text x="80" y="48"><tspan>Cotopaxi Luzon 18 L Pack - Del Dia</tspan> · 1098 cu. in. · BRF = 2.198</text></g>
+<g><circle cx="175.3" cy="277" r="3"/><text x="80" y="48"><tspan>REI Co-op Tarn 18 Pack - Kids&#x27;</tspan> · 1098 cu. in. · BRF = 1.371</text></g>
+<g><circle cx="175.3" cy="363.9" r="3"/><text x="80" y="48"><tspan>Gregory Miwok 18 Pack - Men&#x27;s Plus Size</tspan> · 1098 cu. in. · BRF = 0.8233</text></g>
+<g><circle cx="175.3" cy="363.9" r="3"/><text x="80" y="48"><tspan>Gregory Miwok 18 Pack - Men&#x27;s</tspan> · 1098 cu. in. · BRF = 0.8233</text></g>
+<g><circle cx="175.3" cy="284.4" r="3"/><text x="80" y="48"><tspan>Osprey Skarab 18 Hydration Pack - Men&#x27;s</tspan> · 1098 cu. in. · BRF = 1.324</text></g>
+<g><circle cx="175.4" cy="83" r="3"/><text x="80" y="48"><tspan>REI Co-op Flash 18 Pack</tspan> · 1100 cu. in. · BRF = 2.593</text></g>
+<g><circle cx="175.4" cy="83" r="3"/><text x="80" y="48"><tspan>REI Co-op Flash 18 Print Pack</tspan> · 1100 cu. in. · BRF = 2.593</text></g>
+<g><circle cx="183.8" cy="362.9" r="3"/><text x="80" y="48"><tspan>Osprey Tempest 20 Pack - Women&#x27;s</tspan> · 1220 cu. in. · BRF = 0.8296</text></g>
+<g><circle cx="183.8" cy="257.5" r="3"/><text x="80" y="48"><tspan>Deuter Speed Lite 20 Pack</tspan> · 1220 cu. in. · BRF = 1.493</text></g>
+<g><circle cx="183.8" cy="382.6" r="3"/><text x="80" y="48"><tspan>Osprey Talon Pro 20 Pack</tspan> · 1220 cu. in. · BRF = 0.7051</text></g>
+<g><circle cx="183.8" cy="237.9" r="3"/><text x="80" y="48"><tspan>Ultimate Direction Scram Pack</tspan> · 1220 cu. in. · BRF = 1.617</text></g>
+<g><circle cx="183.8" cy="330.8" r="3"/><text x="80" y="48"><tspan>CGear Multimats Sand-Free Switch Transitional Pack</tspan> · 1220 cu. in. · BRF = 1.032</text></g>
+<g><circle cx="190.2" cy="276.4" r="3"/><text x="80" y="48"><tspan>Ultimate Direction FastpackHer 20 Pack - Women&#x27;s</tspan> · 1312 cu. in. · BRF = 1.374</text></g>
+<g><circle cx="192.3" cy="358.5" r="3"/><text x="80" y="48"><tspan>Black Diamond Nitro 22 Pack</tspan> · 1342 cu. in. · BRF = 0.8572</text></g>
+<g><circle cx="192.3" cy="313" r="3"/><text x="80" y="48"><tspan>Patagonia Altvia Pack - 22 L</tspan> · 1343 cu. in. · BRF = 1.144</text></g>
+<g><circle cx="192.3" cy="159.4" r="3"/><text x="80" y="48"><tspan>REI Co-op Flash 22 Pack</tspan> · 1343 cu. in. · BRF = 2.111</text></g>
+<g><circle cx="192.3" cy="320.3" r="3"/><text x="80" y="48"><tspan>Deuter Speed Lite 22 SL Pack - Women&#x27;s</tspan> · 1343 cu. in. · BRF = 1.098</text></g>
+<g><circle cx="192.3" cy="364.9" r="3"/><text x="80" y="48"><tspan>Deuter AC Lite 22 SL Pack - Women&#x27;s</tspan> · 1343 cu. in. · BRF = 0.8169</text></g>
+<g><circle cx="192.3" cy="361.1" r="3"/><text x="80" y="48"><tspan>Osprey Talon 22 Pack - Men&#x27;s</tspan> · 1343 cu. in. · BRF = 0.8409</text></g>
+<g><circle cx="192.3" cy="159.4" r="3"/><text x="80" y="48"><tspan>REI Co-op Flash 22 Print Pack</tspan> · 1343 cu. in. · BRF = 2.111</text></g>
+<g><circle cx="196.5" cy="297.4" r="3"/><text x="80" y="48"><tspan>Fjallraven Ulvo 23 Pack</tspan> · 1403 cu. in. · BRF = 1.242</text></g>
+<g><circle cx="198.2" cy="245.6" r="3"/><text x="80" y="48"><tspan>Ultimate Direction Fastpack 20</tspan> · 1428 cu. in. · BRF = 1.568</text></g>
+<g><circle cx="200.8" cy="388.3" r="3"/><text x="80" y="48"><tspan>Osprey Stratos 24 Pack - Men&#x27;s</tspan> · 1465 cu. in. · BRF = 0.6696</text></g>
+<g><circle cx="200.8" cy="169.8" r="3"/><text x="80" y="48"><tspan>Cotopaxi Luzon 24L Pack - Del Dia</tspan> · 1465 cu. in. · BRF = 2.046</text></g>
+<g><circle cx="200.8" cy="355.4" r="3"/><text x="80" y="48"><tspan>Deuter AC Lite 24 Pack - Men&#x27;s</tspan> · 1465 cu. in. · BRF = 0.8768</text></g>
+<g><circle cx="200.8" cy="327.5" r="3"/><text x="80" y="48"><tspan>Deuter Speed Lite 24 Pack - Men&#x27;s</tspan> · 1465 cu. in. · BRF = 1.052</text></g>
+<g><circle cx="200.8" cy="380.5" r="3"/><text x="80" y="48"><tspan>Osprey Sirrus 24 Pack - Women&#x27;s</tspan> · 1465 cu. in. · BRF = 0.7186</text></g>
+<g><circle cx="205" cy="350.7" r="3"/><text x="80" y="48"><tspan>Thule AllTrail X 25L Pack</tspan> · 1525 cu. in. · BRF = 0.9059</text></g>
+<g><circle cx="205" cy="338.7" r="3"/><text x="80" y="48"><tspan>REI Co-op Trail 25 Pack - Women&#x27;s</tspan> · 1525 cu. in. · BRF = 0.9819</text></g>
+<g><circle cx="205" cy="343.6" r="3"/><text x="80" y="48"><tspan>REI Co-op Trail 25 Pack - Men&#x27;s</tspan> · 1525 cu. in. · BRF = 0.9512</text></g>
+<g><circle cx="205.1" cy="382.6" r="3"/><text x="80" y="48"><tspan>MYSTERY RANCH Coulee 25 Pack - Men&#x27;s</tspan> · 1526 cu. in. · BRF = 0.705</text></g>
+<g><circle cx="205.1" cy="333.4" r="3"/><text x="80" y="48"><tspan>Mountain Hardwear Scrambler 25 Pack</tspan> · 1526 cu. in. · BRF = 1.015</text></g>
+<g><circle cx="205.1" cy="397.3" r="3"/><text x="80" y="48"><tspan>Osprey Archeon 25 Pack - Women&#x27;s</tspan> · 1526 cu. in. · BRF = 0.6128</text></g>
+<g><circle cx="217.8" cy="411.7" r="3"/><text x="80" y="48"><tspan>YETI Panga Pack 28</tspan> · 1709 cu. in. · BRF = 0.5218</text></g>
+<g><circle cx="217.8" cy="365.3" r="3"/><text x="80" y="48"><tspan>Gregory Jade 28 Pack - Women&#x27;s</tspan> · 1709 cu. in. · BRF = 0.8145</text></g>
+<g><circle cx="217.8" cy="355" r="3"/><text x="80" y="48"><tspan>Timbuk2 Authority Pack</tspan> · 1709 cu. in. · BRF = 0.8788</text></g>
+<g><circle cx="217.8" cy="365.3" r="3"/><text x="80" y="48"><tspan>Deuter Trail 28 SL Pack - Women&#x27;s</tspan> · 1709 cu. in. · BRF = 0.8145</text></g>
+<g><circle cx="217.8" cy="358.6" r="3"/><text x="80" y="48"><tspan>Osprey Tempest Pro 28 Pack - Women&#x27;s</tspan> · 1709 cu. in. · BRF = 0.8563</text></g>
+<g><circle cx="226.2" cy="310.2" r="3"/><text x="80" y="48"><tspan>Deuter Speed Lite 30 SL Pack - Women&#x27;s</tspan> · 1830 cu. in. · BRF = 1.161</text></g>
+<g><circle cx="226.3" cy="338.8" r="3"/><text x="80" y="48"><tspan>Osprey Tempest 30 Pack - Women&#x27;s</tspan> · 1831 cu. in. · BRF = 0.9812</text></g>
+<g><circle cx="226.3" cy="361.1" r="3"/><text x="80" y="48"><tspan>Osprey Talon Pro 30 Pack</tspan> · 1831 cu. in. · BRF = 0.841</text></g>
+<g><circle cx="226.3" cy="363.2" r="3"/><text x="80" y="48"><tspan>Gregory Zulu 30 Pack - Men&#x27;s</tspan> · 1831 cu. in. · BRF = 0.8272</text></g>
+<g><circle cx="226.3" cy="361.1" r="3"/><text x="80" y="48"><tspan>Deuter Trail 30 Pack - Men&#x27;s</tspan> · 1831 cu. in. · BRF = 0.841</text></g>
+<g><circle cx="226.3" cy="406.3" r="3"/><text x="80" y="48"><tspan>Osprey Archeon 30 Pack - Men&#x27;s</tspan> · 1831 cu. in. · BRF = 0.5563</text></g>
+<g><circle cx="226.3" cy="401.1" r="3"/><text x="80" y="48"><tspan>Osprey Archeon 30 Pack - Women&#x27;s</tspan> · 1831 cu. in. · BRF = 0.5887</text></g>
+<g><circle cx="230.5" cy="350.6" r="3"/><text x="80" y="48"><tspan>REI Co-op Traverse 32 Pack - Men&#x27;s</tspan> · 1892 cu. in. · BRF = 0.9069</text></g>
+<g><circle cx="230.5" cy="343" r="3"/><text x="80" y="48"><tspan>REI Co-op Traverse 32 Pack - Women&#x27;s</tspan> · 1892 cu. in. · BRF = 0.9547</text></g>
+<g><circle cx="234.8" cy="375.4" r="3"/><text x="80" y="48"><tspan>MYSTERY RANCH Scree 32 Pack - Men&#x27;s</tspan> · 1953 cu. in. · BRF = 0.7505</text></g>
+<g><circle cx="234.8" cy="375.4" r="3"/><text x="80" y="48"><tspan>MYSTERY RANCH Scree 32 Pack - Women&#x27;s</tspan> · 1953 cu. in. · BRF = 0.7505</text></g>
+<g><circle cx="234.8" cy="302.1" r="3"/><text x="80" y="48"><tspan>Deuter Speed Lite 32 Pack - Men&#x27;s</tspan> · 1953 cu. in. · BRF = 1.213</text></g>
+<g><circle cx="239" cy="330.8" r="3"/><text x="80" y="48"><tspan>Osprey Talon 33 Pack - Men&#x27;s</tspan> · 2014 cu. in. · BRF = 1.032</text></g>
+<g><circle cx="243.3" cy="339.4" r="3"/><text x="80" y="48"><tspan>Osprey Tempest 34 Pack - Women&#x27;s</tspan> · 2075 cu. in. · BRF = 0.9777</text></g>
+<g><circle cx="243.3" cy="368.6" r="3"/><text x="80" y="48"><tspan>Osprey Stratos 34 Pack - Men&#x27;s</tspan> · 2075 cu. in. · BRF = 0.7933</text></g>
+<g><circle cx="251.8" cy="350" r="3"/><text x="80" y="48"><tspan>Osprey Sirrus 36 Pack - Women&#x27;s</tspan> · 2197 cu. in. · BRF = 0.9104</text></g>
+<g><circle cx="251.8" cy="343.3" r="3"/><text x="80" y="48"><tspan>Osprey Talon 36 Pack - Men&#x27;s</tspan> · 2197 cu. in. · BRF = 0.9528</text></g>
+<g><circle cx="251.8" cy="368.8" r="3"/><text x="80" y="48"><tspan>Osprey Kyte 36 Pack - Women&#x27;s</tspan> · 2197 cu. in. · BRF = 0.7924</text></g>
+<g><circle cx="251.8" cy="371.4" r="3"/><text x="80" y="48"><tspan>Osprey Stratos 36 Pack - Men&#x27;s</tspan> · 2197 cu. in. · BRF = 0.7759</text></g>
+<g><circle cx="260.3" cy="374.1" r="3"/><text x="80" y="48"><tspan>Fjallraven Bergtagen 38 Pack</tspan> · 2319 cu. in. · BRF = 0.7591</text></g>
+<g><circle cx="260.3" cy="369.6" r="3"/><text x="80" y="48"><tspan>Osprey Kestrel 38 Pack - Men&#x27;s</tspan> · 2319 cu. in. · BRF = 0.787</text></g>
+<g><circle cx="260.3" cy="346.8" r="3"/><text x="80" y="48"><tspan>Osprey Ace 38 Pack - Kids&#x27;</tspan> · 2319 cu. in. · BRF = 0.9307</text></g>
+<g><circle cx="260.3" cy="341.8" r="3"/><text x="80" y="48"><tspan>Gregory Jade 38 Pack - Women&#x27;s</tspan> · 2319 cu. in. · BRF = 0.962</text></g>
+<g><circle cx="260.3" cy="373.2" r="3"/><text x="80" y="48"><tspan>Deuter Futura Pro 38 SL Pack - Women&#x27;s</tspan> · 2319 cu. in. · BRF = 0.7645</text></g>
+<g><circle cx="260.3" cy="343.5" r="3"/><text x="80" y="48"><tspan>Osprey Mutant 38 Pack</tspan> · 2319 cu. in. · BRF = 0.9514</text></g>
+<g><circle cx="260.4" cy="291.6" r="3"/><text x="80" y="48"><tspan>Granite Gear Crown2 38 Pack</tspan> · 2320 cu. in. · BRF = 1.278</text></g>
+<g><circle cx="264.5" cy="246.7" r="3"/><text x="80" y="48"><tspan>Osprey Lumina 45 Pack - Women&#x27;s</tspan> · 2380 cu. in. · BRF = 1.562</text></g>
+<g><circle cx="265.9" cy="278.2" r="3"/><text x="80" y="48"><tspan>Hyperlite Mountain Gear 2400 Southwest Pack</tspan> · 2400 cu. in. · BRF = 1.363</text></g>
+<g><circle cx="268.7" cy="371.6" r="3"/><text x="80" y="48"><tspan>Deuter Futura Pro 40 Pack - Men&#x27;s</tspan> · 2440 cu. in. · BRF = 0.7747</text></g>
+<g><circle cx="268.8" cy="325.9" r="3"/><text x="80" y="48"><tspan>REI Co-op Tarn 40 Pack - Kids&#x27;</tspan> · 2441 cu. in. · BRF = 1.063</text></g>
+<g><circle cx="268.8" cy="346.9" r="3"/><text x="80" y="48"><tspan>REI Co-op Trail 40 Pack - Men&#x27;s</tspan> · 2441 cu. in. · BRF = 0.9299</text></g>
+<g><circle cx="268.8" cy="343.8" r="3"/><text x="80" y="48"><tspan>Osprey Tempest 40 Pack - Women&#x27;s</tspan> · 2441 cu. in. · BRF = 0.9497</text></g>
+<g><circle cx="268.8" cy="337.1" r="3"/><text x="80" y="48"><tspan>REI Co-op Trail 40 Pack - Women&#x27;s</tspan> · 2441 cu. in. · BRF = 0.9919</text></g>
+<g><circle cx="268.8" cy="343.5" r="3"/><text x="80" y="48"><tspan>Gregory Zulu 40 Pack - Men&#x27;s</tspan> · 2441 cu. in. · BRF = 0.9517</text></g>
+<g><circle cx="277.3" cy="231.3" r="3"/><text x="80" y="48"><tspan>Osprey Levity 45 Pack - Men&#x27;s</tspan> · 2563 cu. in. · BRF = 1.659</text></g>
+<g><circle cx="277.3" cy="310.2" r="3"/><text x="80" y="48"><tspan>Osprey Eja 48 Pack - Women&#x27;s</tspan> · 2563 cu. in. · BRF = 1.161</text></g>
+<g><circle cx="285.8" cy="350.1" r="3"/><text x="80" y="48"><tspan>Osprey Talon 44 Pack - Men&#x27;s</tspan> · 2685 cu. in. · BRF = 0.9101</text></g>
+<g><circle cx="285.8" cy="374.9" r="3"/><text x="80" y="48"><tspan>Osprey Aura AG 50 Pack - Women&#x27;s</tspan> · 2685 cu. in. · BRF = 0.7536</text></g>
+<g><circle cx="289.9" cy="354.6" r="3"/><text x="80" y="48"><tspan>Deuter Aircontact Lite 35 + 10 SL Pack - Women&#x27;s</tspan> · 2745 cu. in. · BRF = 0.8817</text></g>
+<g><circle cx="290" cy="383.8" r="3"/><text x="80" y="48"><tspan>Osprey Archeon 45 Pack - Women&#x27;s</tspan> · 2746 cu. in. · BRF = 0.6978</text></g>
+<g><circle cx="290" cy="303.4" r="3"/><text x="80" y="48"><tspan>Osprey Exos 48 Pack - Men&#x27;s</tspan> · 2746 cu. in. · BRF = 1.204</text></g>
+<g><circle cx="290" cy="347.4" r="3"/><text x="80" y="48"><tspan>Gregory Maven 45 Pack - Women&#x27;s</tspan> · 2746 cu. in. · BRF = 0.9268</text></g>
+<g><circle cx="290" cy="302" r="3"/><text x="80" y="48"><tspan>REI Co-op Flash 45 Pack - Men&#x27;s</tspan> · 2746 cu. in. · BRF = 1.213</text></g>
+<g><circle cx="290" cy="393" r="3"/><text x="80" y="48"><tspan>Osprey Archeon 45 Pack - Men&#x27;s</tspan> · 2746 cu. in. · BRF = 0.6396</text></g>
+<g><circle cx="294.3" cy="347.8" r="3"/><text x="80" y="48"><tspan>Osprey Kyte 46 Pack - Women&#x27;s</tspan> · 2807 cu. in. · BRF = 0.9244</text></g>
+<g><circle cx="298.5" cy="372.2" r="3"/><text x="80" y="48"><tspan>Osprey Atmos AG 50 Pack - Men&#x27;s</tspan> · 2868 cu. in. · BRF = 0.7711</text></g>
+<g><circle cx="302.8" cy="347.8" r="3"/><text x="80" y="48"><tspan>Gregory Paragon 48 Pack - Men&#x27;s</tspan> · 2929 cu. in. · BRF = 0.9245</text></g>
+<g><circle cx="302.8" cy="289.1" r="3"/><text x="80" y="48"><tspan>Gregory Octal 45 Pack - Women&#x27;s</tspan> · 2929 cu. in. · BRF = 1.294</text></g>
+<g><circle cx="302.8" cy="351.4" r="3"/><text x="80" y="48"><tspan>Osprey Kestrel 48 Pack - Men&#x27;s</tspan> · 2929 cu. in. · BRF = 0.9019</text></g>
+<g><circle cx="311.2" cy="380.4" r="3"/><text x="80" y="48"><tspan>Mammut Trea Spine 50 Pack - Women&#x27;s</tspan> · 3050 cu. in. · BRF = 0.7191</text></g>
+<g><circle cx="311.2" cy="351.1" r="3"/><text x="80" y="48"><tspan>Deuter Aircontact Lite 40 + 10 Pack - Men&#x27;s</tspan> · 3050 cu. in. · BRF = 0.9038</text></g>
+<g><circle cx="311.3" cy="323.3" r="3"/><text x="80" y="48"><tspan>Granite Gear Perimeter 50 Pack - Women&#x27;s</tspan> · 3051 cu. in. · BRF = 1.079</text></g>
+<g><circle cx="311.3" cy="372.8" r="3"/><text x="80" y="48"><tspan>Gregory Kalmia 50 Pack - Women&#x27;s</tspan> · 3051 cu. in. · BRF = 0.7667</text></g>
+<g><circle cx="311.3" cy="365.2" r="3"/><text x="80" y="48"><tspan>Mountain Hardwear PCT 50 L Pack - Women&#x27;s</tspan> · 3051 cu. in. · BRF = 0.8146</text></g>
+<g><circle cx="311.3" cy="342.8" r="3"/><text x="80" y="48"><tspan>Osprey Rook 50 Pack - Men&#x27;s</tspan> · 3051 cu. in. · BRF = 0.9557</text></g>
+<g><circle cx="311.3" cy="317.6" r="3"/><text x="80" y="48"><tspan>Granite Gear Perimeter 50 Pack - Men&#x27;s</tspan> · 3051 cu. in. · BRF = 1.115</text></g>
+<g><circle cx="311.3" cy="350.6" r="3"/><text x="80" y="48"><tspan>Osprey Ace 50 Pack - Kids&#x27;</tspan> · 3051 cu. in. · BRF = 0.9071</text></g>
+<g><circle cx="311.3" cy="336.1" r="3"/><text x="80" y="48"><tspan>Gregory Wander 50 Pack - Kids&#x27;</tspan> · 3051 cu. in. · BRF = 0.9985</text></g>
+<g><circle cx="311.3" cy="333.7" r="3"/><text x="80" y="48"><tspan>Osprey Renn 50 Pack - Women&#x27;s</tspan> · 3051 cu. in. · BRF = 1.014</text></g>
+<g><circle cx="315.5" cy="287" r="3"/><text x="80" y="48"><tspan>Gregory Optic 48 Pack</tspan> · 3112 cu. in. · BRF = 1.307</text></g>
+<g><circle cx="315.9" cy="386.5" r="3"/><text x="80" y="48"><tspan>MYSTERY RANCH Terraframe 3-Zip 50 Pack - Men&#x27;s</tspan> · 3118 cu. in. · BRF = 0.6809</text></g>
+<g><circle cx="319.7" cy="280.6" r="3"/><text x="80" y="48"><tspan>Osprey Eja 58 Pack - Women&#x27;s</tspan> · 3173 cu. in. · BRF = 1.348</text></g>
+<g><circle cx="324" cy="277.3" r="3"/><text x="80" y="48"><tspan>REI Co-op Flash 55 Pack - Women&#x27;s</tspan> · 3234 cu. in. · BRF = 1.369</text></g>
+<g><circle cx="324" cy="277.3" r="3"/><text x="80" y="48"><tspan>REI Co-op Flash 55 Pack - Men&#x27;s</tspan> · 3234 cu. in. · BRF = 1.369</text></g>
+<g><circle cx="328.2" cy="180.5" r="3"/><text x="80" y="48"><tspan>Osprey Lumina 60 Pack - Women&#x27;s</tspan> · 3295 cu. in. · BRF = 1.978</text></g>
+<g><circle cx="332.5" cy="356.5" r="3"/><text x="80" y="48"><tspan>Mountain Hardwear PCT 55 L Pack - Men&#x27;s</tspan> · 3356 cu. in. · BRF = 0.8697</text></g>
+<g><circle cx="332.5" cy="364.2" r="3"/><text x="80" y="48"><tspan>Deuter Futura Air Trek 45+10 SL Pack - Women&#x27;s</tspan> · 3356 cu. in. · BRF = 0.8215</text></g>
+<g><circle cx="332.5" cy="341.5" r="3"/><text x="80" y="48"><tspan>Deuter Aircontact Lite 45 + 10 SL Pack - Women&#x27;s</tspan> · 3356 cu. in. · BRF = 0.9639</text></g>
+<g><circle cx="332.5" cy="375.8" r="3"/><text x="80" y="48"><tspan>Osprey Aether 55 Pack - Men&#x27;s</tspan> · 3356 cu. in. · BRF = 0.7482</text></g>
+<g><circle cx="332.5" cy="372" r="3"/><text x="80" y="48"><tspan>Gregory Katmai 55 Pack - Men&#x27;s</tspan> · 3356 cu. in. · BRF = 0.7721</text></g>
+<g><circle cx="332.5" cy="324.5" r="3"/><text x="80" y="48"><tspan>Gregory Maven 55 Pack - Women&#x27;s</tspan> · 3356 cu. in. · BRF = 1.071</text></g>
+<g><circle cx="332.5" cy="375.5" r="3"/><text x="80" y="48"><tspan>Osprey Ariel 55 Pack - Women&#x27;s</tspan> · 3356 cu. in. · BRF = 0.7501</text></g>
+<g><circle cx="332.5" cy="276" r="3"/><text x="80" y="48"><tspan>Osprey Exos 58 Pack - Men&#x27;s</tspan> · 3356 cu. in. · BRF = 1.377</text></g>
+<g><circle cx="335.6" cy="228.7" r="3"/><text x="80" y="48"><tspan>Hyperlite Mountain Gear 3400 Southwest Pack</tspan> · 3400 cu. in. · BRF = 1.675</text></g>
+<g><circle cx="336.7" cy="364.6" r="3"/><text x="80" y="48"><tspan>Gregory Deva 60 Pack - Women&#x27;s</tspan> · 3417 cu. in. · BRF = 0.8185</text></g>
+<g><circle cx="336.7" cy="336.7" r="3"/><text x="80" y="48"><tspan>Osprey Kyte 56 Pack - Women&#x27;s</tspan> · 3417 cu. in. · BRF = 0.9947</text></g>
+<g><circle cx="341" cy="368.2" r="3"/><text x="80" y="48"><tspan>Mountain Hardwear AMG 55 Pack</tspan> · 3478 cu. in. · BRF = 0.796</text></g>
+<g><circle cx="341" cy="178.5" r="3"/><text x="80" y="48"><tspan>Osprey Levity 60 Pack - Men&#x27;s</tspan> · 3478 cu. in. · BRF = 1.991</text></g>
+<g><circle cx="345.2" cy="326.4" r="3"/><text x="80" y="48"><tspan>Gregory Paragon 58 Pack - Men&#x27;s</tspan> · 3539 cu. in. · BRF = 1.059</text></g>
+<g><circle cx="345.2" cy="339.9" r="3"/><text x="80" y="48"><tspan>Osprey Kestrel 58 Pack - Men&#x27;s</tspan> · 3539 cu. in. · BRF = 0.974</text></g>
+<g><circle cx="345.2" cy="351.5" r="3"/><text x="80" y="48"><tspan>REI Co-op Traverse 60 Pack - Men&#x27;s</tspan> · 3539 cu. in. · BRF = 0.9013</text></g>
+<g><circle cx="345.3" cy="349.3" r="3"/><text x="80" y="48"><tspan>REI Co-op Traverse 60 Pack - Women&#x27;s</tspan> · 3540 cu. in. · BRF = 0.9152</text></g>
+<g><circle cx="353.7" cy="289.3" r="3"/><text x="80" y="48"><tspan>Granite Gear Blaze 60 Pack - Women&#x27;s</tspan> · 3660 cu. in. · BRF = 1.293</text></g>
+<g><circle cx="353.7" cy="289.3" r="3"/><text x="80" y="48"><tspan>Granite Gear Blaze 60 Pack - Men&#x27;s</tspan> · 3660 cu. in. · BRF = 1.293</text></g>
+<g><circle cx="353.7" cy="226.1" r="3"/><text x="80" y="48"><tspan>Granite Gear Crown2 60 Pack - Men&#x27;s</tspan> · 3660 cu. in. · BRF = 1.691</text></g>
+<g><circle cx="353.7" cy="233.9" r="3"/><text x="80" y="48"><tspan>Granite Gear Crown2 60 Pack - Women&#x27;s</tspan> · 3660 cu. in. · BRF = 1.642</text></g>
+<g><circle cx="353.7" cy="356.8" r="3"/><text x="80" y="48"><tspan>Gregory Kalmia 60 Pack - Women&#x27;s</tspan> · 3660 cu. in. · BRF = 0.868</text></g>
+<g><circle cx="353.7" cy="335.6" r="3"/><text x="80" y="48"><tspan>Deuter Aircontact Lite 50 + 10 Pack - Men&#x27;s</tspan> · 3661 cu. in. · BRF = 1.001</text></g>
+<g><circle cx="353.7" cy="357.7" r="3"/><text x="80" y="48"><tspan>Deuter Futura Air Trek 50+10 Pack - Men&#x27;s</tspan> · 3661 cu. in. · BRF = 0.8622</text></g>
+<g><circle cx="353.7" cy="349.6" r="3"/><text x="80" y="48"><tspan>Osprey Aura AG 65 Pack - Women&#x27;s</tspan> · 3661 cu. in. · BRF = 0.9129</text></g>
+<g><circle cx="353.7" cy="385.1" r="3"/><text x="80" y="48"><tspan>Osprey Ariel Plus 60 Pack - Women&#x27;s</tspan> · 3661 cu. in. · BRF = 0.6897</text></g>
+<g><circle cx="353.7" cy="333" r="3"/><text x="80" y="48"><tspan>REI Co-op Trailbreak 60 Pack - Men&#x27;s</tspan> · 3661 cu. in. · BRF = 1.018</text></g>
+<g><circle cx="353.7" cy="327.5" r="3"/><text x="80" y="48"><tspan>REI Co-op Trailbreak 60 Pack - Women&#x27;s</tspan> · 3661 cu. in. · BRF = 1.052</text></g>
+<g><circle cx="353.7" cy="390.8" r="3"/><text x="80" y="48"><tspan>Osprey Aether Plus 60 Pack - Men&#x27;s</tspan> · 3661 cu. in. · BRF = 0.6534</text></g>
+<g><circle cx="353.7" cy="365.9" r="3"/><text x="80" y="48"><tspan>Gregory Kalmia 60 Pack - Women&#x27;s Plus Sizes</tspan> · 3661 cu. in. · BRF = 0.8104</text></g>
+<g><circle cx="356.4" cy="317.1" r="3"/><text x="80" y="48"><tspan>Gregory Maven 65 Pack - Women&#x27;s</tspan> · 3699 cu. in. · BRF = 1.118</text></g>
+<g><circle cx="362.2" cy="320.1" r="3"/><text x="80" y="48"><tspan>Osprey Ariel Pro 65 Pack - Women&#x27;s</tspan> · 3783 cu. in. · BRF = 1.099</text></g>
+<g><circle cx="362.2" cy="354" r="3"/><text x="80" y="48"><tspan>Osprey Atmos AG 65 Pack - Men&#x27;s</tspan> · 3783 cu. in. · BRF = 0.8855</text></g>
+<g><circle cx="366.5" cy="310.5" r="3"/><text x="80" y="48"><tspan>Gregory Jade 63 Pack - Women&#x27;s</tspan> · 3844 cu. in. · BRF = 1.16</text></g>
+<g><circle cx="366.5" cy="356.7" r="3"/><text x="80" y="48"><tspan>Gregory Baltoro 65 Pack - Men&#x27;s</tspan> · 3844 cu. in. · BRF = 0.8681</text></g>
+<g><circle cx="375" cy="317.5" r="3"/><text x="80" y="48"><tspan>Gregory Zulu 65 Pack - Men&#x27;s</tspan> · 3966 cu. in. · BRF = 1.115</text></g>
+<g><circle cx="375" cy="364.9" r="3"/><text x="80" y="48"><tspan>Gregory Katmai 65 Pack - Men&#x27;s Plus Sizes</tspan> · 3966 cu. in. · BRF = 0.8169</text></g>
+<g><circle cx="375" cy="379.2" r="3"/><text x="80" y="48"><tspan>MYSTERY RANCH Terraframe 65 Pack - Men&#x27;s</tspan> · 3966 cu. in. · BRF = 0.7264</text></g>
+<g><circle cx="375" cy="355.8" r="3"/><text x="80" y="48"><tspan>Gregory Katmai 65 Pack - Men&#x27;s</tspan> · 3966 cu. in. · BRF = 0.874</text></g>
+<g><circle cx="375" cy="324.9" r="3"/><text x="80" y="48"><tspan>REI Co-op Tarn 65 Pack - Kids&#x27;</tspan> · 3967 cu. in. · BRF = 1.069</text></g>
+<g><circle cx="375" cy="308.4" r="3"/><text x="80" y="48"><tspan>Osprey Rook 65 Pack - Men&#x27;s</tspan> · 3967 cu. in. · BRF = 1.173</text></g>
+<g><circle cx="375" cy="360.9" r="3"/><text x="80" y="48"><tspan>Osprey Aether 65 Pack - Men&#x27;s</tspan> · 3967 cu. in. · BRF = 0.842</text></g>
+<g><circle cx="375" cy="360" r="3"/><text x="80" y="48"><tspan>Osprey Ariel 65 Pack - Women&#x27;s</tspan> · 3967 cu. in. · BRF = 0.8474</text></g>
+<g><circle cx="375" cy="303.3" r="3"/><text x="80" y="48"><tspan>Osprey Renn 65 Pack - Women&#x27;s</tspan> · 3967 cu. in. · BRF = 1.205</text></g>
+<g><circle cx="379.3" cy="350.4" r="3"/><text x="80" y="48"><tspan>Gregory Deva 70 Pack - Women&#x27;s</tspan> · 4028 cu. in. · BRF = 0.9079</text></g>
+<g><circle cx="383.5" cy="317.8" r="3"/><text x="80" y="48"><tspan>Osprey Aether Pro 70 Pack - Men&#x27;s</tspan> · 4089 cu. in. · BRF = 1.113</text></g>
+<g><circle cx="387.8" cy="309.6" r="3"/><text x="80" y="48"><tspan>Gregory Paragon 68 Pack - Men&#x27;s</tspan> · 4150 cu. in. · BRF = 1.165</text></g>
+<g><circle cx="396.2" cy="327.8" r="3"/><text x="80" y="48"><tspan>Deuter Aircontact Lite 60 + 10 SL Pack - Women&#x27;s</tspan> · 4271 cu. in. · BRF = 1.05</text></g>
+<g><circle cx="396.3" cy="371" r="3"/><text x="80" y="48"><tspan>Osprey Ariel Plus 70 Pack - Women&#x27;s</tspan> · 4272 cu. in. · BRF = 0.7786</text></g>
+<g><circle cx="396.3" cy="381.7" r="3"/><text x="80" y="48"><tspan>Osprey Aether Plus 70 Pack - Men&#x27;s</tspan> · 4272 cu. in. · BRF = 0.7109</text></g>
+<g><circle cx="396.3" cy="297.5" r="3"/><text x="80" y="48"><tspan>Gregory Wander 70 Pack - Kids&#x27;</tspan> · 4272 cu. in. · BRF = 1.241</text></g>
+<g><circle cx="399.6" cy="384.5" r="3"/><text x="80" y="48"><tspan>MYSTERY RANCH Glacier Pack - Men&#x27;s</tspan> · 4320 cu. in. · BRF = 0.6936</text></g>
+<g><circle cx="404.8" cy="346.5" r="3"/><text x="80" y="48"><tspan>Gregory Baltoro 75 Pack - Men&#x27;s</tspan> · 4394 cu. in. · BRF = 0.9328</text></g>
+<g><circle cx="404.8" cy="372.9" r="3"/><text x="80" y="48"><tspan>Gregory Denali 75 Pack</tspan> · 4394 cu. in. · BRF = 0.7661</text></g>
+<g><circle cx="405.2" cy="202.6" r="3"/><text x="80" y="48"><tspan>Hyperlite Mountain Gear 4400 Southwest Pack</tspan> · 4400 cu. in. · BRF = 1.839</text></g>
+<g><circle cx="417.5" cy="341.3" r="3"/><text x="80" y="48"><tspan>Mountain Hardwear AMG 75 Pack</tspan> · 4577 cu. in. · BRF = 0.9656</text></g>
+<g><circle cx="417.5" cy="325.7" r="3"/><text x="80" y="48"><tspan>Deuter Aircontact Lite 65 + 10 Pack - Men&#x27;s</tspan> · 4577 cu. in. · BRF = 1.064</text></g>
+<g><circle cx="437.9" cy="366.4" r="3"/><text x="80" y="48"><tspan>MYSTERY RANCH Terraframe 80 Pack - Men&#x27;s</tspan> · 4870 cu. in. · BRF = 0.8072</text></g>
+<g><circle cx="438.7" cy="344.5" r="3"/><text x="80" y="48"><tspan>Gregory Baltoro 85 Pack - Men&#x27;s</tspan> · 4881 cu. in. · BRF = 0.9451</text></g>
+<g><circle cx="438.7" cy="340.3" r="3"/><text x="80" y="48"><tspan>Gregory Deva 80 Pack - Women&#x27;s</tspan> · 4882 cu. in. · BRF = 0.9716</text></g>
+<g><circle cx="460" cy="363.3" r="3"/><text x="80" y="48"><tspan>Osprey Aether Plus 85 Pack - Men&#x27;s</tspan> · 5187 cu. in. · BRF = 0.8267</text></g>
+<g><circle cx="489.7" cy="357.8" r="3"/><text x="80" y="48"><tspan>Gregory Baltoro 95 Pro Pack - Men&#x27;s</tspan> · 5614 cu. in. · BRF = 0.8618</text></g>
+<g><circle cx="523.7" cy="353.7" r="3"/><text x="80" y="48"><tspan>Gregory Denali 100 Pack</tspan> · 6102 cu. in. · BRF = 0.8875</text></g>
+<g><circle cx="523.7" cy="355" r="3"/><text x="80" y="48"><tspan>Osprey Aether Plus 100 Pack - Men&#x27;s</tspan> · 6102 cu. in. · BRF = 0.8792</text></g></g>
+<g fill="#00cc96"><circle cx="580.4" cy="130.7" r="3" stroke="none"/>
+<g><circle cx="149.8" cy="290" r="3"/><text x="80" y="48"><tspan>Osprey Hydrajet 12 Hydration Pack - Kids&#x27;</tspan> · 732 cu. in. · BRF = 1.289</text></g>
+<g><circle cx="154.5" cy="351.6" r="3"/><text x="80" y="48"><tspan>CamelBak Daystar 16 Hydration Pack - Women&#x27;s</tspan> · 800 cu. in. · BRF = 0.9003</text></g>
+<g><circle cx="161.5" cy="351.6" r="3"/><text x="80" y="48"><tspan>CamelBak Cloud Walker 18 Hydration Pack</tspan> · 900 cu. in. · BRF = 0.9008</text></g>
+<g><circle cx="166.3" cy="255.7" r="3"/><text x="80" y="48"><tspan>CamelBak Octane 18 L Hydration Pack</tspan> · 970 cu. in. · BRF = 1.505</text></g>
+<g><circle cx="166.8" cy="256.2" r="3"/><text x="80" y="48"><tspan>Osprey Skimmer 16 Hydration Pack - Women&#x27;s</tspan> · 976 cu. in. · BRF = 1.501</text></g>
+<g><circle cx="168.4" cy="151.8" r="3"/><text x="80" y="48"><tspan>CamelBak Arete 18 Hydration Pack</tspan> · 1000 cu. in. · BRF = 2.159</text></g>
+<g><circle cx="171.9" cy="339.5" r="3"/><text x="80" y="48"><tspan>CamelBak Helena 20 Hydration Pack - Women&#x27;s - 2.5 Liters</tspan> · 1050 cu. in. · BRF = 0.9768</text></g>
+<g><circle cx="175.3" cy="333.8" r="3"/><text x="80" y="48"><tspan>Gregory Nano 18 H2O Hydration Pack</tspan> · 1098 cu. in. · BRF = 1.013</text></g>
+<g><circle cx="182.4" cy="163.2" r="3"/><text x="80" y="48"><tspan>CamelBak Sequoia 24 Hydration Pack - Women&#x27;s</tspan> · 1200 cu. in. · BRF = 2.087</text></g>
+<g><circle cx="183.8" cy="316.3" r="3"/><text x="80" y="48"><tspan>Gregory Inertia 20 Hydration Pack</tspan> · 1220 cu. in. · BRF = 1.123</text></g>
+<g><circle cx="183.8" cy="310.6" r="3"/><text x="80" y="48"><tspan>Osprey Skimmer 20 Hydration Pack - Women&#x27;s</tspan> · 1220 cu. in. · BRF = 1.159</text></g>
+<g><circle cx="183.8" cy="270.7" r="3"/><text x="80" y="48"><tspan>Gregory Nano 22 H2O Hydration Pack</tspan> · 1220 cu. in. · BRF = 1.41</text></g>
+<g><circle cx="192.1" cy="296.9" r="3"/><text x="80" y="48"><tspan>CamelBak Octane 25 L Hydration Pack</tspan> · 1340 cu. in. · BRF = 1.245</text></g>
+<g><circle cx="192.3" cy="396.2" r="3"/><text x="80" y="48"><tspan>Osprey Mira 22 Hydration Pack - Women&#x27;s</tspan> · 1343 cu. in. · BRF = 0.6196</text></g>
+<g><circle cx="192.3" cy="308.4" r="3"/><text x="80" y="48"><tspan>Osprey Skarab 22 Hydration Pack - Men&#x27;s</tspan> · 1343 cu. in. · BRF = 1.173</text></g>
+<g><circle cx="196.3" cy="147.9" r="3"/><text x="80" y="48"><tspan>CamelBak Fourteener 26 Hydration Pack - Men&#x27;s</tspan> · 1400 cu. in. · BRF = 2.184</text></g>
+<g><circle cx="200.8" cy="393.5" r="3"/><text x="80" y="48"><tspan>Osprey Manta 24 Hydration Pack - Men&#x27;s</tspan> · 1465 cu. in. · BRF = 0.6363</text></g>
+<g><circle cx="200.8" cy="343.7" r="3"/><text x="80" y="48"><tspan>Gregory Juno 24 H2O Hydration Pack - Women&#x27;s</tspan> · 1465 cu. in. · BRF = 0.9503</text></g>
+<g><circle cx="200.8" cy="348.4" r="3"/><text x="80" y="48"><tspan>Gregory Citro 24 H2O Hydration Pack - Men&#x27;s</tspan> · 1465 cu. in. · BRF = 0.9207</text></g>
+<g><circle cx="205.1" cy="348.1" r="3"/><text x="80" y="48"><tspan>UltrAspire Epic XT Hydration Pack</tspan> · 1526 cu. in. · BRF = 0.9229</text></g>
+<g><circle cx="205.1" cy="298" r="3"/><text x="80" y="48"><tspan>Gregory Swift 25 Hydration Pack - Women&#x27;s</tspan> · 1526 cu. in. · BRF = 1.238</text></g>
+<g><circle cx="205.1" cy="184.7" r="3"/><text x="80" y="48"><tspan>Salomon XA 25 Hydration Pack</tspan> · 1526 cu. in. · BRF = 1.952</text></g>
+<g><circle cx="217.8" cy="297.5" r="3"/><text x="80" y="48"><tspan>Osprey Skimmer 28 Hydration Pack - Women&#x27;s</tspan> · 1709 cu. in. · BRF = 1.241</text></g>
+<g><circle cx="226.3" cy="324.6" r="3"/><text x="80" y="48"><tspan>Gregory Citro 30 H2O Hydration Pack - Men&#x27;s</tspan> · 1831 cu. in. · BRF = 1.07</text></g>
+<g><circle cx="226.3" cy="290.7" r="3"/><text x="80" y="48"><tspan>Gregory Inertia 30 Hydration Pack</tspan> · 1831 cu. in. · BRF = 1.284</text></g>
+<g><circle cx="226.3" cy="278.9" r="3"/><text x="80" y="48"><tspan>Gregory Swift 30 Hydration Pack - Women&#x27;s - 3 Liters</tspan> · 1831 cu. in. · BRF = 1.359</text></g>
+<g><circle cx="226.3" cy="266.6" r="3"/><text x="80" y="48"><tspan>Osprey Skarab 30 Hydration Pack - Men&#x27;s</tspan> · 1831 cu. in. · BRF = 1.436</text></g>
+<g><circle cx="226.3" cy="324.6" r="3"/><text x="80" y="48"><tspan>Gregory Juno 30 H2O Hydration Pack - Women&#x27;s</tspan> · 1831 cu. in. · BRF = 1.07</text></g>
+<g><circle cx="234.8" cy="370.1" r="3"/><text x="80" y="48"><tspan>Osprey Mira 32 Hydration Pack - Women&#x27;s</tspan> · 1953 cu. in. · BRF = 0.7837</text></g>
+<g><circle cx="243.3" cy="368.9" r="3"/><text x="80" y="48"><tspan>Osprey Manta 34 Hydration Pack - Men&#x27;s</tspan> · 2075 cu. in. · BRF = 0.7917</text></g></g></g>
+<text class="t" x="562.4" y="78">Type</text><text x="600.4" y="96.9">Small Bag</text><text x="600.4" y="115.9">Backpack</text><text x="600.4" y="134.9">Hydration Pack</text>
+</svg>
