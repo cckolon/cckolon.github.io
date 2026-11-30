@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1064" height="477" viewBox="0 0 1490 668" font-family="Helvetica, Arial, sans-serif">
-<rect width="1490" height="668" fill="#ffffff"/>
 <defs><marker id="ko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="26" markerHeight="26" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<g fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5">
+<g fill="none" stroke="#1e1e1e" stroke-width="2.5">
 <rect x="353" y="58" width="233" height="36" rx="6"/>
 <rect x="353" y="108" width="233" height="36" rx="6"/>
 <rect x="353" y="156" width="233" height="36" rx="6"/>

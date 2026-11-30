@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 525" role="img">
 <title>BRF vs. Capacity (cu. in.)</title>
 <style>text{font:12px 'Open Sans',verdana,arial,sans-serif;fill:#2a3f5f}.t{font-size:14px}.p circle{stroke:transparent;stroke-width:4}.p text{visibility:hidden;pointer-events:none}.p g g:hover circle{stroke:#2a3f5f;stroke-opacity:.4}.p g g:hover text{visibility:visible}.p tspan{font-weight:bold}</style>
-<rect width="700" height="525" fill="#fff"/>
 <rect x="80" y="60" width="471" height="385" fill="#e5ecf6"/>
 <path d="M168.4,60v385M238.1,60v385M307.7,60v385M377.3,60v385M447,60v385M516.6,60v385M80,415.2h471M80,335.8h471M80,256.4h471M80,177.1h471M80,97.7h471" stroke="#fff"/>
 <path d="M98.8,60v385" stroke="#fff" stroke-width="2"/>

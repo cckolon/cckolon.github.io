@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 525" role="img">
 <title>log(w) vs. log(c)</title>
 <style>text{font:12px 'Open Sans',verdana,arial,sans-serif;fill:#2a3f5f}.t{font-size:14px}.p circle{stroke:transparent;stroke-width:4}.p text{visibility:hidden;pointer-events:none}.p g g:hover circle{stroke:#2a3f5f;stroke-opacity:.4}.p g g:hover text{visibility:visible}.p tspan{font-weight:bold}</style>
-<rect width="700" height="525" fill="#fff"/>
 <rect x="80" y="60" width="449" height="385" fill="#e5ecf6"/>
 <path d="M126.1,60v385M227.4,60v385M328.8,60v385M430.2,60v385M80,400.1h449M80,350.1h449M80,300.2h449M80,250.2h449M80,200.2h449M80,150.2h449M80,100.3h449" stroke="#fff"/>
 <g text-anchor="middle"><text x="126.1" y="458">5</text><text x="227.4" y="458">6</text><text x="328.8" y="458">7</text><text x="430.2" y="458">8</text><text class="t" x="304.5" y="486">log(c)</text><text class="t" transform="translate(37,252.5)rotate(-90)">log(w)</text></g>
