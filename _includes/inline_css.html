@@ -1,4 +1,11 @@
 <style>
+  /* Cross-fade between pages instead of flashing on navigation. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
   body {
     background-color: white;
     font-family: "Lora", "Lora Fallback", serif;

@@ -12,4 +12,20 @@
 
   gtag('config', 'G-F69Q33WE13');
 </script>
-<script async src="https://a.cck.sh/s/224ad54f885c49ad993e4e1b6387a98b.js"></script>
+<script>
+  // Pages can be prerendered before a visitor actually opens them (see the
+  // speculation rules in head.html). Only count the visit once they do.
+  (function () {
+    function load() {
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://a.cck.sh/s/224ad54f885c49ad993e4e1b6387a98b.js';
+      document.head.appendChild(script);
+    }
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', load, { once: true });
+    } else {
+      load();
+    }
+  })();
+</script>
