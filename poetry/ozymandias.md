@@ -2,7 +2,7 @@
 layout: poem
 title: Ozymandias
 author: Percy Bysshe Shelley
-path: ozymandias
+poem: ozymandias
 keywords: Percy Bysshe Shelley, Ozymandias, Romantic poetry, sonnet, hubris, Stable Diffusion, AI illustration
 excerpt_separator: <!--more-->]
 lines:

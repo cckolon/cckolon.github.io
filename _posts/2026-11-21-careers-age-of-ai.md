@@ -21,7 +21,7 @@ If you are ambitious, you probably find this future bleak. While this alone isn'
 
 ![Share of the US workforce in agriculture, 1880-2025](/assets/media/ai-capabilities/us_agri_share_1880_2025.svg)
 A graph of the share of the US workforce engaged in agriculture from 1880--2025[^agriculture-stats]
-{: .img-caption}
+{.img-caption}
 
 [^agriculture-stats]: Statistics before 1948 count people age 10 and over, while after 1948 they count employed civilians age 16 and over. The drop between 1999 and 2000 partly reflects [a BLS change in how industries are classified](https://www.bls.gov/cps/cpsoccind.htm). Sources: [Lebergott (1966)](https://www.nber.org/system/files/chapters/c1567/c1567.pdf), 1880–1940; [BLS Current Population Survey](https://www.bls.gov/cps/cpsaat01.htm) annual averages, 1948–2025.
 
@@ -77,7 +77,7 @@ This phenomenon is often described as a [jagged frontier](https://papers.ssrn.co
 
 ![An image illustrating the jagged frontier concept](/assets/media/ai-capabilities/spiky_frontier_pueyo.jpeg)
 Image from [Tomas Pueyo on X](https://x.com/tomaspueyo/status/1993360931267473662/photo/1).
-{: .img-caption}
+{.img-caption}
 
 In this picture, the frontier of human intelligence is depicted as a circle. The ease of a task is considered entirely from a human point of view. In reality, human intelligence itself is very spiky. Human behaviors like grasping, walking, and speech are very complex from any objective standpoint; they require coordinated operation of many systems in the body, common sense, fuzzy recognition, and other capabilities that have been hard to develop in computers. Multiplication is trivial from an information-theoretic point of view. Yet humans learn to walk, talk, and pick things up long before they are ready to learn multiplication. Hans Moravec remarks on this in _Mind Children_:
 
@@ -85,10 +85,10 @@ In this picture, the frontier of human intelligence is depicted as a circle. The
 
 The spikes in human intelligence are probably _actually_ hard, but humans are good at them because were programmed into our brains through evolution at a low level. This also means they are not as accessible to our conscious minds, and we are blind to their difficulty, so our intuition about which tasks are hard can be very wrong.
 
-![An xkcd comic making the point that it is very difficult to estimate the difficulty of computer science tasks.](https://imgs.xkcd.com/comics/tasks_2x.png){: width="300" height="503"}
+![An xkcd comic making the point that it is very difficult to estimate the difficulty of computer science tasks.](https://imgs.xkcd.com/comics/tasks_2x.png){width="300" height="503"}
 
 Image from [xkcd](https://xkcd.com/1425/). Ironically this example is a little dated.
-{: .img-caption}
+{.img-caption}
 
 With this in mind, the progression of machine intelligence makes a lot more sense! Of course machines mastered chess before reaching human performance at tasks which we evolved to do. When we redraw the image, inverting the perspective of human and machine, the future seems more ambiguous.
 

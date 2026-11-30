@@ -1,0 +1,15 @@
+# Site configuration for rustle (https://github.com/cckolon/rustle-blog).
+title = "Carl Kolon"
+url = "https://carlkolon.com"
+description = "Carl Kolon's personal website and blog about software engineering, math, AI, and the Navy."
+author = "Carl Kolon"
+
+exclude = ["CNAME", "CONTRIBUTING.md", "README.md", "pyproject.toml", "uv.lock"]
+include = ["_headers"]
+
+[pagination]
+per_page = 5
+
+[images]
+# The page body is at most 795px wide, plus 10px padding on each side.
+sizes = "(max-width: 815px) 100vw, 795px"

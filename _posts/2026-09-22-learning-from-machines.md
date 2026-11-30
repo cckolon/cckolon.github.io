@@ -12,7 +12,7 @@ Teaching Go or chess involves lots of heuristics or proverbs that are learned fr
 
 AI has these too. The value network in AlphaGo assigns "goodness" to board positions based entirely on learned weights. In a sense this network is made of heuristics. Unfortunately it is hard to learn good play from the weights of the value or policy networks themselves because machines and people have different notions of simplicity. Instead we have to watch what the machines do and try to distill their actions into rules that make sense to us. This works to some extent (early 3-3 invasion is an example) but it's much weaker than learning the principles directly from a teacher.
 
-![AlphaGo v Lee Sedol game 4. Image by Wesalius via Wikimedia Commons, CC BY-SA 4.0.](/assets/media/learning-from-machines/lee-sedol-vs-alphago-game-4.webp){: width="557" height="614"}
+![AlphaGo v Lee Sedol game 4. Image by Wesalius via Wikimedia Commons, CC BY-SA 4.0.](/assets/media/learning-from-machines/lee-sedol-vs-alphago-game-4.webp)
 
 In "[Human Learning from Artificial Intelligence: Evidence from Human Go Players' Decisions after AlphaGo](https://escholarship.org/uc/item/6q05n7pz)", Shin, Kim & Kim show that human play has improved since AlphaGo, but only before move 50. We can memorize AI moves, but we can't internalize or understand what's behind their decisions.
 

@@ -1,13 +1,14 @@
----
-layout: base
----
-{% if page.title == 'Carl Kolon' %}
-  {% include page_top.html %}
-{% elsif page.title_override %}
-  {% include page_top.html sub_header=page.title_override %}
+{% extends "base.html" %}
+{% block body %}
+{% if page.title == "Carl Kolon" %}
+  {% set sub_header = none %}
+{% elif page.title_override %}
+  {% set sub_header = page.title_override %}
 {% else %}
-  {% include page_top.html sub_header=page.title %}
+  {% set sub_header = page.title %}
 {% endif %}
+{% include "page_top.html" %}
 <main>
   {{ content }}
 </main>
+{% endblock %}

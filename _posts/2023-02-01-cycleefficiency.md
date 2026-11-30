@@ -2,7 +2,7 @@
 layout: post
 title: Cycling Efficiency
 excerpt_separator: <!--more-->
-image: /assets/media/cycling/acceleration-graph.webp
+image: /assets/media/cycling/acceleration-graph.png
 image_width: 805
 image_height: 396
 description: A Javascript applet to calculate the effect of gear shifts on your bicycle.
@@ -21,6 +21,8 @@ Below is a simulation of a person's speed, acceleration, gear, and cadence as th
 
 <div style = "overflow: auto" class = "phone-zoom"><div id = "AccelerationProfile" style = "min-width: 550px"></div></div>
 
+|                                   |                                                                   |
+|-----------------------------------|-------------------------------------------------------------------|
 |**Bike Data**                      |                                                                   |
 |Bike Weight (lbs)                  |<input type = "text" id = "bikeweight">                            |
 |Wheel Diameter (mm)                |<input type = "text" id = "wheeldiameter">                         |
@@ -29,9 +31,9 @@ Below is a simulation of a person's speed, acceleration, gear, and cadence as th
 |Rear Sprocket Teeth                |<span id="gearbox" style="display:block; max-width:9em"></span>    |
 |**Human Data**                     |                                                                   |
 |Human Weight (lbs)                 |<input type = "text" id = "humanweight">                           |
-|Optimal Cadence (\\(\nu_{\text{opt}}\\)) (RPM)|<input type = "text" id = "optrpm">                     |
+|Optimal Cadence ($\nu_{\text{opt}}$) (RPM)|<input type = "text" id = "optrpm">                     |
 |Chosen Cadence (RPM)               |<input type = "text" id = "desiredrpm">                            |
-|Max Power (\\(P_{\text{max}}\\)) (Watts)     |<input type = "text" id = "maxpower">                    |
+|Max Power ($P_{\text{max}}$) (Watts)     |<input type = "text" id = "maxpower">                    |
 |Frontal Area (m^2)                 |<input type = "text" id = "frontalarea">                           |
 |**Simulation Data**                |                                                                   |
 |Simulation Time (sec)              |<input type="text" id="simulationtime">                            |
@@ -72,7 +74,7 @@ Most bikes have a rear [derailleur](https://en.wikipedia.org/wiki/Derailleur), a
 
 In a low gear, a single turn of the pedals produces a small rotation of the rear wheel. This gives the rider a greater mechanical advantage, and allows them to exert more force on the bike. Low gears are used for accelerating from low speeds, climbing hills, and biking into headwinds. A high gear, where a single rotation of the pedals moves the bicycle farther, is used when going downhill or traveling at high speeds.
 
-The optimal cadence (\\(\nu_{\text{opt}}\\)) is the cadence at which the rider can produce the most power. Typically, this value is around 120 RPM[^1], which seems pretty fast. The average biker's freely chosen cadence will probably be less than this value, so it's also worth specifying a chosen cadence which the rider will try to maintain. For lots of people, this is around 80-90 RPM[^2].
+The optimal cadence ($\nu_{\text{opt}}$) is the cadence at which the rider can produce the most power. Typically, this value is around 120 RPM[^1], which seems pretty fast. The average biker's freely chosen cadence will probably be less than this value, so it's also worth specifying a chosen cadence which the rider will try to maintain. For lots of people, this is around 80-90 RPM[^2].
 
 [^1]: [J. Douglas, A. Ross, and J.C. Martin. "Maximal muscular power: lessons from sprint cycling".](https://sportsmedicine-open.springeropen.com/articles/10.1186/s40798-021-00341-7)
 
@@ -84,11 +86,11 @@ The torque that a cyclist can produce is a function of their cadence. Imagine pu
 
 $$\tau = \tau_{\text{max}} \left(1 - \frac{\nu}{\nu_{\text{max}}}\right)$$
 
-Where \\(\tau\\) is torque and \\(\nu\\) is rotational frequency (or cadence) measured in RPM. This requires us to know the maximum (or zero-load) torque \\(\tau_{\text{max}}\\) that a cyclist can produce, and the maximum cadence \\(\nu_{\text{max}}\\) at which the cyclist can produce torque. We can figure this out from the cyclist's power, which you can easily measure on a stationary bike. The equation for power on a bicycle is:
+Where $\tau$ is torque and $\nu$ is rotational frequency (or cadence) measured in RPM. This requires us to know the maximum (or zero-load) torque $\tau_{\text{max}}$ that a cyclist can produce, and the maximum cadence $\nu_{\text{max}}$ at which the cyclist can produce torque. We can figure this out from the cyclist's power, which you can easily measure on a stationary bike. The equation for power on a bicycle is:
 
 $$P = \tau\omega = \tau\frac{2\pi\nu}{60}$$
 
-Where \\(\omega\\) is angular velocity measured in radians per second. Substituting in the first equation:
+Where $\omega$ is angular velocity measured in radians per second. Substituting in the first equation:
 
 $$P = \tau_{\text{max}} \left(1 - \frac{\nu}{\nu_{\text{max}}}\right)\frac{2\pi\nu}{60} = \frac{2\pi\tau_{\text{max}}}{60}\left(\nu-\frac{\nu^2}{\nu_{\text{max}}}\right)$$
 
@@ -96,21 +98,21 @@ This is the equation for a downward-curved parabola. We can find maximum power u
 
 $$\frac{\mathrm{d}P}{\mathrm{d}\nu}=0=\frac{2\pi\tau_{\text{max}}}{60}\left(1-\frac{2\nu}{\nu_{\text{max}}}\right)$$
 
-Solve for \\(\nu_{\text{max}}\\):
+Solve for $\nu_{\text{max}}$:
 
 $$\nu_{\text{max}}=2\nu$$
 
-And since at maximum power \\(\nu\\) will be its optimal value:
+And since at maximum power $\nu$ will be its optimal value:
 
 $$\nu_{\text{max}}=2\nu_{\text{opt}}$$
 
-To find \\(\tau_{\text{max}}\\) we can evaluate the power equation at maximum power and rearrange to find torque:
+To find $\tau_{\text{max}}$ we can evaluate the power equation at maximum power and rearrange to find torque:
 
 $$P_{\text{max}} = \frac{2\pi\tau_{\text{max}}}{60}\left(\nu_{\text{opt}}-\frac{\nu_{\text{opt}}^2}{2\nu_{\text{opt}}}\right)$$
 
 $$\tau_{\text{max}} = \frac{60P_{\text{max}}}{\pi\nu_{\text{opt}}}$$
 
-This gives us combined torque and power equations, depending only on \\(P_{\text{max}}\\), \\(\nu_{\text{opt}}\\), and pedaling speed.
+This gives us combined torque and power equations, depending only on $P_{\text{max}}$, $\nu_{\text{opt}}$, and pedaling speed.
 
 $$\tau = \frac{60P_{\text{max}}}{\pi\nu_{\text{opt}}} \left(1 - \frac{\nu}{2\nu_{\text{opt}}}\right)$$
 
@@ -130,19 +132,19 @@ $$P_{\text{bike}} = Fv = mav$$
 
 $$P_{\text{legs}} = \tau\omega = \tau\frac{2\pi\nu}{60}$$
 
-Where \\(F\\) is the forward force on the bike, \\(m\\) is the combined mass of the cyclist and bike, \\(a\\) is the bike's acceleration, and \\(v\\) is the bike's velocity. Equating these, we get:
+Where $F$ is the forward force on the bike, $m$ is the combined mass of the cyclist and bike, $a$ is the bike's acceleration, and $v$ is the bike's velocity. Equating these, we get:
 
 $$a=\frac{2\pi\nu\tau}{60mv}$$
 
-This is what I tried first, but there's a problem! When the bike is stationary, both \\(v\\) and \\(\nu\\) are zero! This means that we cannot find the bike's acceleration when it is stopped[^4]. Instead, we need to go a little further into the weeds.
+This is what I tried first, but there's a problem! When the bike is stationary, both $v$ and $\nu$ are zero! This means that we cannot find the bike's acceleration when it is stopped[^4]. Instead, we need to go a little further into the weeds.
 
-[^4]: You could make assumptions about the continuity of these equations, and find the limit as \\(v\\) and \\(\nu\\) approach zero, but this doesn't save much time, and it's better to learn what's actually going on.
+[^4]: You could make assumptions about the continuity of these equations, and find the limit as $v$ and $\nu$ approach zero, but this doesn't save much time, and it's better to learn what's actually going on.
 
 Using the equation for torque, we can determine the force that the chain ring exerts on the chain:
 
 $$\tau = Fr\Rightarrow F=\frac{\tau}{r}$$
 
-Where \\(r\\) is the radius of the chain ring. This force will also be exerted on the rear sprocket, since tension is uniform throughout the chain.
+Where $r$ is the radius of the chain ring. This force will also be exerted on the rear sprocket, since tension is uniform throughout the chain.
 
 $$\tau_{\text{rear sprocket}} = F_{\text{chain}}r_{\text{rear sprocket}} = \tau_\text{chain ring}\frac{r_{\text{rear sprocket}}}{r_{\text{chain ring}}}$$
 
@@ -152,7 +154,7 @@ $$F_{\text{rear wheel}} = \frac{\tau_{\text{rear sprocket}}}{r_{\text{rear wheel
 
 Here's a picture of the bicycle to help keep these terms straight:
 
-![Bicycle](/assets/media/cycling/bike.webp){: width="640" height="418"}
+![Bicycle](/assets/media/cycling/bike.png)
 
 For the chain ring and rear sprocket to grip the chain, the teeth must be evenly spaced. This means that the radius is proportional to the number of teeth. This means that the ratio of the chain ring to rear sprocket radius is the same as the ratio between the number of teeth in the chain ring and the number of teeth in the rear sprocket. This is called the [gear ratio](https://prevelo.com/blogs/news/bicycle-gear-ratio-gear-inches-and-gain-ratio).
 
@@ -178,35 +180,35 @@ $$F_{\text{rear wheel}} = \frac{2\tau_{\text{chain ring}}}{\text{Gear Inches}}\t
 
 The force exerted by the rider is only one of the forces acting on the bike. We also have to consider the impact of aerodynamic drag, [rolling resistance](https://en.wikipedia.org/wiki/Rolling_resistance), the force of gravity, and the reaction force from the bike's contact with the surface. See the following free-body diagram.
 
-![Free Body Diagram](/assets/media/cycling/free-body.webp){: width="522" height="291"}
+![Free Body Diagram](/assets/media/cycling/free-body.png)
 
 The reaction force will be equal to the force exerted by the bike on the ground, so it will cancel the perpendicular component of the gravitational force exerted by the bike, leaving only the net gravitational force along the surface. This can be calculated using very simple trigonometry.
 
-![Net Gravitational Force](/assets/media/cycling/net-gravity.webp){: width="522" height="291"}
+![Net Gravitational Force](/assets/media/cycling/net-gravity.png)
 
 $$F_{\text{net gravity}} = F_{\text{gravity}}\sin\left(\theta_{\text{ground}}\right) = (m_{\text{bike}}+m_{\text{human}})g\sin\left(\theta_{\text{ground}}\right)$$
 
-Where the \\(m\\)s are the masses of the bike and rider, and \\(g\\) is the acceleration of gravity.
+Where the $m$s are the masses of the bike and rider, and $g$ is the acceleration of gravity.
 
 Drag can be calculated using the drag equation. The aerodynamic properties of the rider and bike are fairly well known, and the drag coefficient is typically between 0.6 and 0.8. See the following picture from a review of competition cycling aerodynamics[^6].
 
 [^6]: [T. Crouch et al. Riding against the wind: a review of competition cycling aerodynamics](https://link.springer.com/article/10.1007/s12283-017-0234-1)
 
-![Cyclist Aerodynamics](/assets/media/cycling/cyclist-aero.webp){: width="492" height="107"}
+![Cyclist Aerodynamics](/assets/media/cycling/cyclist-aero.png)
 
-Since the [Reynolds number](https://en.wikipedia.org/wiki/Reynolds_number) (\\(\text{Re}\\)) is high, we can use the drag equation for turbulent flow, which is proportional to the square of the velocity.
+Since the [Reynolds number](https://en.wikipedia.org/wiki/Reynolds_number) ($\text{Re}$) is high, we can use the drag equation for turbulent flow, which is proportional to the square of the velocity.
 
 $$F_{\text{drag}} = \frac{1}{2}\rho v^2C_{\text{d}}A$$
 
-Where \\(\rho\\) is the density of air, \\(v\\) is the velocity of the bike, \\(C_{\text{d}}\\) is the drag coefficient, and \\(A\\) is the frontal area of the rider and bike.
+Where $\rho$ is the density of air, $v$ is the velocity of the bike, $C_{\text{d}}$ is the drag coefficient, and $A$ is the frontal area of the rider and bike.
 
 Rolling resistance is the resistive force generated by the tire's deformation as it rolls over the surface.
 
 $$F_{\text{rolling resistance}} = C_{rr}F_{\text{reaction}}= C_{rr}(m_{\text{bike}}+m_{\text{human}})g\cos(\theta_{\text{ground}})$$
 
-Where \\(C_{rr}\\) is the rolling resistance coefficient, which is typically between 0.005 and 0.015[^7].
+Where $C_{rr}$ is the rolling resistance coefficient, which is typically between 0.005 and 0.015[^7].
 
-[This website](https://www.bicyclerollingresistance.com/) offers a great comparison of tires by rolling resistance, but unfortunately the comparison is done in watts, based on [their testing conditions](https://www.bicyclerollingresistance.com/the-test). To convert these to \\(C_{rr}\\) values, you can divide by 3335.4 W.
+[This website](https://www.bicyclerollingresistance.com/) offers a great comparison of tires by rolling resistance, but unfortunately the comparison is done in watts, based on [their testing conditions](https://www.bicyclerollingresistance.com/the-test). To convert these to $C_{rr}$ values, you can divide by 3335.4 W.
 
 [^7]: [W. Steyn and J. Warnich. Comparison of tyre rolling resistance for different mountain bike tyre diameters and surface conditions](https://www.researchgate.net/publication/279323381_Comparison_of_tyre_rolling_resistance_for_different_mountain_bike_tyre_diameters_and_surface_conditions)
 

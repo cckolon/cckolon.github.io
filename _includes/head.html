@@ -40,10 +40,10 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": {{ page.title | jsonify }},
-  "description": {{ page.description | jsonify }},
+  "headline": {{ page.title | tojson }},
+  "description": {{ page.description | tojson }},
   "image": "https://carlkolon.com{{ page.image }}",
-  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "datePublished": "{{ page.date | iso_date }}",
   "url": "https://carlkolon.com{{ page.url }}",
   "author": {
     "@type": "Person",
@@ -57,31 +57,47 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": {{ page.title | jsonify }},
-  "description": {{ page.description | jsonify }},
+  "name": {{ page.title | tojson }},
+  "description": {{ page.description | tojson }},
   "url": "https://carlkolon.com{{ page.url }}"
 }
 </script>
 {% endif %}
-{% include inline_css.html %}
+{% include "inline_css.html" %}
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/assets/*" } },
+          { "not": { "href_matches": "/*.pdf" } },
+          { "not": { "href_matches": "/*.xml" } }
+        ]
+      },
+      "eagerness": "immediate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/assets/*" } },
+          { "not": { "href_matches": "/*.pdf" } },
+          { "not": { "href_matches": "/*.xml" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
 
 <link rel="preload" href="/assets/css/styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<link
-  rel="preload"
-  href="https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/katex.min.css"
-  integrity="sha384-Wsr4Nh3yrvMf2KCebJchRJoVo1gTU6kcP05uRSh5NV3sj9+a8IomuJoQzf3sMq4T"
-  crossorigin="anonymous"
-  as="style"
-  onload="this.onload=null;this.rel='stylesheet'"
->
 <noscript>
   <link rel="stylesheet" href="/assets/css/styles.css">
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/katex@0.16.28/dist/katex.min.css"
-    integrity="sha384-Wsr4Nh3yrvMf2KCebJchRJoVo1gTU6kcP05uRSh5NV3sj9+a8IomuJoQzf3sMq4T"
-    crossorigin="anonymous"
-  >
 </noscript>
 <link
   rel="apple-touch-icon"
@@ -100,19 +116,10 @@
   sizes="16x16"
   href="/assets/media/favicon/favicon-16x16.png"
 >
+<link rel="alternate" type="application/atom+xml" title="Carl Kolon" href="/feed.xml">
 <link rel="manifest" href="/assets/media/favicon/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-  rel="preload"
-  as="style"
-  href="https://fonts.googleapis.com/css2?family=Lora:wght@400..700&display=swap"
-  onload="this.onload=null;this.rel='stylesheet'"
->
-<noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400..700&display=swap" rel="stylesheet">
-</noscript>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/lora-latin-wght-normal.woff2" crossorigin>
 
-{% if jekyll.environment == 'production' %}
-  {% include analytics.html %}
+{% if site.environment == "production" %}
+  {% include "analytics.html" %}
 {% endif %}

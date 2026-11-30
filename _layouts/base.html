@@ -1,11 +1,12 @@
 <!doctype html>
 <html prefix="og: https://ogp.me/ns#" lang="en">
   <head>
-    {% include head.html %}
+    {% include "head.html" %}
+    {%- block head %}{% endblock %}
   </head>
 
   <body>
-    {{ content }}
-    {% include footer.html %}
+    {% block body %}{{ content }}{% endblock %}
+    {% include "footer.html" %}
   </body>
 </html>

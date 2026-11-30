@@ -2,7 +2,7 @@
 layout: post
 title: Testing Torpedos Part 1
 excerpt_separator: <!--more-->
-image: /assets/media/cbdr.webp
+image: /assets/media/cbdr.png
 image_width: 661
 image_height: 303
 description: Using multiple targeting theories to design torpedos in a video game.
@@ -14,7 +14,7 @@ And it is so fun. Honestly, if I shoot and kill a sub in *Cold Waters* and they 
 
 So, when I went to design torpedo guidance in my own game, I knew it was high stakes. Even more than *Cold Waters*, I want this game to be about the interactions between submarines and torpedos. I want incoming torpedos to be smart, devious weapons which you have to be really skilled to evade. I want to replicate the sense of accomplishment that I get when I send a torpedo into the bottom in *Cold Waters*.
 
-![Dodging A Torpedo](/assets/media/dodge.webp){: width="1140" height="516"}
+![Dodging A Torpedo](/assets/media/dodge.png)
 
 Guiding torpedos in real life is very hard. Most of the challenges involve the technical oolies of underwater navigation, target detection, mechanical engineering... I don't want to open that can of worms. For me, the torpedo always knows where it is, and if the target is close enough, it knows exactly where the target is. The torpedo's speed and turn rate are restricted. The torpedo runs for a set amount of time, and then explodes (failure). If it hits the target, it explodes too (success).
 
@@ -41,7 +41,7 @@ When varying the guidance algorithms of different torpedos, I only changed the `
 
 Below is a simplified flowchart of how the torpedo logic works.
 
-![Torpedo Logic](/assets/media/torpedologic.svg){: width="421" height="304"}
+![Torpedo Logic](/assets/media/torpedologic.svg){width="421" height="304"}
 
 ## Naive Control
 
@@ -53,7 +53,7 @@ I called the first, simplest algorithm "naive control". This one was the easiest
 
 This is the `HuntTarget` subroutine for naive control.
 
-{% highlight c# %}
+```csharp
 void HuntTarget()
 {
     Vector3 targetdirection = target.transform.position - transform.position; //vector from torpedo to target
@@ -70,15 +70,15 @@ void HuntTarget()
         targetRb = null;
     }
 }
-{% endhighlight %}
+```
 
 ## Leading the Target
 
 To solve some of the problems of naive control, we could try [leading the target](https://en.wikipedia.org/wiki/Deflection_(ballistics)). Leading the target requires a calculation of where the target will be in the future, based on the target's velocity, and how much time it will be before the torpedo hits the target, also known as the *time to go*.
 
-We can calculate the collision point, \\(\overrightarrow{R}_C\\), using a constant-speed solution:
-$$\overrightarrow{R}_C=\overrightarrow{R}_T+t_{go}\overrightarrow{V}_T$$
-Where \\(\overrightarrow{R}_T\\) is the target's current position, \\(t_go\\) is the time to go, and \\(\overrightarrow{V}_T\\) is the target's velocity vector.
+We can calculate the collision point, $\overrightarrow{R}_C$, using a constant-speed solution:
+$\overrightarrow{R}_C=\overrightarrow{R}_T+t_{go}\overrightarrow{V}_T$
+Where $\overrightarrow{R}_T$ is the target's current position, $t_go$ is the time to go, and $\overrightarrow{V}_T$ is the target's velocity vector.
 
 The target's position and velocity are known. I'll explain the time to go calculation in the PN with ZEM section.
 
@@ -89,11 +89,11 @@ After calculating the collision point, the torpedo simply aims at it. There are 
 
 There are still disadvantages, though. If the target maneuvers, the collision point may move many times faster, which, at least in theory, could cause the torpedo to miss.
 
-![Circular Evasion](/assets/media/circleevasion.svg){: width="136" height="149"}
+![Circular Evasion](/assets/media/circleevasion.svg){width="136" height="149"}
 
 This is the `HuntTarget` subroutine for lead control.
 
-{% highlight c# %}
+```csharp
 void HuntTarget()
 {
     Vector3 relativemotion = targetRb.velocity - rb.velocity.magnitude*transform.forward; //relative velocity between torpedo and target
@@ -114,31 +114,31 @@ void HuntTarget()
         targetRb = null;
     }
 }
-{% endhighlight %}
+```
 
 ## Intercept Approach
 
 So, leading the target works well for a target which travels in a straight line, but not necessarily for a maneuvering target. To fix this, I wanted to update my torpedo's collision point with a term which would compensate for acceleration.
 
-I used a [constant linear acceleration](https://en.wikipedia.org/wiki/Equations_of_motion#Constant_linear_acceleration_in_any_direction) model because it was the simplest. Now I calculated the intercept point \\(\overrightarrow{R}_i\\) by the following formula:
+I used a [constant linear acceleration](https://en.wikipedia.org/wiki/Equations_of_motion#Constant_linear_acceleration_in_any_direction) model because it was the simplest. Now I calculated the intercept point $\overrightarrow{R}_i$ by the following formula:
 
 $$\overrightarrow{R}_i=\overrightarrow{R}_T+\overrightarrow{V}_Tt_{go}+\frac12\overrightarrow{a}_Tt_{go}^2$$
 
-Where \\(\overrightarrow{a}_T\\) is the acceleration of the target. Now, if the submarine were turning in a circle, the constant acceleration towards the center would push the intercept point inward, allowing the torpedo to close the distance. More generally, the torpedo would adjust its intercept point in the direction of the maneuver once the target began maneuvering, rather than waiting for the target's speed to change appreciably.
+Where $\overrightarrow{a}_T$ is the acceleration of the target. Now, if the submarine were turning in a circle, the constant acceleration towards the center would push the intercept point inward, allowing the torpedo to close the distance. More generally, the torpedo would adjust its intercept point in the direction of the maneuver once the target began maneuvering, rather than waiting for the target's speed to change appreciably.
 
-![Solving the circular acceleration problem](/assets/media/circleacceleration.svg){: width="100" height="105"}
+![Solving the circular acceleration problem](/assets/media/circleacceleration.svg){width="100" height="105"}
 
-There is a problem associated with this method; if \\(t_{go}\\) is too large, \\(\overrightarrow{a}\_Tt\_{go}^2\\) could become huge, causing the acceleration term to dominate the value of \\(\overrightarrow{R}\_i\\). This would usually happen if the torpedo was far from the target, since this would lead to a large value of \\(t\_{go}\\). To mitigate this problem, I set a *terminal distance* of 1000 yards. If the torpedo was outside of the terminal distance, \\(t\_{go}^2\\) was likely to be large and the acceleration was likely to change before the torpedo caught up with the target, so the torpedo would disregard the acceleration term and lead the target normally. Once closing inside the terminal distance, it would begin to use acceleration to refine its solution.
+There is a problem associated with this method; if $t_{go}$ is too large, $\overrightarrow{a}_Tt_{go}^2$ could become huge, causing the acceleration term to dominate the value of $\overrightarrow{R}_i$. This would usually happen if the torpedo was far from the target, since this would lead to a large value of $t_{go}$. To mitigate this problem, I set a *terminal distance* of 1000 yards. If the torpedo was outside of the terminal distance, $t_{go}^2$ was likely to be large and the acceleration was likely to change before the torpedo caught up with the target, so the torpedo would disregard the acceleration term and lead the target normally. Once closing inside the terminal distance, it would begin to use acceleration to refine its solution.
 
 Another implementation issue with this technique is that acceleration in Unity is not necessarily smooth. Forces (and therefore accelerations) are calculated individually each frame. This can lead to a large amount of jitter in the target position if this point is based on acceleration. To fix this issue, I wanted to use a concept like a [low pass filter] to smooth the acceleration. I used the following equation to calculate acceleration:
 
 $$\overrightarrow{a}_{T,\text{this frame}}=c\overrightarrow{a}_{T,\text{last frame}}+(1-c)\frac{\overrightarrow{V}_{T,\text{this frame}}-\overrightarrow{V}_{T,\text{last frame}}}{\Delta t_\text{frame}}$$
 
-\\(c\\) is a constant between 0 and 1, which I called the *acceleration inertia*, which governs how slowly calculated acceleration responds to the target's movement. I set it as a public variable (one I could manipulate during testing). To assess whether jitter was still present, I had the program display the intercept point as a red sphere, so that I could see it moving.
+$c$ is a constant between 0 and 1, which I called the *acceleration inertia*, which governs how slowly calculated acceleration responds to the target's movement. I set it as a public variable (one I could manipulate during testing). To assess whether jitter was still present, I had the program display the intercept point as a red sphere, so that I could see it moving.
 
 This is the `HuntTarget` subroutine for intercept control.
 
-{% highlight c#%}
+```csharp
 void HuntTarget()
 {
     Vector3 relativemotion = targetRb.velocity - rb.velocity.magnitude*transform.forward; //relative velocity between torpedo and target
@@ -169,7 +169,7 @@ void HuntTarget()
         targetRb = null;
     }
 }
-{% endhighlight %}
+```
 
 ## Proportional Navigation
 
@@ -177,27 +177,27 @@ The intercept approach seemed like a good solution to me, but I was curious abou
 
 As a Naval Officer, I found PN very intuitive. A classic danger sign of an imminent collision is known as CBDR ([constant bearing, decreasing range](https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range)). On submarines, we often refer to CBDR as "zero bearing rate", or a "trace standing up". Essentially, if another ship remains down the same bearing to your ship, and your range is decreasing, you are on a collision course. PN takes advantage of this principle by trying to *create* a CBDR situation.
 
-![CBDR](/assets/media/cbdr.svg){: width="242" height="115"}
+![CBDR](/assets/media/cbdr.svg){width="242" height="115"}
 
-If the target's bearing is drawing left, the PN torpedo turns left. If the bearing rate is drawing right, the PN torpedo turns right. Mathematically, if we call the bearing to the target \\(\lambda\\), and the torpedo's heading \\(\gamma\\), we use the following guidance law:
+If the target's bearing is drawing left, the PN torpedo turns left. If the bearing rate is drawing right, the PN torpedo turns right. Mathematically, if we call the bearing to the target $\lambda$, and the torpedo's heading $\gamma$, we use the following guidance law:
 
 $$\dot{\gamma}=N\dot{\lambda}$$
 
-Where the dots refer to the time derivatives of each angle, and \\(N\\) is a gain constant chosen by the user.
+Where the dots refer to the time derivatives of each angle, and $N$ is a gain constant chosen by the user.
 
 In the image below, you can see the principle of the method. The torpedo's bearing to the submarine is initially drawing right, indicating that the submarine will pass in front of the torpedo. To compensate, the torpedo turns right, until the submarine's bearing is constant, creating a CBDR situation and therefore a collision course.
 
-![PN in 2D](/assets/media/2dpn.svg){: width="299" height="192"}
+![PN in 2D](/assets/media/2dpn.svg){width="299" height="192"}
 
 My first implementation of PN was a 2-dimensional version. I would calculate the bearing to the target, and the next expected bearing to the target (based on current speed of the torpedo and the target). I would subtract these to find the bearing drift, and add a torque about the y (up) axis proportional to the difference. Finally, in order to keep the torpedo upright and at the correct depth, I would apply a torque proportional to:
 
 $$\text{torpedo's up axis}\times\left(\text{real world up axis}+\text{torpedo's fwd axis}*\text{depth compensation}\right)$$
 
-I used the cross product \\(a\times b\\) to create a torque which would crudely rotate vector \\(a\\) onto vector \\(b\\). Vector \\(a\\) was the torpedo's upward axis. Vector \\(b\\) was the real-world upward axis, tilted forward or backward proportionally to the difference in depth between the torpedo and target (\\(\text{depth compensation}\\)). This would make the torpedo seek the target's depth.
+I used the cross product $a\times b$ to create a torque which would crudely rotate vector $a$ onto vector $b$. Vector $a$ was the torpedo's upward axis. Vector $b$ was the real-world upward axis, tilted forward or backward proportionally to the difference in depth between the torpedo and target ($\text{depth compensation}$). This would make the torpedo seek the target's depth.
 
 This is the `HuntTarget` subroutine for 2D PN control.
 
-{% highlight c# %}
+```csharp
 void HuntTarget()
 {
     Vector3 relativemotion = targetRb.velocity - rb.velocity.magnitude*transform.forward; //relative velocity between torpedo and target
@@ -217,35 +217,35 @@ void HuntTarget()
         targetRb = null;
     }
 }
-{% endhighlight %}
+```
 
 ## 3D PN with ZEM
 
 The most complicated algorithm I will use is an extension of the Proportional Navigation algorithm to three dimensions. I modified the algorithm presented  in [this video](https://www.youtube.com/watch?v=CMOh2xWk_qA).
 
-In the picture below, we have the vector from the projectile (torpedo) to the target (submarine) position, which we call \\(\overrightarrow{R}\_{T/P}\\). We also have the velocity vector of the projectile and the target, \\(\overrightarrow{V}\_{P}\\) and \\(\overrightarrow{V}\_{T}\\). We can subtract these two vectors to find the overall velocity vector between the two objects, \\(\overrightarrow{V}\_{T/P}\\).
+In the picture below, we have the vector from the projectile (torpedo) to the target (submarine) position, which we call $\overrightarrow{R}_{T/P}$. We also have the velocity vector of the projectile and the target, $\overrightarrow{V}_{P}$ and $\overrightarrow{V}_{T}$. We can subtract these two vectors to find the overall velocity vector between the two objects, $\overrightarrow{V}_{T/P}$.
 
 $$\overrightarrow{V}_{T/P} = \overrightarrow{V}_T-\overrightarrow{V}_P$$
 
-![Calculating VTP](/assets/media/vtp.svg){: width="198" height="218"}
+![Calculating VTP](/assets/media/vtp.svg){width="198" height="218"}
 
-Since \\(\overrightarrow{V}\_T\\) and \\(\overrightarrow{V}\_P\\) do not change unless the projectile or target maneuvers, \\(\overrightarrow{V}\_{T/P}\\) remains the same as well. We can calculate the relative position vector \\(\overrightarrow{R}\_{T/P}(t)\\) for any time in the future, assuming that the target does not maneuver, by using the equation:
+Since $\overrightarrow{V}_T$ and $\overrightarrow{V}_P$ do not change unless the projectile or target maneuvers, $\overrightarrow{V}_{T/P}$ remains the same as well. We can calculate the relative position vector $\overrightarrow{R}_{T/P}(t)$ for any time in the future, assuming that the target does not maneuver, by using the equation:
 
 $$\overrightarrow{R}_{T/P}(t) = \overrightarrow{R}_{T/P}(0) + \overrightarrow{V}_{T/P}t$$
 
-Where \\(t\\) is some time in the future.
+Where $t$ is some time in the future.
 
-![The trajectory of the submarine over time, relative to the torpedo](/assets/media/misstrajectory.svg){: width="198" height="254"}
+![The trajectory of the submarine over time, relative to the torpedo](/assets/media/misstrajectory.svg){width="198" height="254"}
 
 Clearly, in this case, the submarine will pass behind the torpedo. In other words, the torpedo will miss the submarine by passing in front of it. The vector by which the torpedo misses is called the *Zero Effort Miss* (ZEM).
 
-![Zero Effort Miss](/assets/media/zemexample.svg){: width="198" height="254"}
+![Zero Effort Miss](/assets/media/zemexample.svg){width="198" height="254"}
 
-In particular, we are interested in the *orthogonal ZEM*. This is the ZEM vector in the plane orthogonal to \\(\overrightarrow{R}_{T/P}\\).
+In particular, we are interested in the *orthogonal ZEM*. This is the ZEM vector in the plane orthogonal to $\overrightarrow{R}_{T/P}$.
 
-In order to calculate the ZEM, we need an estimate of the *time to go* \\(t_{go}\\), that is, the amount of time remaining until the torpedo should hit its target. By using a smart (simple) estimate of the time to go, we can simplify our calculations by having the ZEM equal the orthogonal ZEM.
+In order to calculate the ZEM, we need an estimate of the *time to go* $t_{go}$, that is, the amount of time remaining until the torpedo should hit its target. By using a smart (simple) estimate of the time to go, we can simplify our calculations by having the ZEM equal the orthogonal ZEM.
 
-We calculate \\(t_{go}\\) by projecting the overall velocity vector \\(\overrightarrow{V}\_{T/P}\\) between the torpedo and target onto the line of sight vector \\(\overrightarrow{R}\_{T/P}\\) to find the speed in the direction of the target. We then use a linear speed equation (time = distance/speed) to find the time remaining:
+We calculate $t_{go}$ by projecting the overall velocity vector $\overrightarrow{V}_{T/P}$ between the torpedo and target onto the line of sight vector $\overrightarrow{R}_{T/P}$ to find the speed in the direction of the target. We then use a linear speed equation (time = distance/speed) to find the time remaining:
 
 $$\begin{align*}t_{go} &= \frac{\text{distance to target}}{\text{speed in direction of target}}\\&=\frac{\left\lVert \overrightarrow{R}_{T/P}\right\rVert}{\left\lVert\mathrm{proj}_{\overrightarrow{R}_{T/P}}\left(-\overrightarrow{V}_{T/P}\right)\right\rVert}\end{align*}$$
 
@@ -257,7 +257,7 @@ We can then use the ZEM formula:
 
 $$\overrightarrow{\mathrm{ZEM}}=\overrightarrow{R}_{T/P}+t_{go}\overrightarrow{V}_{T/P}$$
 
-To prove that this ZEM is orthogonal to the line of sight vector \\(\overrightarrow{R}\_{T/P}\\) we just need to show that the dot product \\(\overrightarrow{R}\_{T/P}\cdot\overrightarrow{\mathrm{ZEM}}\\) is zero. Sure enough:
+To prove that this ZEM is orthogonal to the line of sight vector $\overrightarrow{R}_{T/P}$ we just need to show that the dot product $\overrightarrow{R}_{T/P}\cdot\overrightarrow{\mathrm{ZEM}}$ is zero. Sure enough:
 
 $$\begin{align*}\overrightarrow{\mathrm{ZEM}}\cdot \overrightarrow{R}_{T/P}&=\overrightarrow{R}_{T/P}\cdot \overrightarrow{R}_{T/P}+\frac{\lVert \overrightarrow{R}_{T/P}\rVert^2}{\left(-\overrightarrow{V}_{T/P}\right)\cdot \overrightarrow{R}_{T/P}}\overrightarrow{V}_{T/P}\cdot \overrightarrow{R}_{T/P}\\&=\lVert \overrightarrow{R}_{T/P}\rVert^2-\lVert \overrightarrow{R}_{T/P}\rVert^2=0\end{align*}$$
 
@@ -265,9 +265,9 @@ Now that we can easily compute the orthogonal ZEM, Ben Dickinson proposes the fo
 
 $$\overrightarrow{a}_P=\frac{N\cdot \overrightarrow{\mathrm{ZEM}}}{t_{go}^2}$$
 
-In other words, the torpedo should accelerate in the direction of the ZEM. \\(N\\) is the proportional gain (similar to 2-dimensional PN) and \\(\overrightarrow{a}_p\\) is the desired acceleration of the torpedo.
+In other words, the torpedo should accelerate in the direction of the ZEM. $N$ is the proportional gain (similar to 2-dimensional PN) and $\overrightarrow{a}_p$ is the desired acceleration of the torpedo.
 
-This assumes that we can instantaneously accelerate in any direction, which is not true for a torpedo. I want the torpedo to maintain the same speed, but *turn* in the appropriate direction instead. To do this, I can find the desired new velocity, which is the old velocity with the desired acceleration added, \\(\overrightarrow{V}_P+\overrightarrow{a}_P\\), and calculate the required turn \\(\tau\\) using the [cross product](https://en.wikipedia.org/wiki/Cross_product):
+This assumes that we can instantaneously accelerate in any direction, which is not true for a torpedo. I want the torpedo to maintain the same speed, but *turn* in the appropriate direction instead. To do this, I can find the desired new velocity, which is the old velocity with the desired acceleration added, $\overrightarrow{V}_P+\overrightarrow{a}_P$, and calculate the required turn $\tau$ using the [cross product](https://en.wikipedia.org/wiki/Cross_product):
 
 $$\tau = \overrightarrow{V}_P\times(\overrightarrow{V}_P+\overrightarrow{a}_P)$$
 
@@ -275,11 +275,11 @@ Using the properties of the cross product, we can simplify this to:
 
 $$\begin{align*}\tau &= \overrightarrow{V}_P\times \overrightarrow{V}_P+ \overrightarrow{V}_P\times \overrightarrow{a}_P\\&=\overrightarrow{V}_P\times \overrightarrow{a}_P\end{align*}$$
 
-This won't always get us the perfect vector \\(\overrightarrow{V}_P+\overrightarrow{a}_P\\)---the speed might be wrong---but it will turn the torpedo to a parallel vector. If this course is too fast or too slow, the new ZEM will allow the torpedo to make further corrections. In other words, the resulting turn will always be a step in the right direction.
+This won't always get us the perfect vector $\overrightarrow{V}_P+\overrightarrow{a}_P$---the speed might be wrong---but it will turn the torpedo to a parallel vector. If this course is too fast or too slow, the new ZEM will allow the torpedo to make further corrections. In other words, the resulting turn will always be a step in the right direction.
 
 This is the `HuntTarget` subroutine for 3D PN control with ZEM.
 
-{% highlight c# %}
+```csharp
 void HuntTarget()
 {
     Vector3 relativemotion = targetRb.velocity - rb.velocity.magnitude*transform.forward; //relative velocity between torpedo and target
@@ -298,7 +298,7 @@ void HuntTarget()
         targetRb = null;
     }
 }
-{% endhighlight %}
+```
 
 ## Testing The Results
 

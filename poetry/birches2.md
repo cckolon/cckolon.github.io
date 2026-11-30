@@ -2,7 +2,7 @@
 layout: poem
 title: Birches
 author: Robert Frost
-path: birches2
+poem: birches2
 keywords: Robert Frost, Birches, poetry, nature, American poetry, Stable Diffusion, AI illustration
 excerpt_separator: <!--more-->]
 lines:

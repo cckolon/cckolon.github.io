@@ -2,13 +2,12 @@
 layout: default
 title: Blog
 title_override: Blog
-image: /assets/media/main-page/golden_gate.webp
+image: /assets/media/main-page/golden_gate.jpg
 image_width: 800
 image_height: 469
 description: Carl Kolon's blog about software engineering, math, AI, and the Navy.
 keywords: blog, software engineering, mathematics, Navy, submarines, machine learning, data science, personal projects
-pagination:
-  enabled: true
+paginate: true
 ---
 {% for post in paginator.posts %}
   <div class="blog-preview">
@@ -22,13 +21,13 @@ pagination:
           {{ post.title }}
         </h1>
       </a>
-      <div class="post-date">{{ post.date | date_to_string }}</div>
+      <div class="post-date">{{ post.date | date("%d %b %Y") }}</div>
       <img
         src="{{ post.image }}"
         alt="{{ post.title }}"
         width="{{ post.image_width }}"
         height="{{ post.image_height }}"
-        {% if forloop.first %}
+        {% if loop.first %}
           fetchpriority="high"
         {% endif %}
       >
@@ -37,4 +36,4 @@ pagination:
   </div>
   <hr>
 {% endfor %}
-{% include blog_pagination.html %}
+{% include "blog_pagination.html" %}

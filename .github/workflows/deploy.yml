@@ -1,0 +1,46 @@
+name: Deploy
+
+# Builds the site with rustle and uploads it to Cloudflare Pages.
+# Pushes to main deploy to production; pull requests get a preview.
+#
+# Needs, in the repository settings:
+#   secret   CLOUDFLARE_API_TOKEN       (permission: Cloudflare Pages, Edit)
+#   secret   CLOUDFLARE_ACCOUNT_ID
+#   variable CLOUDFLARE_PAGES_PROJECT   (the Pages project name)
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Lets the deploy step record a GitHub deployment, which puts the preview
+  # link on pull requests.
+  deployments: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Installs rustle, restores the image cache and builds into _site.
+      # The tag is the rustle version; bump it to pick up a new release.
+      - name: Build
+        uses: cckolon/rustle-blog@v0.1.1
+
+      # Pull requests from forks have no access to the secrets; they are
+      # built (above) but not deployed.
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy _site --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=${{ github.head_ref || github.ref_name }}

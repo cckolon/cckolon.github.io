@@ -2,7 +2,7 @@
 layout: post
 title: Watchbill Planning with Integer Programming
 excerpt_separator: <!--more-->
-image: /assets/media/watchbill/worstdeal.webp
+image: /assets/media/watchbill/worstdeal.png
 image_width: 476
 image_height: 186
 description: Using linear programming to write my ship's watchbill and save myself time.
@@ -28,11 +28,11 @@ $$\begin{aligned}
 && \vdots
 \end{aligned}$$
 
-In this case, \\(\mathbf{x}\\) is a vector (a list of numbers), \\(f\\) and \\(g_i\\) are linear functions, and \\(b_i\\) are constants. In linear programming, \\(f\\) is called the *objective function*, and the statements \\(g_i(\mathbf{x}) \leq b_i\\) are called *constraints*.
+In this case, $\mathbf{x}$ is a vector (a list of numbers), $f$ and $g_i$ are linear functions, and $b_i$ are constants. In linear programming, $f$ is called the *objective function*, and the statements $g_i(\mathbf{x}) \leq b_i$ are called *constraints*.
 
 One of the original problems assigned to linear programming was [assigning 70 people to 70 jobs](https://pubsonline.informs.org/doi/pdf/10.1287/opre.50.1.42.17798) in a way which optimized the benefit to each person. There are far too many possible solutions to check each one, but using the [simplex algorithm](https://en.wikipedia.org/wiki/Simplex_algorithm), finding the solution is simple.
 
-In this example, and in many others, the elements of \\(\mathbf{x}\\) must be integers. Because of this, solving these problems is known as [integer programming](https://en.wikipedia.org/wiki/Integer_programming) or mixed-integer programming (if the problems involve integer and real-number variables). Integer linear programming is [NP-complete](https://en.wikipedia.org/wiki/NP-completeness).
+In this example, and in many others, the elements of $\mathbf{x}$ must be integers. Because of this, solving these problems is known as [integer programming](https://en.wikipedia.org/wiki/Integer_programming) or mixed-integer programming (if the problems involve integer and real-number variables). Integer linear programming is [NP-complete](https://en.wikipedia.org/wiki/NP-completeness).
 
 ## Watchbills as Integer Linear Programs
 
@@ -40,15 +40,15 @@ How does assigning a watchbill fit the criteria listed above? Let's look at an e
 
 Suppose we have to assign Alice, Bob, and Charlie on a watchbill covering 4 days. 
 
-![Blank Watchbill](/assets/media/watchbill/blank.webp){: width="354" height="249"}
+![Blank Watchbill](/assets/media/watchbill/blank.png)
 
-We can assign our vector \\(\mathbf{x} = \left(x_{a1},x_{a2},\ldots\right)\\), where each \\(x\\) is a zero (not assigned) or a one (assigned).
+We can assign our vector $\mathbf{x} = \left(x_{a1},x_{a2},\ldots\right)$, where each $x$ is a zero (not assigned) or a one (assigned).
 
-![Watchbill Variables](/assets/media/watchbill/variables.webp){: width="354" height="249"}
+![Watchbill Variables](/assets/media/watchbill/variables.png)
 
-Suppose that we assign each element of \\(\mathbf{x}\\) randomly. We might get something like this:
+Suppose that we assign each element of $\mathbf{x}$ randomly. We might get something like this:
 
-![Random Assignments](/assets/media/watchbill/random.webp){: width="354" height="249"}
+![Random Assignments](/assets/media/watchbill/random.png)
 
 This is not a good watchbill, for a few reasons. On day 1, both Alice and Bob are assigned, which is unnecessary. Bob is on duty every single day. Charlie is never assigned.
 
@@ -62,19 +62,19 @@ In Python, I created a class called `Watchbill` with a lot of internal variables
 
 Most of the magic of the `Watchbill` class happens inside the `build_model` function. We initialize the model first.
 
-{% highlight python %}
+```python
 self.model = cp_model.CpModel()
-{% endhighlight %}
+```
 
-Next, we create a dict of boolean variables called `shifts` inside the model. Each element of `shifts` represents one of the \\(x_{ij}\\) in \\(\mathbf{x}\\).
+Next, we create a dict of boolean variables called `shifts` inside the model. Each element of `shifts` represents one of the $x_{ij}$ in $\mathbf{x}$.
 
-{% highlight python %}
+```python
 self.shifts = {}
 for n, name in enumerate(self.all_watchstanders):
     for d in self.all_days:
         # the elements of shifts are boolean variables: 1 if the day is assigned to the watchstander, else 0
         self.shifts[(n, d)] = self.model.NewBoolVar('shift_n%sd%i' % (name, d))
-{% endhighlight %}
+```
 
 Now we need to constrain the model. This is where we make our output make sense.
 
@@ -98,17 +98,17 @@ $$\begin{aligned}
 
 In Python:
 
-{% highlight python %}
+```python
 self.min_days = self.num_days // self.num_watchstanders
 if self.num_days % self.num_watchstanders == 0:
     self.max_days = self.min_days
 else:
     self.max_days = self.min_days + 1
-{% endhighlight %}
+```
 
 To actually apply the constraint, we have to calculate the number of days each watchstander works, and constrain it to between `min_days` and `max_days`:
 
-{% highlight python %}
+```python
 for n, name in enumerate(self.all_watchstanders):
     num_days_worked = []
     for d in self.all_days:
@@ -116,19 +116,19 @@ for n, name in enumerate(self.all_watchstanders):
     # everyone's number of days is between min_days and max_days
     self.model.Add(self.min_days <= sum(num_days_worked))
     self.model.Add(sum(num_days_worked) <= self.max_days)
-{% endhighlight %}
+```
 
 We never want watchstanders to work two days in a row. In a larger watchbill, with more people, we might want watchstanders to get two, three, or more days off in between duty days. I called this number `days_off_between_duty`, and made it a variable assigned during initialization. I applied it to the model with the following loop:
 
-{% highlight python %}
+```python
 for n, name in enumerate(self.all_watchstanders):
     for d in range(self.num_days - self.days_off_between_duty):
         self.model.Add(sum(self.shifts[(n, i)] for i in range(d, d + self.days_off_between_duty + 1)) <= 1)
-{% endhighlight %}
+```
 
 I wrote a function called `solve_model` which would generate a `CpSolver` object with a solution satisfying the constraints. This would spit out a schedule which worked.
 
-![A basic schedule](/assets/media/watchbill/basicsolution.webp){: width="354" height="249"}
+![A basic schedule](/assets/media/watchbill/basicsolution.png)
 
 This satisfies the constraints which we have set above. Namely:
 - Only one watchstander is assigned per day.
@@ -141,7 +141,7 @@ This only deals with the basic issues of scheduling, though, and a human could e
 
 Suppose that Bob cannot work day 2, and Alice cannot work day 4 (maybe Alice has a doctor's appointment, and Bob is getting married). To keep track of issues like this, I created another matrix called `schedule_conflicts`. `schedule_conflicts[i][j]` is `True` if watchstander `i` cannot stand watch on day `j`, and `False` otherwise. In our case, `schedule_conflicts` would look like this.
 
-![Conflict Matrix](/assets/media/watchbill/conflictmatrix.webp){: width="354" height="249"}
+![Conflict Matrix](/assets/media/watchbill/conflictmatrix.png)
 
 For every schedule conflict, I added a constraint into the model to prevent the worker from working that day.
 
@@ -149,19 +149,19 @@ $$\forall n \in \texttt{all\_watchstanders}: \forall d \in \texttt{all\_days}:\\
 
 In Python:
 
-{% highlight python %}
+```python
 for n, name in enumerate(self.all_watchstanders):
     for d in self.all_days:
         # watchstanders can't stand watch on schedule conflicts
         if self.schedule_conflicts[n][d]:
             self.model.Add(self.shifts[(n, d)] == 0)
-{% endhighlight %}
+```
 
 I made a similar matrix, called `locked_in_days` for days on which I required that the watchstander stand duty. In practice, I didn't really use this.
 
 After applying this constraint, the program might return something like the following solution.
 
-![Solution With Conflicts](/assets/media/watchbill/solutionwconflicts.webp){: width="354" height="249"}
+![Solution With Conflicts](/assets/media/watchbill/solutionwconflicts.png)
 
 Looks pretty good. But what if day 4 is a day off?
 
@@ -169,7 +169,7 @@ Looks pretty good. But what if day 4 is a day off?
 
 If day 4 is a holiday, this watchbill is pretty unfair. Charlie gets screwed because he stands two full duty days, and he stands duty on a less favorable day (a holiday, which he would otherwise get off). In this case, the following watchbill would be fairer.
 
-![Fairer Solution](/assets/media/watchbill/fairersolution.webp){: width="354" height="249"}
+![Fairer Solution](/assets/media/watchbill/fairersolution.png)
 
 Why? What makes this fairer? How can we teach the computer to optimize the "fairness" of the watchbill? To answer these questions, I defined a value that I called the *badness* of each schedule. Badness is defined for each watchstander. It is the sum of the *badness weights* of each duty day that watchstander stands. I defined the following badness weights:
 
@@ -181,7 +181,7 @@ Why? What makes this fairer? How can we teach the computer to optimize the "fair
 These are somewhat arbitrary, but I'll tell you from personal experience, standing duty on a Saturday is the worst.
 
 <div class = "outer">
-<div class = "block"><img width="406" height="343" style = "padding: 50px 50px 50px 50px center-image" src="/assets/media/watchbill/badness1.webp" alt="First Schedule" /></div> <div class = "block"><img width="393" height="343" style = "padding: 50px 50px 50px 50px center-image" src="/assets/media/watchbill/badness2.webp" alt="Second Schedule" /></div>
+<div class = "block"><img width="406" height="343" style = "padding: 50px 50px 50px 50px center-image" src="/assets/media/watchbill/badness1.png" alt="First Schedule" /></div> <div class = "block"><img width="393" height="343" style = "padding: 50px 50px 50px 50px center-image" src="/assets/media/watchbill/badness2.png" alt="Second Schedule" /></div>
 </div>
 
 Now that we have defined how bad each watchstander's schedule is, we can calculate the unfairness of the watchbill in a couple different ways, but the simplest and most intuitive is by calculating the [variance](https://en.wikipedia.org/wiki/Variance) of each watchstander's badness score. 
@@ -193,25 +193,25 @@ $$\begin{aligned}
 
 This tells us, numerically, that the second watchbill is fairer than the first. In fact, it is the fairest watchbill possible subject to all other constraints.
 
-So, perfect, we'll just teach the integer program to minimize the variance. The problem with this is that the variance is a nonlinear function of \\(\mathbf{x}\\), so OR-Tools is not sufficient to solve it. In fact, [nonlinear programming](https://en.wikipedia.org/wiki/Nonlinear_programming) is a really hard problem with a lot of active research. Instead, I wanted a linear objective function which I could use OR-Tools to minimize.
+So, perfect, we'll just teach the integer program to minimize the variance. The problem with this is that the variance is a nonlinear function of $\mathbf{x}$, so OR-Tools is not sufficient to solve it. In fact, [nonlinear programming](https://en.wikipedia.org/wiki/Nonlinear_programming) is a really hard problem with a lot of active research. Instead, I wanted a linear objective function which I could use OR-Tools to minimize.
 
 One option would be to minimize the highest badness score. In other words, to minimize the worst possible deal which a watchstander is given. This falls into a classification of problem called ["minimax" problems](http://timroughgarden.org/w16/l/l10.pdf). We want to *min*imize the *max*imum badness. The key in this case is to use a [dummy variable (see section 3.3)](http://timroughgarden.org/w16/l/l7.pdf), which I called `worst_deal`. To minimize the maximum badness, we add the constraint that `worst_deal` must be greater than or equal to every watchstanders' individual badness. Then, we can just make `worst_deal` the objective function.
 
-{% highlight python %}
+```python
 worst_deal = self.model.NewIntVar(0, sum(self.day_costs), 'worst_deal')
 for n, name in enumerate(self.all_watchstanders):
     if not self.is_assigned(n):
         self.model.Add(worst_deal >= sum(self.day_costs[d] * self.shifts[(n, d)] for d in self.all_days))
 self.model.Minimize(worst_deal)
-{% endhighlight %}
+```
 
 The following diagram shows why Schedule 2 would minimize `worst_deal` in this case. The green dots represent each watchstander's badness score, on a number line.
 
-![Minimizing the worst deal](/assets/media/watchbill/worstdeal.webp){: width="476" height="186"}
+![Minimizing the worst deal](/assets/media/watchbill/worstdeal.png)
 
 In this simple case, this objective function is good enough. In other watchbills, though, it could cause problems. Compare the following two badness score spreads:
 
-![The problem with selecting according to worst_deal](/assets/media/watchbill/worstdealproblem.webp){: width="476" height="175"}
+![The problem with selecting according to worst_deal](/assets/media/watchbill/worstdealproblem.png)
 
 According to the `worst_deal` objective function, these schedules are equally fair. In fact, though, schedule 4 is far preferable. Look at the variances.
 
@@ -230,7 +230,7 @@ $$\begin{aligned}
 
 In Python:
 
-{% highlight python %}
+```python
 worst_deal = self.model.NewIntVar(0, sum(self.day_costs), 'worst_deal')
 best_deal = self.model.NewIntVar(0, sum(self.day_costs), 'best_deal')
 for n, name in enumerate(self.all_watchstanders):
@@ -242,11 +242,11 @@ for n, name in enumerate(self.all_watchstanders):
 # The objective function. We want to minimize the difference between worst_deal and best_deal.
 deal_spread = worst_deal-best_deal
 self.model.Minimize(deal_spread)
-{% endhighlight %}
+```
 
 Even this is not perfect, though. Consider the following two schedules.
 
-![The problem with deal_spread](/assets/media/watchbill/dealspreadproblem.webp){: width="476" height="195"}
+![The problem with deal_spread](/assets/media/watchbill/dealspreadproblem.png)
 
 Again, both of these schedules have the same value of `deal_spread`, but schedule 6 is clearly fairer than schedule 5. 
 
@@ -256,9 +256,9 @@ Sadly, I had to admit that `deal_spread` was not the best measure of the fairnes
 
 $$\text{MAD} = \frac1n\sum_{i=1}^{n}\left|b_i-\overline{b}\right|$$
 
-Where \\(b_i\\) are each watchstander's badness and \\(\overline{b}\\) is the mean badness. This is similar to variance, but it is more [resistant to outliers](https://en.wikipedia.org/wiki/Robust_measures_of_scale). Here's how to minimize the MAD in Python.
+Where $b_i$ are each watchstander's badness and $\overline{b}$ is the mean badness. This is similar to variance, but it is more [resistant to outliers](https://en.wikipedia.org/wiki/Robust_measures_of_scale). Here's how to minimize the MAD in Python.
 
-{% highlight python %}
+```python
 # calculate the mean deviation for each watchstander
 mean_deviations = []
 for n, name in enumerate(self.all_watchstanders):
@@ -268,11 +268,11 @@ for n, name in enumerate(self.all_watchstanders):
     # Minimize the sum of mean_deviations. This is equivalent to minimizing the MAD.
     mean_deviations.append(dev)
 self.model.Minimize(sum(mean_deviations))
-{% endhighlight %}
+```
 
 In this case, resistance to outliers is not necessarily a positive thing. We want the algorithm to push outliers closer to the middle! Thankfully, there is another trick we can use to combine both methods. We can build the model once and minimize `deal_spread`. Then, we can assign this minimum value of `deal_spread` *as a constraint*, ensuring that no solution lies outside of it. Finally, we can solve the model again, this time minimizing the MAD. This will give us a fair schedule, with deal_spread minimized as well.
 
-{% highlight python %}
+```python
 # if this is the initial run to determine the minimum spread, minimize that
 if minimize_spread:
     self.model.Minimize(worst_deal-best_deal)
@@ -282,11 +282,11 @@ if minimize_spread:
 else:
     self.model.Add(worst_deal-best_deal <= int(min_spread))
     self.model.Minimize(sum(mean_deviations))
-{% endhighlight %}
+```
 
 To actually solve the model, I used a different subroutine called `solve_model`. This includes error messages for if schedule constraints make solving the model impossible. Additionally, the `solve_model` subroutine calls itself recursively in order to assign a minimum and maximum value of days that is feasible.
 
-{% highlight python %}
+```python
 def solve_model(self, minimize_spread, min_spread=0):
 """
 Use cp_tools to solve the model.
@@ -310,11 +310,11 @@ else:  # we couldn't solve the model. What happened?
     else:
         self.show_solution()
         raise Exception('Unable to solve model. Check the schedule constraints.')
-{% endhighlight %}
+```
 
 The `build_model` and `solve_model` subroutines are both implemented in the overall watchbill-solving function, which I called `develop`.
 
-{% highlight python %}
+```python
 def develop(self):
     """Find an optimal watchbill of final assignments."""
     # build and solve a model minimizing deal_spread
@@ -330,17 +330,17 @@ def develop(self):
     for n, name in enumerate(self.all_watchstanders):
         self.assign(solver, n)
     self.show_solution()
-{% endhighlight %}
+```
 
 Finally, I wrote a subroutine called `show_solution`, which prints the solution in a pretty way. Here is the solution to Alice, Bob, and Charlie's watchbill from earlier.
 
-{% highlight none %}
+```
          2  3  4  5 
          W  R  F  S
 Alice    .  X  . ---  4
 Bob      X --- X  .   9
 Charlie  .  .  .  X   7
-{% endhighlight %}
+```
 
 ## In Summary...
 

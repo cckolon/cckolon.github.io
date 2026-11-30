@@ -10,7 +10,7 @@ keywords: coding agents, AI, software engineering, LLM, programming, skill devel
 
 A couple years ago, I was on the way back from a work trip to Germany. I had been upgraded to business class, and I sat next to a Belgian 747 pilot, probably in his fifties or sixties. We talked a fair bit about our careers. I had left the Navy and started professionally programming less than a year before. He had been a pilot since shortly after graduating university, and had flown the 747 for about twenty years. He had studied mechanical engineering at school, and he told me in great depth about the variable geometry jet turbines in modern aircraft, which could remain efficient across a wide altitude range.
 
-![Variable stator vanes in a modern jet engine](/assets/media/747/variable-stator-vanes.webp){: width="659" height="465"}
+![Variable stator vanes in a modern jet engine](/assets/media/747/variable-stator-vanes.webp)
 
 I expressed some jealousy about how well suited he was to his job. Clearly he was a geek for aircraft, and even though most airlines don’t fly the 747 anymore, it is an incredible machine. He agreed that it was a privilege to fly the plane, but said wistfully:
 
@@ -30,7 +30,7 @@ With the AI coding agents of the last few months, though, things are different. 
 
 I believe in coding primarily as a means to an end. Coding agents have allowed me to do much more than before, so for the most part I am happy with them! But I'll admit there is also something bothersome about turning features over to AI fully.
 
-![my productivity over the last couple years in github commits](/assets/media/747/more-productive.webp){: width="900" height="473"}
+![my productivity over the last couple years in github commits](/assets/media/747/more-productive.webp)
 
 I do not build skills or knowledge as quickly this way. If I build a feature with a coding agent and then have to do it again, I won’t be any faster the second time. It’s possible to imagine writing code with AI for twenty years and not being much more skillful at the end of it. There's no improvement.
 
