@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Reading
-image: /assets/media/carl_reading.webp
+image: /assets/media/carl_reading.jpg
 image_width: 1360
 image_height: 1389
 description: Carl Kolon's favorite articles about programming.

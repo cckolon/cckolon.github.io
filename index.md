@@ -1,7 +1,7 @@
 ---
 title: "Carl Kolon"
 layout: default
-image: /assets/media/main-page/golden_gate.webp
+image: /assets/media/main-page/golden_gate.jpg
 image_width: 800
 image_height: 469
 description: I'm Carl Kolon. I'm an engineer at Anthropic. I live in Palo Alto. Previously I worked at xAI and Vannevar Labs. Before becoming a programmer, I was a Submarine Officer in the US Navy. Before that, I was a Trident Scholar in Mathematics at the US Naval Academy. This is my personal website.
@@ -10,7 +10,7 @@ keywords: Carl Kolon, software engineer, xAI, submarines, Navy, mathematics, Nav
 
 I'm an engineer at [Anthropic](https://www.anthropic.com/). I live in Palo Alto. Previously I worked at [xAI](https://x.ai/) and [Vannevar Labs](https://vannevarlabs.com/). Before becoming a programmer, I was a Submarine Officer in the US Navy. Before that, I was a [Trident Scholar](https://www.usna.edu/TridentProgram/index.php) in Mathematics at the US Naval Academy. This is my personal website.
 
-![A picture of me in front of the Golden Gate bridge](/assets/media/main-page/golden_gate.webp){fetchpriority=high}
+![A picture of me in front of the Golden Gate bridge](/assets/media/main-page/golden_gate.jpg){fetchpriority=high}
 
 When I was in the Navy, I wished for these applications, so after I left I built them.
 

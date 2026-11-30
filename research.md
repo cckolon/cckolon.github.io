@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Research
-image: /assets/media/postersession.webp
+image: /assets/media/postersession.jpg
 image_width: 948
 image_height: 632
 description: My research in swarming and nonlinear dynamics.
@@ -36,7 +36,7 @@ SASMC 2018. I'm in the middle row on the right.
 
 ## Trident Scholarship
 
-![Trident Poster Session](/assets/media/postersession.webp)
+![Trident Poster Session](/assets/media/postersession.jpg)
 
 My poster at the Trident poster session.
 {.img-caption}
