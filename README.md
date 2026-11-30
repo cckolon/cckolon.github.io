@@ -7,7 +7,8 @@ This is my personal website, hosted with Cloudflare Pages and built with
 
 `.github/workflows/deploy.yml` builds the site and uploads it to Cloudflare
 Pages: pushes to `main` go to production, and pull requests get a preview.
-The rustle version it uses is pinned by `RUSTLE_VERSION` in that file.
+The rustle version it uses is the tag on the `cckolon/rustle-blog@vX.Y.Z` step
+in that file.
 
 ## Building
 
