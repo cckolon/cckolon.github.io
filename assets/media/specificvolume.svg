@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 525" role="img">
 <title>Specific Volume (cu. in. per oz.) vs. Capacity (cu. in.)</title>
-<style>text{font:12px 'Open Sans',verdana,arial,sans-serif;fill:#2a3f5f}.t{font-size:14px}.p circle{stroke:transparent;stroke-width:4}.p text{visibility:hidden;pointer-events:none}.p g g:hover circle{stroke:#2a3f5f;stroke-opacity:.4}.p g g:hover text{visibility:visible}.p tspan{font-weight:bold}.h{fill:#8a94a6}svg:has(.p g g:hover) .h{visibility:hidden}</style>
+<style>text{font:12px 'Open Sans',verdana,arial,sans-serif;fill:#2a3f5f}.t{font-size:14px}.p circle{stroke:transparent;stroke-width:4}.p text{visibility:hidden;pointer-events:none}.p g g:hover circle{stroke:#2a3f5f;stroke-opacity:.4}.p g g:hover text{visibility:visible}.p tspan{font-weight:bold}</style>
 <rect width="700" height="525" fill="#fff"/>
 <rect x="80" y="60" width="471" height="385" fill="#e5ecf6"/>
 <path d="M168.4,60v385M238.1,60v385M307.7,60v385M377.3,60v385M447,60v385M516.6,60v385M80,413.7h471M80,349h471M80,284.3h471M80,219.6h471M80,154.9h471M80,90.2h471" stroke="#fff"/>
 <path d="M98.8,60v385" stroke="#fff" stroke-width="2"/>
 <g text-anchor="middle"><text x="98.8" y="458">0</text><text x="168.4" y="458">1000</text><text x="238.1" y="458">2000</text><text x="307.7" y="458">3000</text><text x="377.3" y="458">4000</text><text x="447" y="458">5000</text><text x="516.6" y="458">6000</text><text class="t" x="315.5" y="486">Capacity (cu. in.)</text><text class="t" transform="translate(33.7,252.5)rotate(-90)">Specific Volume (cu. in. per oz.)</text></g>
 <g text-anchor="end"><text x="79" y="417.9">20</text><text x="79" y="353.2">40</text><text x="79" y="288.5">60</text><text x="79" y="223.8">80</text><text x="79" y="159.1">100</text><text x="79" y="94.4">120</text></g>
-<text class="h" x="80" y="48">Hover over a point to see which pack it is.</text>
 <g class="p"><g fill="#636efa"><circle cx="580.4" cy="92.7" r="3" stroke="none"/>
 <g><circle cx="107.3" cy="368.8" r="3"/><text x="80" y="48"><tspan>REI Co-op Trail 2 Print Waistpack</tspan> · 122 cu. in. · SV = 33.89</text></g>
 <g><circle cx="107.3" cy="386.6" r="3"/><text x="80" y="48"><tspan>REI Co-op Trail 2 Waistpack</tspan> · 122 cu. in. · SV = 28.37</text></g>
