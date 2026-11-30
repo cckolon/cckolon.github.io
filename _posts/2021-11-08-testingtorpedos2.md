@@ -3,8 +3,8 @@ layout: post
 title: Testing Torpedos Part 2
 excerpt_separator: <!--more-->
 image: /assets/media/multihits.png
-image_width: 670
-image_height: 618
+image_width: 1340
+image_height: 1256
 description: Testing different guidance algorithms against each other in Unity.
 keywords: torpedo guidance, proportional navigation, Unity, game development, submarines, simulation, C#
 ---

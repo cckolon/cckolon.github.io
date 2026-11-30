@@ -3,8 +3,8 @@ layout: post
 title: Moving Fake Objects with Fake Forces
 excerpt_separator: <!--more-->
 image: /assets/media/hillcontrol.png
-image_width: 600
-image_height: 318
+image_width: 1200
+image_height: 636
 description: Using PID control to move a submarine with physics in Unity.
 keywords: PID control, Unity, game development, submarines, physics simulation, control theory, C#
 ---

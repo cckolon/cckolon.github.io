@@ -3,8 +3,8 @@ layout: post
 title: Hausdorff's Backpacks
 excerpt_separator: <!--more-->
 image: /assets/media/packs.png
-image_width: 696
-image_height: 472
+image_width: 1400
+image_height: 1050
 description: Using web-scraping to compare backpacks by weight and volume.
 keywords: web scraping, Python, Selenium, pandas, data analysis, backpacking, Hausdorff dimension, fractal
 ---

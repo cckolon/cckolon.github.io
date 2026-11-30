@@ -3,8 +3,8 @@ layout: post
 title: Watchbill Planning with Integer Programming
 excerpt_separator: <!--more-->
 image: /assets/media/watchbill/worstdeal.png
-image_width: 476
-image_height: 186
+image_width: 960
+image_height: 400
 description: Using linear programming to write my ship's watchbill and save myself time.
 keywords: integer programming, linear programming, optimization, OR-Tools, Navy, scheduling, operations research
 ---
