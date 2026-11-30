@@ -163,6 +163,19 @@ footer .license-icons img {
   margin: 0 1px;
 }
 
+// Latin Modern Math, so formulas look the same for every visitor and
+// braces, integrals and brackets stretch even where no math font is
+// installed. Browsers only download it on pages that contain math.
+@font-face {
+  font-family: "Latin Modern Math";
+  src: url("/assets/fonts/latinmodern-math.woff2") format("woff2");
+  font-display: swap;
+}
+
+math {
+  font-family: "Latin Modern Math", math;
+}
+
 math[display="block"] {
   overflow-x: auto;
   overflow-y: hidden;
