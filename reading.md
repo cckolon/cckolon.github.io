@@ -46,7 +46,7 @@ There is a ton of really good stuff in here, especially about accessibility and 
 ## Frontend 
 
 ### ⭐ [HATEOAS](https://htmx.org/essays/hateoas/)
-In web applications, state is often encoded and stored separately from both the frontend markup and the backend (for example, with React's `useState`). Often, it makes more sense for state and the user's allowed actions to be directly stored in and derived from the html served to the user. This is tightly related to the original concept of a REST API (most modern "REST" APIs [do not actually follow the REST constraints](https://htmx.org/essays/how-did-rest-come-to-mean-the-opposite-of-rest/)). I have also written briefly about HATEOAS [on my own site](https://carlkolon.com/2026/01/27/jfmm-semantic-search/#hateoas).
+In web applications, state is often encoded and stored separately from both the frontend markup and the backend (for example, with React's `useState`). Often, it makes more sense for state and the user's allowed actions to be directly stored in and derived from the html served to the user. This is tightly related to the original concept of a REST API (most modern "REST" APIs [do not actually follow the REST constraints](https://htmx.org/essays/how-did-rest-come-to-mean-the-opposite-of-rest/)). I have also written briefly about HATEOAS [on my own site](/2026/01/27/jfmm-semantic-search/#hateoas).
 
 ### [Components and Hooks must be pure](https://react.dev/reference/rules/components-and-hooks-must-be-pure)
 The biggest problem I see when people move from writing backend code to writing React is that they try to write the frontend _imperatively_. That is, they try to tell the computer what to do, line by line. This typically involves the overuse of state and side effects, common in object-oriented programming. Instead, the frontend should be _declarative_. That is, you should tell the computer _what you want to get back_. To support this, (modern) React is designed around a functional programming style. Every component is a function, and state and side effects are avoided except for where they are truly necessary, in which case hooks are required. I recommend reading all the React docs, but if you just want to focus on one, this is the best.
@@ -78,7 +78,7 @@ PostGIS (and geospatial databases) require a little getting used to. It's good t
 This is a great article to _have read_ when your database starts slowing down. Knowing how to use `EXPLAIN` and `EXPLAIN ANALYZE` is on par with knowing how to use a debugger, in my opinion.
 
 ### [Paging Through Results](https://use-the-index-luke.com/sql/partial-results/fetch-next-page)
-Most people use `LIMIT` and `OFFSET` when building pagination systems. If you are paginating through a lot of data, these get slow (especially when loading high-number pages). This is a good overview of some other options to get around this problem. I also talk about this [on my site](https://carlkolon.com/2026/01/27/jfmm-semantic-search/#pagination).
+Most people use `LIMIT` and `OFFSET` when building pagination systems. If you are paginating through a lot of data, these get slow (especially when loading high-number pages). This is a good overview of some other options to get around this problem. I also talk about this [on my site](/2026/01/27/jfmm-semantic-search/#pagination).
 
 ## Asynchronous programming
 

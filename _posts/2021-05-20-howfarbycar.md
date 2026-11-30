@@ -19,7 +19,7 @@ Without fail, Jackie brings me new interesting problems every time she comes her
 
 She wants to take a list of zipcodes (in an excel doc or CSV file) and turn it into a list of zipcodes with added columns for distances to certain hospitals. With one or two zipcodes, it's easy. Just plug them into google maps. For example, here is the distance between a randomly selected zipcode (94613) and Benioff Children's Hospital in Oakland.
 
-![6.8 miles](https://carlkolon.com/assets/media/94613.webp)
+![6.8 miles](/assets/media/94613.webp)
 
 If you have a hundred (or a thousand) zipcodes, though, it might be more useful to do this with code. I thought it was an interesting problem so I decided to give it a try.
 
@@ -32,11 +32,11 @@ $d$ is the distance, $r_e$ is Earth's mean radius, $\phi_1$ and $\phi_2$ are the
 
 After a little reading, I had a pretty good idea of how my program would work. This was what I had in my mind's eye:
 
-![Bowditch's sick dream.](https://carlkolon.com/assets/media/zipmath.png)
+![Bowditch's sick dream.](/assets/media/zipmath.png)
 
 Then Jackie dropped the bomb: she didn't just want the great circle distances from these zip codes, she wanted the _driving_ distances. Bowditch didn't own a car, so he never thought about it, but this is a harder problem which requires a lot more specifics about the road structure of the US.
 
-![6.8 miles](https://carlkolon.com/assets/media/94613hard.png)
+![6.8 miles](/assets/media/94613hard.png)
 
 Fortunately, Google has been working on this problem for years, and they have a lot of tools available to amateur programmers. They have [several different APIs](https://developers.google.com/maps/documentation) for accomplishing different tasks with Google Maps. Python has [a good client](https://github.com/googlemaps/google-maps-services-python) for all these APIs which I decided to use, since Python is an easy, fun programming language to experiment with, and I didn't need the awesome performance of C. Installing this was as easy as:
 
@@ -91,6 +91,6 @@ I defined a function called distance_to_hospital, which found the distance from 
 
 As a sort of 'dessert', I used Mathematica to visualize the paths from each zip code. Mathematica has a few really fun features, like the ability to plot out a zip code's polygonal shape, and the travel directions from place to place. Since it's proprietary software, I prefer not to post a lot of work in it, but it can help make some pretty sweet visuals, like the following driving map.
 
-![Big driving tree.](https://carlkolon.com/assets/media/zipdirections.png)
+![Big driving tree.](/assets/media/zipdirections.png)
 
 No clinical data was used in this demonstration. Zip codes were selected based on population, not patient location.
