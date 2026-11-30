@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="628" viewBox="0 0 670 628" font-family="Georgia, 'Times New Roman', serif">
+<rect width="670" height="628" fill="#ffffff"/>
+<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f7f79"/><stop offset=".5" stop-color="#b5c2bd"/><stop offset="1" stop-color="#6f7f79"/></linearGradient></defs>
+<path d="M59,309 A266,266 0 1 1 325,575" fill="none" stroke="#ff0000" stroke-width="7" stroke-dasharray="26 22"/>
+<path d="M179,628 C135,530 92,430 87,318 M197,68 C310,45 410,160 492,256" fill="none" stroke="#008040" stroke-width="3" stroke-dasharray="13 10"/>
+<g transform="translate(197 38) rotate(36) scale(0.936)" fill="#000000"><path d="M0,0 C9,0 12,22 12,48 L12,196 C12,226 6,250 3,268 L-3,268 C-6,250 -12,226 -12,196 L-12,48 C-12,22 -9,0 0,0 z"/><rect x="-21" y="58" width="42" height="9"/><rect x="-23" y="244" width="46" height="10"/><path d="M-6,266 h12 l-2,14 h-8 z"/></g>
+<g transform="translate(534 515) rotate(200) scale(0.950)" fill="#000000"><path d="M0,0 C9,0 12,22 12,48 L12,196 C12,226 6,250 3,268 L-3,268 C-6,250 -12,226 -12,196 L-12,48 C-12,22 -9,0 0,0 z"/><rect x="-21" y="58" width="42" height="9"/><rect x="-23" y="244" width="46" height="10"/><path d="M-6,266 h12 l-2,14 h-8 z"/></g>
+<polygon points="94.0,139.7 110.5,167.6 142.6,163.4 121.1,187.7 135.1,217.0 105.4,204.0 81.8,226.3 84.9,194.1 56.4,178.6 88.1,171.6" fill="#ffff00" stroke="#000000" stroke-width="1"/>
+<polygon points="593.9,320.6 597.0,352.8 627.9,362.6 598.2,375.5 598.5,407.9 577.0,383.7 546.3,393.9 562.7,366.0 543.4,339.9 575.1,347.0" fill="#ffff00" stroke="#000000" stroke-width="1"/>
+<g stroke-linecap="round"><path d="M104,187 L83,314" stroke="#6f7f79" stroke-width="13"/><path d="M104,187 L83,314" stroke="#b5c2bd" stroke-width="5"/>
+<path d="M494,260 L573,360" stroke="#6f7f79" stroke-width="13"/><path d="M494,260 L573,360" stroke="#b5c2bd" stroke-width="5"/></g>
+<g font-size="26"><text x="170" y="125">2. Torpedo</text><text x="170" y="161">waits 10 sec</text><text x="127" y="231">1. Collision</text>
+<text x="444" y="366">3. Second</text><text x="444" y="400">collision</text></g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="522" height="291" viewBox="0 0 522 291" font-family="Georgia, 'Times New Roman', serif">
+<rect width="522" height="291" fill="#ffffff"/>
+<defs><marker id="br" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="20" markerHeight="20" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#b87850"/></marker><marker id="rd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="20" markerHeight="20" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#e03030"/></marker><marker id="dr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="20" markerHeight="20" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#c02020"/></marker></defs>
+<path d="M48,291 L522,123 V291 z" fill="#000000"/>
+<path d="M230,22 V76 L249,76 z" fill="#c8c8c8"/><path d="M230,76 H249" stroke="#000000" stroke-width="2.5"/>
+<path d="M291,188 l14,-5 l5,14" fill="none" stroke="#000000" stroke-width="2.5"/>
+<path d="M296,202 L232,24" stroke="#b87850" stroke-width="4" marker-end="url(#br)"/>
+<path d="M230,22 V222" stroke="#e03030" stroke-width="4" marker-end="url(#rd)"/>
+<path d="M296,202 L236,225" stroke="#c02020" stroke-width="4" marker-end="url(#dr)"/>
+<rect x="237" y="235" width="94" height="32" fill="#ffffff"/>
+<text x="242" y="257" font-size="22" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="15.4" dy="4.8">net gravity</tspan></text><text x="248" y="62" font-size="22" text-anchor="start"><tspan font-style="italic">θ</tspan><tspan font-size="15.4" dy="4.8">ground</tspan></text><text x="157" y="111" font-size="22" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="15.4" dy="4.8">gravity</tspan></text><text x="266" y="106" font-size="22" text-anchor="start"><tspan font-style="italic">F</tspan><tspan font-size="15.4" dy="4.8">reaction</tspan></text>
+</svg>

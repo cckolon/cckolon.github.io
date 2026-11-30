@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="212" viewBox="0 0 480 212" font-family="Georgia, 'Times New Roman', serif">
+<defs><marker id="arrow-black" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,1.5 L10,5 L0,8.5 L2.5,5 z" fill="#000000"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,1.5 L10,5 L0,8.5 L2.5,5 z" fill="#e00000"/></marker><marker id="arrow-brown" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,1.5 L10,5 L0,8.5 L2.5,5 z" fill="#7a3b00"/></marker></defs>
+<rect width="480" height="212" fill="#ffffff"/>
+<path d="M4 50H474" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow-black)"/>
+<text x="232" y="37" font-size="21" text-anchor="middle">Schedule 5</text>
+<circle cx="30" cy="50" r="11.5" fill="#008c00"/><text x="30" y="26" font-size="21" text-anchor="middle" fill="#008c00">3</text>
+<circle cx="89" cy="50" r="11.5" fill="#008c00"/><text x="89" y="26" font-size="21" text-anchor="middle" fill="#008c00">4</text>
+<circle cx="384" cy="50" r="11.5" fill="#008c00"/><text x="384" y="26" font-size="21" text-anchor="middle" fill="#008c00">9</text>
+<circle cx="443" cy="50" r="11.5" fill="#008c00"/><text x="443" y="26" font-size="21" text-anchor="middle" fill="#008c00">10</text>
+<path d="M4 167H474" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow-black)"/>
+<text x="232" y="202" font-size="21" text-anchor="middle">Schedule 6</text>
+<circle cx="30" cy="167" r="11.5" fill="#008c00"/><text x="30" y="143" font-size="21" text-anchor="middle" fill="#008c00">3</text>
+<circle cx="207" cy="167" r="11.5" fill="#008c00"/><text x="207" y="143" font-size="21" text-anchor="middle" fill="#008c00">6</text>
+<circle cx="266" cy="167" r="11.5" fill="#008c00"/><text x="266" y="143" font-size="21" text-anchor="middle" fill="#008c00">7</text>
+<circle cx="443" cy="167" r="11.5" fill="#008c00"/><text x="443" y="143" font-size="21" text-anchor="middle" fill="#008c00">10</text>
+<path d="M16 8V186" stroke="#0000e0" stroke-width="2" stroke-dasharray="9 7" fill="none"/><path d="M455 8V186" stroke="#e00000" stroke-width="2" stroke-dasharray="9 7" fill="none"/>
+<path d="M20 75H452" stroke="#7a3b00" stroke-width="1.5" stroke-dasharray="7 5" marker-start="url(#arrow-brown)" marker-end="url(#arrow-brown)"/>
+<g font-size="21" text-anchor="middle"><text x="80" y="104" fill="#0000e0">best_deal</text><text x="237" y="104" fill="#7a3b00">deal_spread</text><text x="387" y="104" fill="#e00000">worst_deal</text></g>
+</svg>

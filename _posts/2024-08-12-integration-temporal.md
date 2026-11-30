@@ -49,7 +49,7 @@ Examples of binary-unary trees[^sedgewick2013].
 
 To translate functions to binary-unary trees, split the functions by their operators. Here's an example:
 
-![Decomposing a binary-unary tree](/assets/media/integration/binary_unary_decomp.png)
+![Decomposing a binary-unary tree](/assets/media/integration/binary_unary_decomp.svg)
 
 You can see from this example that there are three types of nodes:
 
@@ -59,7 +59,7 @@ You can see from this example that there are three types of nodes:
 
 Together, binary and unary nodes are also known as _Internal Nodes_. In other words, an internal node is a node that's _not_ a leaf.
 
-![Labeling binary nodes, unary nodes, and leaves](/assets/media/integration/binary_unary_label.png)
+![Labeling binary nodes, unary nodes, and leaves](/assets/media/integration/binary_unary_label.svg)
 
 This is [how a parser works](https://itnext.io/writing-a-mathematical-expression-parser-35b0b78f869e) in a CAS or graphing calculator.
 
@@ -75,30 +75,30 @@ The algorithm works by generating unassigned or "empty" nodes, and then "filling
 
 Start with an empty node.
 
-![One Node](/assets/media/integration/tree1.png)
+![One Node](/assets/media/integration/tree1.svg)
 
 Since there's only one node, it can't be a leaf, so it will either be binary or unary. Suppose it's binary.
 
-![A binary node and two empty children](/assets/media/integration/tree2.png)
+![A binary node and two empty children](/assets/media/integration/tree2.svg)
 
 Now that there are two empty nodes, decide the location of the next internal node. In this case, either the left node is an internal node, or it's a leaf and the right node is internal. Note that to generate all possible trees with equal probability, this shouldn't be a 50/50 choice! There exist more possible trees where the left node is internal than trees where it's a leaf! I'll get back to how calculating the sampling probability shortly.
 
-![Compare the two tree groups](/assets/media/integration/tree_comparison.png)
+![Compare the two tree groups](/assets/media/integration/tree_comparison.svg)
 
 All possible binary-unary trees with three internal nodes.
 {.img-caption}
 
 Suppose the left node is internal, and further suppose that it's binary. Now there are three empty nodes.
 
-![A binary node with two children. The left is binary and the right is empty](/assets/media/integration/tree3.png)
+![A binary node with two children. The left is binary and the right is empty](/assets/media/integration/tree3.svg)
 
 One more internal node remains to assign. Suppose it's unary and in position 3, making the other positions leaves.
 
-![A binary node with two children. The left is binary. Its right child is unary. The rest of the nodes are leaves](/assets/media/integration/tree4.png)
+![A binary node with two children. The left is binary. Its right child is unary. The rest of the nodes are leaves](/assets/media/integration/tree4.svg)
 
 Now populate the tree with operators, variables, and numbers.
 
-![The same tree with operators, variables, and constants assigned](/assets/media/integration/tree5.png)
+![The same tree with operators, variables, and constants assigned](/assets/media/integration/tree5.svg)
 
 This tree represents $2\times(x+\sin x)$.
 
@@ -222,7 +222,7 @@ def integrate_functions_parallel(functions: list[str]) -> list[str]:
 
 This solves the parallelism issue, but I still wanted timeouts. If a function takes a long time to integrate, it can clog up the whole process! Without timeouts, I worried that each process would waste most of its time on slow integrals which would never compute.
 
-![In this example, slow integrals dominate over fast ones, even though there are many more fast ones.](/assets/media/integration/fast_and_slow_processes.png)
+![In this example, slow integrals dominate over fast ones, even though there are many more fast ones.](/assets/media/integration/fast_and_slow_processes.svg)
 
 In this example, slow integrals dominate over fast ones, even though there are many more fast ones.
 {.img-caption}

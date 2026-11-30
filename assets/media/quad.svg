@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="377" viewBox="0 0 612 377" font-family="'Courier New', Courier, monospace">
+<rect width="612" height="377" fill="#ffffff"/>
+<path d="M50,348 V50 L348,348 z" fill="#00ffff"/><path d="M50,50 H348 V348 z" fill="#ff00ff"/>
+<path d="M50,50 H348 V348 H50 z M50,50 L348,348" fill="none" stroke="#000000" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="50" cy="348" r="7.5" fill="#ff0000"/><circle cx="348" cy="348" r="7.5" fill="#ffff00"/><circle cx="348" cy="50" r="7.5" fill="#0000ff"/><circle cx="50" cy="50" r="7.5" fill="#00ff00"/>
+<g font-size="16" text-anchor="middle"><text x="33" y="55" fill="#00c000">3</text><text x="365" y="55" fill="#0000ff">2</text><text x="32" y="354" fill="#ff0000">0</text><text x="364" y="354" fill="#a0a000">1</text></g>
+<g font-size="23" font-weight="bold" xml:space="preserve"><text x="378" y="62">Vertices = {</text>
+<text x="378" y="91"><tspan fill="#ff0000">(0,0)</tspan>,</text><text x="378" y="120"><tspan fill="#a0a000">(0,1)</tspan>,</text>
+<text x="378" y="149"><tspan fill="#0000ff">(1,1)</tspan>,</text><text x="378" y="178"><tspan fill="#00c000">(1,0)</tspan>}</text>
+<text x="378" y="236">Triangles = {</text>
+<text x="378" y="265" fill="#00c8c8">{<tspan fill="#ff0000">0</tspan>,<tspan fill="#00c000">3</tspan>,<tspan fill="#a0a000">1</tspan>}</text><text x="378" y="294"><tspan fill="#ff00ff">{<tspan fill="#a0a000">1</tspan>,<tspan fill="#00c000">3</tspan>,<tspan fill="#0000ff">2</tspan>}</tspan>}</text></g>
+</svg>

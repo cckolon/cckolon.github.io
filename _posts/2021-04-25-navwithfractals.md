@@ -63,7 +63,7 @@ The key ingredient of the navigation manager is a so-called "NavMesh": a two-dim
 
 A mesh, in 3D modeling, is a surface. It can be fully described by a list of vertices and a list of triangles between the vertices. Here's a very simple example called a "quad".
 
-![Image 9: Quad](/assets/media/quad.png)
+![Image 9: Quad](/assets/media/quad.svg)
 
 The list of vertices give you the four points in the quad. In this case, their positions are two-dimensional, but they could easily be three-dimensional. In the image, each vertex is labeled with its _index_: that is, with the numbers 0, 1, 2, and 3. The list of triangles gives you three indices per triangle. In other words, the first element in the triangles list could be written:
 
@@ -160,7 +160,7 @@ void SubdivideTriangle(int index) //index is the index of the first point in new
 
 Graphically, SubdivideTriangle does this:
 
-![Image 13: Subdividing a triangle.](/assets/media/subdividetriangle.png)
+![Image 13: Subdividing a triangle.](/assets/media/subdividetriangle.svg)
 
 With a loop, I performed this subdivision a number of successive times. Then, I performed the same operation as earlier: drop all triangles with any vertex below ground. The resolution of the mesh improved with each new iteration of the loop:
 

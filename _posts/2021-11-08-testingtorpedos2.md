@@ -38,7 +38,7 @@ void CorkscrewLoop()
 }
 ```
 
-![Corkscrew](/assets/media/corkscrew.png)
+![Corkscrew](/assets/media/corkscrew.svg)
 
 `depthexcursion` made the rabbit change depth between two arbitrarily selected depths (in this case, 200 and 700 feet). Whenever the submarine reached the required depth, its ordered depth would reset to 100 feet below (above) the opposite depth.
 
@@ -56,7 +56,7 @@ void DepthExcursionLoop()
 }
 ```
 
-![Depth Excursion](/assets/media/depthexcursion.png)
+![Depth Excursion](/assets/media/depthexcursion.svg)
 
 Finally, `zigzag` would drive the rabbit left and right, oscillating around a line pointing North.
 
@@ -89,7 +89,7 @@ void ZigzagLoop()
 }
 ```
 
-![Zigzag](/assets/media/zigzag.png)
+![Zigzag](/assets/media/zigzag.svg)
 
 I allowed the user to specify the rabbit's evasion tactic with the following snippet of code, embedded in the `FixedUpdate` loop.
 
@@ -132,7 +132,7 @@ IEnumerator TestTorp()
 
 I also modified the torpedo code for testing. Rather than exploding on contact, the torpedo would hit the submarine, stop for 10 seconds, and then resume chasing it. This allowed a torpedo to hit the target multiple times during a test period, which provided a numerical measure of how good the torpedo was (rather than the binary hit/no hit measure).
 
-![Multiple hits during testing](/assets/media/multihits.png)
+![Multiple hits during testing](/assets/media/multihits.svg)
 
 The torpedo would also print a report, similar to the following, before it was destroyed at the end of a test.
 
@@ -149,7 +149,7 @@ I had a few predictions about the test, before I ran it.
 
 For each guidance method, I expected that there would be a "threshold" turn rate at which the torpedo would start achieving collisions. In other words, for each guidance method, there would exist a *critical turn rate*. Below this rate there would be zero (or close to zero) collisions per test, while above it I expected the number of collisions per test to quickly reach a maximum (where the torpedo hit the target at each pass). Graphing the results, I expected them to look like this.
 
-![Expected number of hits as a function of turn rate](/assets/media/theoreticalhitsgraph.png)
+![Expected number of hits as a function of turn rate](/assets/media/theoreticalhitsgraph.svg)
 
 Like I said earlier, I thought that 3D PN would win. In other words, it would demonstrate a consistently non-zero number of hits per test at a lower turn rate than all the other algorithms. Its critical turn rate would be less, and its total number of hits for the same turn rate would be more.
 

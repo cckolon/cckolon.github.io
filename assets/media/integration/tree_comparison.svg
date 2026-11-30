@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="465" viewBox="0 0 1970 930" font-family="Helvetica, Arial, sans-serif">
+<rect width="1970" height="930" fill="#ffffff"/>
+<g font-size="32" text-anchor="middle"><text x="533" y="58">Left node is internal</text><text x="1505" y="58">Left node is a leaf</text></g>
+<path d="M1057,105 V908" stroke="#3a4050" stroke-width="4" stroke-dasharray="45 22"/>
+<g stroke="#000000" stroke-width="4.5">
+<path d="M83,313 L34,382 M83,313 L132,382 M83,244 L83,313 M132,175 L83,244 M132,175 L181,244"/>
+<circle cx="132" cy="175" r="17" fill="#000000"/>
+<circle cx="83" cy="244" r="17" fill="#000000"/>
+<circle cx="83" cy="313" r="17" fill="#ffffff"/>
+<circle cx="34" cy="382" r="17" fill="#ffffff"/>
+<circle cx="132" cy="382" r="17" fill="#ffffff"/>
+<circle cx="181" cy="244" r="17" fill="#000000"/>
+<path d="M295,313 L295,382 M344,244 L295,313 M344,244 L393,313 M393,175 L344,244 M393,175 L442,244"/>
+<circle cx="393" cy="175" r="17" fill="#000000"/>
+<circle cx="344" cy="244" r="17" fill="#000000"/>
+<circle cx="295" cy="313" r="17" fill="#ffffff"/>
+<circle cx="295" cy="382" r="17" fill="#ffffff"/>
+<circle cx="393" cy="313" r="17" fill="#ffffff"/>
+<circle cx="442" cy="244" r="17" fill="#000000"/>
+<path d="M550,313 L550,382 M550,244 L550,313 M599,175 L550,244 M599,175 L648,244"/>
+<circle cx="599" cy="175" r="17" fill="#000000"/>
+<circle cx="550" cy="244" r="17" fill="#000000"/>
+<circle cx="550" cy="313" r="17" fill="#ffffff"/>
+<circle cx="550" cy="382" r="17" fill="#ffffff"/>
+<circle cx="648" cy="244" r="17" fill="#000000"/>
+<path d="M754,244 L705,313 M803,313 L803,382 M754,244 L803,313 M803,175 L754,244 M803,175 L852,244"/>
+<circle cx="803" cy="175" r="17" fill="#000000"/>
+<circle cx="754" cy="244" r="17" fill="#000000"/>
+<circle cx="705" cy="313" r="17" fill="#ffffff"/>
+<circle cx="803" cy="313" r="17" fill="#ffffff"/>
+<circle cx="803" cy="382" r="17" fill="#ffffff"/>
+<circle cx="852" cy="244" r="17" fill="#000000"/>
+<path d="M66,519 L66,588 M115,450 L66,519 M164,519 L164,588 M115,450 L164,519"/>
+<circle cx="115" cy="450" r="17" fill="#000000"/>
+<circle cx="66" cy="519" r="17" fill="#000000"/>
+<circle cx="66" cy="588" r="17" fill="#ffffff"/>
+<circle cx="164" cy="519" r="17" fill="#000000"/>
+<circle cx="164" cy="588" r="17" fill="#ffffff"/>
+<path d="M344,519 L295,588 M344,519 L393,588 M393,450 L344,519 M442,519 L442,588 M393,450 L442,519"/>
+<circle cx="393" cy="450" r="17" fill="#000000"/>
+<circle cx="344" cy="519" r="17" fill="#000000"/>
+<circle cx="295" cy="588" r="17" fill="#ffffff"/>
+<circle cx="393" cy="588" r="17" fill="#ffffff"/>
+<circle cx="442" cy="519" r="17" fill="#000000"/>
+<circle cx="442" cy="588" r="17" fill="#ffffff"/>
+<path d="M582,519 L533,588 M582,519 L610,588 M631,450 L582,519 M680,519 L653,588 M680,519 L729,588 M631,450 L680,519"/>
+<circle cx="631" cy="450" r="17" fill="#000000"/>
+<circle cx="582" cy="519" r="17" fill="#000000"/>
+<circle cx="533" cy="588" r="17" fill="#ffffff"/>
+<circle cx="610" cy="588" r="17" fill="#ffffff"/>
+<circle cx="680" cy="519" r="17" fill="#000000"/>
+<circle cx="653" cy="588" r="17" fill="#ffffff"/>
+<circle cx="729" cy="588" r="17" fill="#ffffff"/>
+<path d="M817,519 L817,588 M866,450 L817,519 M915,519 L866,588 M915,519 L964,588 M866,450 L915,519"/>
+<circle cx="866" cy="450" r="17" fill="#000000"/>
+<circle cx="817" cy="519" r="17" fill="#000000"/>
+<circle cx="817" cy="588" r="17" fill="#ffffff"/>
+<circle cx="915" cy="519" r="17" fill="#000000"/>
+<circle cx="866" cy="588" r="17" fill="#ffffff"/>
+<circle cx="964" cy="588" r="17" fill="#ffffff"/>
+<path d="M299,795 L250,864 M299,795 L348,864 M348,726 L299,795 M348,726 L397,795 M397,657 L348,726 M397,657 L446,726"/>
+<circle cx="397" cy="657" r="17" fill="#000000"/>
+<circle cx="348" cy="726" r="17" fill="#000000"/>
+<circle cx="299" cy="795" r="17" fill="#ffffff"/>
+<circle cx="250" cy="864" r="17" fill="#ffffff"/>
+<circle cx="348" cy="864" r="17" fill="#ffffff"/>
+<circle cx="397" cy="795" r="17" fill="#ffffff"/>
+<circle cx="446" cy="726" r="17" fill="#000000"/>
+<path d="M614,726 L565,795 M663,795 L614,864 M663,795 L712,864 M614,726 L663,795 M663,657 L614,726 M663,657 L712,726"/>
+<circle cx="663" cy="657" r="17" fill="#000000"/>
+<circle cx="614" cy="726" r="17" fill="#000000"/>
+<circle cx="565" cy="795" r="17" fill="#ffffff"/>
+<circle cx="663" cy="795" r="17" fill="#ffffff"/>
+<circle cx="614" cy="864" r="17" fill="#ffffff"/>
+<circle cx="712" cy="864" r="17" fill="#ffffff"/>
+<circle cx="712" cy="726" r="17" fill="#000000"/>
+<path d="M1310,175 L1261,244 M1359,313 L1310,382 M1359,313 L1408,382 M1359,244 L1359,313 M1310,175 L1359,244"/>
+<circle cx="1310" cy="175" r="17" fill="#000000"/>
+<circle cx="1261" cy="244" r="17" fill="#000000"/>
+<circle cx="1359" cy="244" r="17" fill="#000000"/>
+<circle cx="1359" cy="313" r="17" fill="#ffffff"/>
+<circle cx="1310" cy="382" r="17" fill="#ffffff"/>
+<circle cx="1408" cy="382" r="17" fill="#ffffff"/>
+<path d="M1571,175 L1522,244 M1620,244 L1571,313 M1669,313 L1669,382 M1620,244 L1669,313 M1571,175 L1620,244"/>
+<circle cx="1571" cy="175" r="17" fill="#000000"/>
+<circle cx="1522" cy="244" r="17" fill="#000000"/>
+<circle cx="1620" cy="244" r="17" fill="#000000"/>
+<circle cx="1571" cy="313" r="17" fill="#ffffff"/>
+<circle cx="1669" cy="313" r="17" fill="#ffffff"/>
+<circle cx="1669" cy="382" r="17" fill="#ffffff"/>
+<path d="M1777,175 L1728,244 M1826,313 L1826,382 M1826,244 L1826,313 M1777,175 L1826,244"/>
+<circle cx="1777" cy="175" r="17" fill="#000000"/>
+<circle cx="1728" cy="244" r="17" fill="#000000"/>
+<circle cx="1826" cy="244" r="17" fill="#000000"/>
+<circle cx="1826" cy="313" r="17" fill="#ffffff"/>
+<circle cx="1826" cy="382" r="17" fill="#ffffff"/>
+<path d="M1304,485 L1255,554 M1353,554 L1304,623 M1402,623 L1353,692 M1402,623 L1451,692 M1353,554 L1402,623 M1304,485 L1353,554"/>
+<circle cx="1304" cy="485" r="17" fill="#000000"/>
+<circle cx="1255" cy="554" r="17" fill="#000000"/>
+<circle cx="1353" cy="554" r="17" fill="#000000"/>
+<circle cx="1304" cy="623" r="17" fill="#ffffff"/>
+<circle cx="1402" cy="623" r="17" fill="#ffffff"/>
+<circle cx="1353" cy="692" r="17" fill="#ffffff"/>
+<circle cx="1451" cy="692" r="17" fill="#ffffff"/>
+<path d="M1571,485 L1522,554 M1571,623 L1522,692 M1571,623 L1620,692 M1620,554 L1571,623 M1620,554 L1669,623 M1571,485 L1620,554"/>
+<circle cx="1571" cy="485" r="17" fill="#000000"/>
+<circle cx="1522" cy="554" r="17" fill="#000000"/>
+<circle cx="1620" cy="554" r="17" fill="#000000"/>
+<circle cx="1571" cy="623" r="17" fill="#ffffff"/>
+<circle cx="1522" cy="692" r="17" fill="#ffffff"/>
+<circle cx="1620" cy="692" r="17" fill="#ffffff"/>
+<circle cx="1669" cy="623" r="17" fill="#ffffff"/>
+<path d="M1837,485 L1788,554 M1837,623 L1837,692 M1886,554 L1837,623 M1886,554 L1935,623 M1837,485 L1886,554"/>
+<circle cx="1837" cy="485" r="17" fill="#000000"/>
+<circle cx="1788" cy="554" r="17" fill="#000000"/>
+<circle cx="1886" cy="554" r="17" fill="#000000"/>
+<circle cx="1837" cy="623" r="17" fill="#ffffff"/>
+<circle cx="1837" cy="692" r="17" fill="#ffffff"/>
+<circle cx="1935" cy="623" r="17" fill="#ffffff"/>
+</g>
+</svg>
