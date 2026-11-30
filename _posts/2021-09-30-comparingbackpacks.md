@@ -267,7 +267,3 @@ $$\text{BRF} = \frac{ac^n}w$$
 <div class="chart"><object type="image/svg+xml" data="/assets/media/brf.svg" aria-label="Scatter plot of Backpack Rating Factor against capacity"></object></div>
 
 This graph shows us that the [Flash 18](https://www.rei.com/product/185563/rei-co-op-flash-18-print-pack) is the ultimate champion. After staring at backpacks for so long, though, I decided to stick with my [Kelty](https://www.kelty.com/redwing-50/) for now.
-
-```python
-
-```
