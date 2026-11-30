@@ -1,0 +1,64 @@
+name: Deploy
+
+# Builds the site with rustle and uploads it to Cloudflare Pages.
+# Pushes to main deploy to production; pull requests get a preview.
+#
+# Needs, in the repository settings:
+#   secret   CLOUDFLARE_API_TOKEN       (permission: Cloudflare Pages, Edit)
+#   secret   CLOUDFLARE_ACCOUNT_ID
+#   variable CLOUDFLARE_PAGES_PROJECT   (the Pages project name)
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The rustle release to build with. Bump this to pick up a new version.
+  RUSTLE_VERSION: v0.1.0
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install rustle
+        run: |
+          base="https://github.com/cckolon/rustle-blog/releases/download/$RUSTLE_VERSION"
+          archive="rustle-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL -O "$base/$archive" -O "$base/$archive.sha256"
+          sha256sum -c "$archive.sha256"
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf "$archive" -C "$HOME/.local/bin"
+          rm "$archive" "$archive.sha256"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      # Encoded images are cached by content, so only new or changed
+      # images are encoded on each run.
+      - name: Restore the image cache
+        uses: actions/cache@v4
+        with:
+          path: .rustle-cache
+          key: rustle-cache-${{ github.run_id }}
+          restore-keys: rustle-cache-
+
+      - name: Build
+        run: rustle build
+
+      # Pull requests from forks have no access to the secrets; they are
+      # built (above) but not deployed.
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=${{ github.head_ref || github.ref_name }}

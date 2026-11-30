@@ -3,6 +3,12 @@
 This is my personal website, hosted with Cloudflare Pages and built with
 [rustle](https://github.com/cckolon/rustle-blog).
 
+## Deploying
+
+`.github/workflows/deploy.yml` builds the site and uploads it to Cloudflare
+Pages: pushes to `main` go to production, and pull requests get a preview.
+The rustle version it uses is pinned by `RUSTLE_VERSION` in that file.
+
 ## Building
 
 Install rustle:
