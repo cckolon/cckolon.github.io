@@ -163,9 +163,11 @@ fig = px.scatter(backpacks,x="Capacity (cu. in.)",y="Weight (oz.)",color="Type",
 fig.write_html("backpackplot.html")
 ```
 
-The HTML file which plotly generated is huge and disgusting. Instead of copying and pasting it directly, I [embedded it in this webpage](https://plotly.com/python/embedding-plotly-graphs-in-HTML/). Here's what it looks like.
+The HTML file which plotly generated is huge and disgusting. Instead of copying and pasting it directly, I [embedded it in this webpage](https://plotly.com/python/embedding-plotly-graphs-in-HTML/). Here's what it looks like.[^svg]
 
-<iframe id="igraph" src="/assets/media/backpackplot.html" width="90vw" height="570"></iframe>
+[^svg]: I later replaced these graphs with equivalent SVGs.
+
+<div class="chart"><object type="image/svg+xml" data="/assets/media/backpackplot.svg" aria-label="Scatter plot of weight against capacity for every product, colored by type"></object></div>
 
 From this chart, we can see that stuff sacks and child carriers are in a fairly different class from the rest of the packs. For the remainder of this article, I will constrain the data to small bags, backpacks, and hydration packs, which all fall more or less on the same line, and should obey fairly consistent scaling rules.
 
@@ -173,7 +175,7 @@ From this chart, we can see that stuff sacks and child carriers are in a fairly 
 
 The chart above gives us a pretty good image of what a more "efficient" backpack is. The lower (lighter) and farther to the right (bigger) a backpack is, the better. It would be cool, though, if we could come up with a numerical rating of the "efficiency" of a backpack. The most intuitive way is to divide the volume of the backpack by its weight. Borrowing from physics, I call this its *specific volume*. A higher specific volume means a more efficient pack. Here's a chart.
 
-<iframe id="igraph" class="center" src="/assets/media/specificvolume.html" height="570" width="100%"></iframe>
+<div class="chart"><object type="image/svg+xml" data="/assets/media/specificvolume.svg" aria-label="Scatter plot of specific volume against capacity"></object></div>
 
 Rating each backpack by its specific volume makes a lot of sense, and you can see how easy it becomes to pick out the truly great backpacks. Up at the top, we have packs with very high volume to weight ratio. Here are four outstanding ones. 
 
@@ -235,7 +237,7 @@ fig.add_trace(go.Scatter(name='Regression Results', x=backpacks["log(c)"], y=bac
 fig.write_html("loglog.html")
 ```
 
-<iframe id="igraph" class="center" src="/assets/media/loglog.html" height="570" width="100%"></iframe>
+<div class="chart"><object type="image/svg+xml" data="/assets/media/loglog.svg" aria-label="Scatter plot of log weight against log capacity, with the regression line"></object></div>
 
 This regression gives us the following values of $n$ and $a$:
 
@@ -256,16 +258,12 @@ fig.add_trace(go.Scatter(name='Regression Results', x=backpacks["Capacity (cu. i
 fig.write_html("hausdorff.html")
 ```
 
-<iframe id="igraph" class="center" src="/assets/media/hausdorff.html" height="570" width="100%"></iframe>
+<div class="chart"><object type="image/svg+xml" data="/assets/media/hausdorff.svg" aria-label="Scatter plot of weight against capacity, with the fitted power-law curve"></object></div>
 
 ...okay, so that line is barely curved, which basically tells us that we might as well have been using specific volume this entire time. Still, it was a fun exercise. To take it one step further, we can design a new metric, similar to specific volume, which is resistant to the biases of specific volume. I call it the *Backpack Rating Factor* (BRF).
 
 $$\text{BRF} = \frac{ac^n}w$$
 
-<iframe id="igraph" class="center" src="/assets/media/brf.html" height="570" width="100%"></iframe>
+<div class="chart"><object type="image/svg+xml" data="/assets/media/brf.svg" aria-label="Scatter plot of Backpack Rating Factor against capacity"></object></div>
 
 This graph shows us that the [Flash 18](https://www.rei.com/product/185563/rei-co-op-flash-18-print-pack) is the ultimate champion. After staring at backpacks for so long, though, I decided to stick with my [Kelty](https://www.kelty.com/redwing-50/) for now.
-
-```python
-
-```
